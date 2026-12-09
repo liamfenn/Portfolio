@@ -28,7 +28,8 @@ for (const engine of [chromium, webkit]) {
       await row.hover();
       const appearance = await page.locator(".agent-document").evaluate(node => {
         const row = node.querySelector(".agent-row");
-        const edge = getComputedStyle(node, "::before");
+        const frame = node.closest(".portfolio-v4"), edge = getComputedStyle(frame, "::before");
+        if (innerWidth >= 768 && (Math.abs(parseFloat(edge.height) - frame.getBoundingClientRect().height) > 1 || edge.top !== "0px")) throw Error("Hairlines must extend from the page top to its bottom");
         return { border: edge.content === "none" ? "0px" : edge.width, borderColor: edge.backgroundColor, hover: getComputedStyle(row).backgroundColor, gutter: getComputedStyle(node.querySelector(".agent-row-number")).display };
       });
       assert.equal(appearance.gutter, width === 1440 ? "block" : "none");
@@ -44,8 +45,9 @@ for (const engine of [chromium, webkit]) {
       await page.locator(".agent-project summary").first().click();
       await page.screenshot({ path: `/tmp/agent-editor-${engine.name()}-${width}.png` });
       await page.getByRole("button", { name: "Open design controls", exact: true }).click();
-      const inverted = page.getByRole("button", { name: "Use inverted bot colors" });
+      const inverted = page.getByRole("button", { name: "Cycle bot colors" });
       await inverted.click();
+      assert.equal(await inverted.getAttribute("data-bot-colors"), "inverted");
       await page.waitForTimeout(450);
       const eyeColor = () => page.locator(".header-avatar .album-artwork-layer img").evaluate(img => {
         const canvas = document.createElement("canvas"); canvas.width = canvas.height = 32;
@@ -66,6 +68,29 @@ for (const engine of [chromium, webkit]) {
       assert.notEqual(await eyeColor(), nextEye, "The next blink changes the color again");
       assert.equal(await page.locator(".header-avatar .album-artwork-layer img").getAttribute("src"), invertedSource, "Blink colors animate without restarting the artwork swap");
       assert.match(decodeURIComponent(invertedSource), /fill="#f6f8fa"/i);
+      await inverted.click();
+      assert.equal(await inverted.getAttribute("data-bot-colors"), "background");
+      await page.waitForTimeout(450);
+      const backgroundColor = () => page.locator(".header-avatar .album-artwork-layer img").evaluate(img => {
+        const canvas = document.createElement("canvas"); canvas.width = canvas.height = 32;
+        const context = canvas.getContext("2d"); context.drawImage(img, 0, 0, 32, 32);
+        const { data } = context.getImageData(0, 0, 32, 32);
+        const background = [...data.slice(0, 3)].join(",");
+        let whitePixels = 0;
+        for (let index = 0; index < data.length; index += 4) if (data[index] === 255 && data[index + 1] === 255 && data[index + 2] === 255) whitePixels++;
+        return { background, whitePixels };
+      });
+      const firstBackground = await backgroundColor();
+      await page.waitForTimeout(1900);
+      const secondBackground = await backgroundColor();
+      assert.notEqual(secondBackground.background, firstBackground.background, "The background changes at the first blink");
+      assert.ok(secondBackground.whitePixels > 10, "Eyes remain white on the changing background");
+      await page.waitForTimeout(1900);
+      assert.notEqual((await backgroundColor()).background, secondBackground.background, "The background changes at the next blink");
+      await inverted.click();
+      assert.equal(await inverted.getAttribute("data-bot-colors"), "original");
+      await inverted.click();
+      assert.equal(await inverted.getAttribute("data-bot-colors"), "inverted");
       assert.match(await nav.getByRole("link", { name: ".md", exact: true }).evaluate(node => getComputedStyle(node).fontFamily), /otto/i);
       await page.getByRole("button", { name: "Use consistent 4px tab spacing" }).click();
       await page.waitForTimeout(450);
@@ -125,11 +150,26 @@ for (const engine of [chromium, webkit]) {
       await page.keyboard.press("ArrowLeft");
       await page.waitForURL(`${origin}/ai`);
       await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
-      const currentColor = await page.locator(".portfolio-avatar-artwork").getAttribute("data-agent-color");
       await page.evaluate(() => { const input = document.createElement('input'); input.id = 'keyboard-check'; document.body.append(input); input.focus(); });
       await page.keyboard.press("ArrowLeft");
       assert.equal(new URL(page.url()).pathname, "/ai", "Text editing keeps the arrow keys");
       await page.evaluate(() => document.getElementById('keyboard-check').remove());
+      await nav.getByRole("link", { name: ".md", exact: true }).focus();
+      await page.keyboard.press("ArrowLeft");
+      await page.waitForURL(`${origin}/info`);
+      assert.equal(await nav.getByRole("link", { name: "Info", exact: true }).evaluate(node => getComputedStyle(node).outlineStyle), "none", "Arrow switching suppresses the tab focus border");
+      await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
+      await page.keyboard.press("Tab");
+      const markdownTab = nav.getByRole("link", { name: ".md", exact: true });
+      assert.equal(await nav.getAttribute("data-arrow-focus"), null, "Tab clears arrow-only focus suppression");
+      // WebKit's default preference skips links; Option-Tab establishes native keyboard focus there.
+      if (engine === webkit) await page.keyboard.press("Alt+Tab");
+      await markdownTab.focus();
+      assert.notEqual(await markdownTab.evaluate(node => getComputedStyle(node).outlineStyle), "none", "Normal Tab navigation retains its focus ring");
+      await page.keyboard.press("Enter");
+      await page.waitForURL(`${origin}/ai`);
+      await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
+      const currentColor = await page.locator(".portfolio-avatar-artwork").getAttribute("data-agent-color");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.waitForTimeout(350);
       const botSource = await page.locator(".header-avatar .album-artwork-layer img").getAttribute("src");

@@ -12,6 +12,14 @@
 .portfolio-v4 .homepage-contact, .portfolio-v4 .portfolio-socials { display: flex; flex-direction: column; gap: var(--project-info-gap); }
 .portfolio-v4 .homepage-contact a { width: 50%; }
 .portfolio-v4 .portfolio-socials a { color: var(--text-secondary); --inspect-color-token: text-secondary; }
+.portfolio-collections { --portfolio-control-size: var(--portfolio-control-mobile-size); display: flex; flex-direction: column; gap: var(--portfolio-mobile-feed-gap); width: 100%; max-width: var(--portfolio-bio-width); margin-top: var(--portfolio-section-gap); padding: 0; list-style: none; }
+.portfolio-collections a { position: relative; display: flex; align-items: center; min-height: var(--portfolio-control-size); }
+.portfolio-collections a::before { content: ""; position: absolute; inset-inline: 0; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); }
+.portfolio-collection-image { position: relative; flex: none; width: var(--portfolio-control-size); height: var(--portfolio-control-size); }
+.portfolio-collection-image img { object-fit: cover; }
+.portfolio-collection-copy { display: flex; align-items: center; flex: 1; min-width: 0; gap: var(--player-track-mobile-gap); padding-left: var(--portfolio-panel-padding); }
+.portfolio-collection-title { flex: 1; color: var(--text-primary); --inspect-color-token: text-primary; }
+.portfolio-collection-count { color: var(--text-muted); --inspect-color-token: text-muted; }
 .portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-section-gap); padding: 0; }
 .portfolio-v4 .footer-office-name { font: inherit; letter-spacing: inherit; }
 .portfolio-v4 .glyph-globe-row {
@@ -52,6 +60,7 @@
 /* Native character highlights need selectable text in Safari. */
 .header-tabs a[data-link-glitch-active], .header-tabs a[data-link-glitch-active] * { -webkit-user-select: text; user-select: text; }
 .header-tabs a[aria-current="page"] { color: var(--text-primary); --inspect-color-token: text-primary; }
+.header-tabs[data-arrow-focus] a:focus-visible { outline: none; }
 .header-tabs a[data-tab="md"] { font: var(--type-bodySerif); letter-spacing: var(--tracking-prose); padding-inline: var(--portfolio-markdown-tab-padding); }
 .portfolio-header[data-compact-tabs] { --portfolio-tab-gap: var(--portfolio-mobile-feed-gap); --portfolio-tabs-inner-gap: var(--portfolio-mobile-feed-gap); }
 .portfolio-header[data-compact-tabs] .header-tabs a::before { inset-inline: calc(-1 * var(--portfolio-tabs-inner-gap) / 2); }
@@ -108,6 +117,7 @@
 @media (max-width: 767px) {
   .portfolio-v4 { max-width: none; padding: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)) 0 var(--portfolio-mobile-bottom); }
   .portfolio-v4 .portfolio-intro { padding-inline: var(--content-padding-mobile); }
+  .portfolio-collections { width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
   /* The bar already sits at the mobile gutter, so scrolling doesn't narrow it further. */
   /* Safari tints its top area from opaque fixed elements near the edge. At 4px below the safe area it pulls the bar's gray; 5px, tested on an iPhone, stays clear. */
   .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); --portfolio-tab-gap: var(--portfolio-mobile-feed-gap); --portfolio-tab-padding: var(--page-frame); --portfolio-markdown-tab-padding: var(--portfolio-sort-gap); top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }

@@ -52,7 +52,7 @@ export function DesignInspector({ children }: { children: ReactNode }) {
 }
 
 function EnabledDesignInspector({ children }: { children: ReactNode }) {
-  const { paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, pageTransitionMode, setPageTransitionMode, invertedBot, setInvertedBot, compactTabSpacing, setCompactTabSpacing } = usePortfolioExperiments();
+  const { paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, compactTabSpacing, setCompactTabSpacing } = usePortfolioExperiments();
   const [inspection, setInspection] = useState<Inspection>({ enabled: true, mode: "content", previousMode: "content", revision: 0 });
   // "auto" shows the panel while a mode is active; H (or the avatar on phones) pins it shown or hidden across modes.
   const [panel, setPanel] = useState<"auto" | "shown" | "hidden">("auto");
@@ -152,7 +152,7 @@ function EnabledDesignInspector({ children }: { children: ReactNode }) {
         <button type="button" aria-label="Reduce text size by 1 point" aria-pressed={isSmallerText} onClick={() => setIsSmallerText(value => !value)}><InspectableText>Text −1 pt</InspectableText></button>
         <button type="button" className="design-inspector-desktop-control" aria-label="Preview extra bottom space on desktop" aria-pressed={hasExtraBottomSpace} onClick={() => setHasExtraBottomSpace(value => !value)}><InspectableText>Extra bottom space</InspectableText></button>
         <button type="button" aria-label="Toggle page transition mode" data-page-transition={pageTransitionMode} onClick={() => setPageTransitionMode(value => value === "surface" ? "slide" : "surface")}><InspectableText>Page transition: {pageTransitionMode === "surface" ? "Shrink / fade / blur" : "Slide"}</InspectableText></button>
-        <button type="button" aria-label="Use inverted bot colors" aria-pressed={invertedBot} onClick={() => setInvertedBot(value => !value)}><InspectableText>Bot colors: {invertedBot ? "Inverted" : "Original"}</InspectableText></button>
+        <button type="button" aria-label="Cycle bot colors" data-bot-colors={botColorMode} onClick={() => setBotColorMode(value => value === "original" ? "inverted" : value === "inverted" ? "background" : "original")}><InspectableText>Bot colors: {botColorMode === "original" ? "Original" : botColorMode === "inverted" ? "Inverted" : "Changing background"}</InspectableText></button>
         <button type="button" aria-label="Use consistent 4px tab spacing" aria-pressed={compactTabSpacing} onClick={() => setCompactTabSpacing(value => !value)}><InspectableText>Tab spacing: {compactTabSpacing ? "4px" : "Current"}</InspectableText></button>
         <button type="button" aria-label="Preview skeleton loading states" aria-pressed={skeletonPreviewEnabled} onClick={() => setSkeletonPreviewEnabled(value => !value)}><InspectableText>Skeleton preview</InspectableText></button>
         <button type="button" aria-pressed={paletteLabOpen} onClick={() => setPaletteLabOpen(value => !value)}>Palette lab</button>

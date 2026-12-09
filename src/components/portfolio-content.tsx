@@ -62,7 +62,7 @@ export function PortfolioContent({ work, info, markdown }: { work: ReactNode; in
   }, [changeTab]);
   return <>
     <PortfolioHeader tab={tab} onTabChange={changeTab} />
-    <div ref={panels} className="portfolio-panels" data-active-tab={tab} data-direction={transition.direction} data-phase={transition.phase} data-transition-mode={pageTransitionMode}
+    <div ref={panels} className="portfolio-panels" inert={transition.phase === "exit"} data-active-tab={tab} data-direction={transition.direction} data-phase={transition.phase} data-transition-mode={pageTransitionMode}
       onAnimationEnd={event => {
         if (event.target instanceof Element && event.target.matches('.portfolio-panel[data-active="true"]')) finishPhase(transition.phase, transition.tab);
       }}>

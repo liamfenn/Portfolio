@@ -1,5 +1,5 @@
 import { PROJECTS } from "./portfolio-projects";
-import { CONTACT_LINKS, PORTFOLIO_PROFILE } from "./portfolio-profile";
+import { CONTACT_LINKS, COSMOS_COLLECTIONS, PORTFOLIO_PROFILE } from "./portfolio-profile";
 import type { PortfolioMediaAsset } from "./media-assets";
 
 export type AgentFile = { label: string; url: string; downloadUrl: string; format: string; width: number; height: number; alpha?: boolean };
@@ -48,6 +48,7 @@ export type AgentProject = ReturnType<typeof agentProjects>[number];
 export function agentProfile(origin: string) {
   return {
     ...PORTFOLIO_PROFILE, links: CONTACT_LINKS,
+    collections: COSMOS_COLLECTIONS.map(collection => ({ title: collection.title, url: collection.href, coverUrl: absoluteUrl(collection.image, origin) })),
     files: { index: absoluteUrl("/llms.txt", origin), full: absoluteUrl("/llms-full.txt", origin), json: absoluteUrl("/profile.json", origin) },
     projects: agentProjects(origin),
   };
@@ -81,6 +82,7 @@ export function portfolioMarkdown(origin: string, full = false) {
     `Previously: ${link(profile.previous.company, profile.previous.url)}, designing interfaces for ${profile.previous.projects.map(project => link(project.name, project.url)).join(", ")}, and others.`, "",
     `Liam also runs ${link(profile.practice.name, profile.practice.url)}, ${profile.practice.description.charAt(0).toLowerCase()}${profile.practice.description.slice(1)} ${profile.practice.availability}`, "",
     "## Approach", "", ...profile.approach.flatMap(paragraph => [paragraph, ""]),
+    "## Collections", "", ...profile.collections.map(collection => `- ${link(collection.title, collection.url)}`), "",
     "## Contact", "", `- Email: ${link(profile.email, `mailto:${profile.email}`)}`, `- Website: ${profile.website}`,
     ...profile.links.map(item => `- ${link(item.label, item.href)}`), "",
     "## Files", "", `- ${link("Agent reading view", absoluteUrl("/ai", origin))}`,

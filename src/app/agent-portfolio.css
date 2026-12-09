@@ -20,11 +20,12 @@
 .agent-project[open] > summary .agent-disclosure::before { content: "−"; }
 .agent-project-title { color: var(--text-primary); --inspect-color-token: text-primary; }
 @media (min-width: 768px) {
-  .agent-document { --agent-indent: var(--agent-row-indent); position: relative; }
+  .agent-document { --agent-indent: var(--agent-row-indent); }
+  .portfolio-v4:has(#portfolio-md[data-active="true"]) { position: relative; min-height: 100svh; }
   /* Filled edges retain half-pixel geometry in Chromium, which rounds thin borders up. */
-  .agent-document::before, .agent-document::after { content: ""; position: absolute; inset-block: 0; width: var(--agent-hairline-width); background: var(--agent-hairline-color); pointer-events: none; }
-  .agent-document::before { inset-inline-start: 0; }
-  .agent-document::after { inset-inline-end: 0; }
+  .portfolio-v4:has(#portfolio-md[data-active="true"])::before, .portfolio-v4:has(#portfolio-md[data-active="true"])::after { content: ""; position: absolute; inset-block: 0; width: var(--agent-hairline-width); background: var(--agent-hairline-color); pointer-events: none; }
+  .portfolio-v4:has(#portfolio-md[data-active="true"])::before { inset-inline-start: var(--content-padding-mobile); }
+  .portfolio-v4:has(#portfolio-md[data-active="true"])::after { inset-inline-end: var(--content-padding-mobile); }
   .agent-document-toolbar { padding-inline: var(--content-padding); }
   .agent-row { grid-template-columns: var(--agent-row-gutter) minmax(0, 1fr); padding-inline: var(--content-padding); }
   .agent-row-number { display: block; text-align: right; padding-inline-end: var(--content-padding); color: var(--text-muted); --inspect-color-token: text-muted; font-variant-numeric: tabular-nums; }

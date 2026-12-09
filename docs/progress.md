@@ -5,6 +5,14 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Cosmos collections and agent-view refinements (2026-12-09)**
+- Added the five Info collection rows from Figma 696:9706: gfx, attire, objects, interiors and interface. Downloaded each exact cover to local assets, with 28px square crops, 4px row gaps and 10px label insets. Titles/counts use shared bodySans metrics (15/20 desktop, 14/18 mobile rather than fractional Figma leading). Each full row links to its matching Cosmos collection; displayed counts retain the design snapshot.
+- Shared collection links now appear in the agent reader, Markdown and JSON exports.
+- Bot colors now cycles Original, Inverted and Changing background. The third option keeps white eyes and changes the palette background at closed blinks; the inverted mode still changes colored eyes on gray. Reduced motion freezes both.
+- Desktop agent hairlines now run from the full page’s top edge to its bottom, including the header area and expanded project content. They keep the existing half-pixel weight and soft gray mix; mobile still omits them.
+- Arrow/Home/End tab navigation suppresses the focus border for that interaction. Normal Tab-key navigation restores the shared ring, and pointer/blur events clear the arrow-only treatment.
+- Validation: all 126 tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit at 1440px/393px verify the five original covers and exact 28px / 4px / 10px geometry, destinations, no-JavaScript rendering, shared exports, both blink color variants, the three-way mode cycle, reduced motion and arrow-only outline suppression. Expanded desktop documents measure 2968px with hairlines covering their entire height; mobile retains no lines. Outgoing panels are inert during their exit so Tab cannot enter content being replaced. WebKit’s native Option-Tab preference is accounted for separately from CSS focus styling.
+
 **Info copy and agent detail polish (2026-12-09)**
 - Replaced the repeated Info placeholder with five edited paragraphs: Shopify/Shop since July 2025, minimalism and mobile, simple systems, the portable design harness, and Milk Tooth. Kept the existing bodySerif style, paragraph spacing, 480px measure and contact links.
 - The start date and approach now live in the shared public profile and flow into JSON and Markdown exports. The agent reader also shows the start date.

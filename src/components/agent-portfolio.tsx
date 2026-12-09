@@ -1,7 +1,7 @@
 import { InspectableText } from "@/components/design-inspector";
 import { AgentDocumentActions } from "@/components/agent-document-actions";
 import { agentProjects, type AgentFile } from "@/lib/agent-portfolio";
-import { CONTACT_LINKS, PORTFOLIO_PROFILE as profile } from "@/lib/portfolio-profile";
+import { CONTACT_LINKS, COSMOS_COLLECTIONS, PORTFOLIO_PROFILE as profile } from "@/lib/portfolio-profile";
 import { geistMono } from "@/lib/portfolio-fonts";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -45,6 +45,7 @@ export function AgentPortfolio() {
       <Row depth={1}><InspectableText>Currently: </InspectableText><MarkdownLink href={profile.employerUrl}>Shopify</MarkdownLink><InspectableText> / </InspectableText><MarkdownLink href={profile.productUrl}>Shop</MarkdownLink><InspectableText> · since July 2025</InspectableText></Row>
       <Row depth={1}><InspectableText>Previously: </InspectableText><MarkdownLink href={profile.previous.url}>OpenPurpose</MarkdownLink><InspectableText>, designing for </InspectableText><MarkdownLink href="https://bird.com/">Bird</MarkdownLink><InspectableText>, </InspectableText><MarkdownLink href="https://plasticity.xyz/">Plasticity</MarkdownLink><InspectableText>, and others.</InspectableText></Row>
       <Row depth={1}><InspectableText>Practice: </InspectableText><MarkdownLink href={profile.practice.url}>Milk Tooth</MarkdownLink><InspectableText> — a small creative practice and idea incubator. Not open for new business.</InspectableText></Row>
+      <Row depth={1}><InspectableText>Collections: </InspectableText>{COSMOS_COLLECTIONS.map((collection, index) => <span key={collection.title}>{index > 0 && <InspectableText> </InspectableText>}<MarkdownLink href={collection.href}>{collection.title}</MarkdownLink></span>)}</Row>
       <Row blank />
       <Row><Heading>Files</Heading></Row>
       <Row depth={1}><MarkdownLink href="/llms.txt">/llms.txt</MarkdownLink><InspectableText> — profile and project index</InspectableText></Row>

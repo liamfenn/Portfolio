@@ -4,6 +4,7 @@ import { PortfolioPlayer } from "@/components/portfolio-player";
 import { HomepageBio, PortfolioInfoBio } from "@/components/homepage-bio";
 import { ProjectFeed } from "@/components/project-feed";
 import { AgentPortfolio } from "@/components/agent-portfolio";
+import { PortfolioCollections } from "@/components/portfolio-collections";
 import { CONTACT_LINKS } from "@/lib/portfolio-profile";
 import type { ReactNode } from "react";
 import { DesignInspector, InspectableText } from "@/components/design-inspector";
@@ -33,6 +34,7 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
         <PortfolioFooter />
       </>} info={<>
         <header className="portfolio-intro"><h1 className="sr-only">About Liam Fennell</h1><PortfolioInfoBio /></header>
+        <PortfolioCollections />
         <ContactLinks />
       </>} markdown={<AgentPortfolio />} />
       {children}

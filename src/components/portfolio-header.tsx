@@ -89,7 +89,10 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
       <ProjectDetail text={overImages ? feedProject.company : "Liam Fennell"} className="header-company" href={overImages ? feedProject.companyHref : undefined} />
       {overImages && <ProjectDetail text={feedProject.label} className="header-project-detail" />}
     </div>
-    <nav ref={tabs} className="header-tabs text-bodySans" aria-label="Portfolio" inert={overImages} aria-hidden={overImages}>
+    <nav ref={tabs} className="header-tabs text-bodySans" aria-label="Portfolio" inert={overImages} aria-hidden={overImages}
+      onPointerDown={event => { delete event.currentTarget.dataset.arrowFocus; }}
+      onKeyDown={event => { if (event.key === "Tab") delete event.currentTarget.dataset.arrowFocus; }}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) delete event.currentTarget.dataset.arrowFocus; }}>
       <span className="header-tab-highlight" aria-hidden="true" />
       {PORTFOLIO_TABS.map(({ value, label, href }, index) => <Link key={value} id={`portfolio-tab-${value}`} data-tab={value} href={href} scroll={false}
         className={`hover-surface${value === "md" ? " text-bodySerif" : ""}`} data-hover-glitch={tab !== value ? "" : undefined} data-hover-glitch-skip={tab === value ? "" : undefined}
@@ -97,6 +100,7 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
         onNavigate={() => window.scrollTo({ top: 0, behavior: "instant" })} onKeyDown={event => {
           if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
           event.preventDefault();
+          if (tabs.current) tabs.current.dataset.arrowFocus = "";
           const next = PORTFOLIO_TABS[event.key === "Home" ? 0 : event.key === "End" ? PORTFOLIO_TABS.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + PORTFOLIO_TABS.length) % PORTFOLIO_TABS.length];
           onTabChange(next.value);
           tabs.current?.querySelector<HTMLAnchorElement>(`[data-tab="${next.value}"]`)?.focus();

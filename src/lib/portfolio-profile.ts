@@ -26,3 +26,11 @@ export const CONTACT_LINKS = [
   { label: "Cosmos", href: "https://cosmos.so/notliam" },
   { label: "Github", href: "https://github.com/lliamfennell" },
 ];
+
+export const COSMOS_COLLECTIONS = [
+  { title: "gfx", count: "252", image: "/images/cosmos/gfx.png" },
+  { title: "attire", count: "1.1k", image: "/images/cosmos/attire.png" },
+  { title: "objects", count: "167", image: "/images/cosmos/objects.png" },
+  { title: "interiors", count: "235", image: "/images/cosmos/interiors.png" },
+  { title: "interface", count: "409", image: "/images/cosmos/interface.png" },
+].map(collection => ({ ...collection, href: `https://cosmos.so/notliam/${collection.title}` }));
