@@ -1,6 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { PortfolioAvatar } from "@/components/portfolio-avatar";
+import { usePortfolioExperiments } from "@/components/portfolio-experiments";
+import { geistMono } from "@/lib/portfolio-fonts";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
@@ -21,6 +23,7 @@ function ProjectDetail({ text, className, href }: { text: string; className: str
 }
 
 export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTabChange: (tab: PortfolioTab) => void }) {
+  const { markdownTabMono, compactTabSpacing } = usePortfolioExperiments();
   const [scrolled, setScrolled] = useState(false);
   const [feedProject, setFeedProject] = useState<ProjectPreview | null>(null);
   const header = useRef<HTMLDivElement>(null);
@@ -78,10 +81,10 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
     return () => observer.disconnect();
   }, [tab]);
 
-  return <div ref={header} className={`portfolio-header${scrolled ? " is-scrolled" : ""}${overImages ? " is-over-images" : ""}`}>
+  return <div ref={header} data-markdown-tab-mono={markdownTabMono || undefined} data-compact-tabs={compactTabSpacing || undefined} className={`portfolio-header ${geistMono.variable}${scrolled ? " is-scrolled" : ""}${overImages ? " is-over-images" : ""}`}>
     <span className="header-fill" aria-hidden="true" />
     <button className="header-avatar hover-surface" type="button" data-inspector-toggle aria-label="Open design controls" inert={overImages}>
-      <Image src="/images/redesign/avatar.webp" width={384} height={384} alt="Liam Fennell" priority unoptimized />
+      <PortfolioAvatar agent={tab === "md"} />
     </button>
     <div className={`header-label ${overImages ? "text-bodySans" : "text-bodySerif"}`}>
       <ProjectDetail text={overImages ? feedProject.company : "Liam Fennell"} className="header-company" href={overImages ? feedProject.companyHref : undefined} />
@@ -90,7 +93,7 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
     <nav ref={tabs} className="header-tabs text-bodySans" aria-label="Portfolio" inert={overImages} aria-hidden={overImages}>
       <span className="header-tab-highlight" aria-hidden="true" />
       {PORTFOLIO_TABS.map(({ value, label, href }, index) => <Link key={value} id={`portfolio-tab-${value}`} data-tab={value} href={href} scroll={false}
-        className={`hover-surface${value === "md" ? " text-bodySerif" : ""}`} data-hover-glitch={tab !== value ? "" : undefined} data-hover-glitch-skip={tab === value ? "" : undefined}
+        className={`hover-surface${value === "md" ? markdownTabMono ? " text-bodyMono" : " text-bodySerif" : ""}`} data-hover-glitch={tab !== value ? "" : undefined} data-hover-glitch-skip={tab === value ? "" : undefined}
         aria-current={tab === value ? "page" : undefined} aria-controls={`portfolio-${value}`}
         onNavigate={() => window.scrollTo({ top: 0, behavior: "instant" })} onKeyDown={event => {
           if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;

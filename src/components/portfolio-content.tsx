@@ -4,6 +4,7 @@ import { useLayoutEffect, useState, type ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
 import { usePathname, useRouter } from "next/navigation";
 import { PORTFOLIO_TABS, tabForPath, type PortfolioTab } from "@/lib/portfolio-navigation";
+import { usePortfolioExperiments } from "@/components/portfolio-experiments";
 import { PortfolioHeader } from "@/components/portfolio-header";
 import { refreshVideoVisibility } from "@/lib/video-playback";
 
@@ -17,11 +18,12 @@ function PortfolioPanel({ tab, active, children }: { tab: PortfolioTab; active: 
   return <div id={`portfolio-${tab}`} role="region" aria-labelledby={`portfolio-tab-${tab}`} className="portfolio-panel"
     data-active={active} hidden={hidden} inert={!active} aria-hidden={!active}
     onAnimationEnd={event => {
-      if (event.target === event.currentTarget && event.animationName === "portfolio-panel-exit" && !active) setExited(true);
+      if (event.target === event.currentTarget && ["portfolio-panel-exit", "portfolio-panel-slide-exit"].includes(event.animationName) && !active) setExited(true);
     }}>{children}</div>;
 }
 
 export function PortfolioContent({ work, info, markdown }: { work: ReactNode; info: ReactNode; markdown: ReactNode }) {
+  const { pageTransitionMode } = usePortfolioExperiments();
   const tab = tabForPath(usePathname());
   const router = useRouter();
   const [transition, setTransition] = useState({ tab, direction: tab === "work" ? "previous" : "next" });
@@ -33,7 +35,7 @@ export function PortfolioContent({ work, info, markdown }: { work: ReactNode; in
   };
   return <>
     <PortfolioHeader tab={tab} onTabChange={changeTab} />
-    <div className="portfolio-panels" data-active-tab={tab} data-direction={transition.direction}>
+    <div className="portfolio-panels" data-active-tab={tab} data-direction={transition.direction} data-transition-mode={pageTransitionMode}>
       <PortfolioPanel tab="work" active={tab === "work"}>{work}</PortfolioPanel>
       <PortfolioPanel tab="info" active={tab === "info"}>{info}</PortfolioPanel>
       <PortfolioPanel tab="md" active={tab === "md"}>{markdown}</PortfolioPanel>

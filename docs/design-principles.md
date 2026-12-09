@@ -5,8 +5,9 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
 
 ## The overall feel
 
-- **Quiet, typographic, mostly black on white.** The page is set in two faces, ABC Oracle (sans) and ABC Otto
-  (serif), with gray tiers for hierarchy. Color is reserved for the playful layer and project media.
+- **Quiet, typographic, mostly black on white.** The main page uses ABC Oracle (sans) and ABC Otto
+  (serif), with Geist Mono reserved for the agent reading view. Gray tiers establish hierarchy;
+  color is reserved for the playful layer and project media.
 - **A playful layer on top.** The globe, the letter swarm, and the color glitches are
   discoverable delights. They never get in the way of reading or navigating, and they always put the page
   back exactly as it was.
@@ -21,9 +22,9 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
 - **Color roles:** `--text-primary`, `--text-secondary`, `--text-muted`, `--text-green`; fills `--bg-fill`,
   `--bg-secondary-fill`, `--bg-green-fill`, `--bg-purple-fill`. Borders and overlays derive from these with
   opacity.
-- **Type:** exactly four styles, `text-bodySerif`, `text-bodySans`, `text-captionSerif`, `text-captionSans`
+- **Type:** the main site uses four styles, `text-bodySerif`, `text-bodySans`, `text-captionSerif`, `text-captionSans`
   (15/20 and 14/19 on desktop, 14/18 and 13/18 on mobile, all weight 400). Pick one; don't set size, leading,
-  or weight by hand.
+  or weight by hand. The agent view adds `text-bodyMono` with the same body metrics.
 - **When a rule depends on another value**, derive it with a custom property instead of repeating the
   number. For example, the sort menu indent is the dot size plus `--work-label-gap`, and the space above the
   mobile globe subtracts `--footer-row-gap`.

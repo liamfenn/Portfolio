@@ -62,13 +62,13 @@ The redesigned homepage displays **all eleven filled projects, with no blank pla
 
 The December layout on `portfolio-v5-navigation` uses a centered 700px column and a fixed 480px intro. The header rests as an avatar/name block beside Work / Info / .md links. Once project media reaches it, the header joins into a translucent bar showing a linked company, title and quarter with 12px between company and title. Company links keep their existing destinations, open in a new tab and share the text-link hover effect. Scrolling back restores the tabs. The tabs block uses the avatar’s fade, shrink and blur in both directions; the unselected tab shares the text links’ hover flashes. Header-to-intro and intro-to-feed spacing is 44px desktop and 32px mobile, with 8px / 4px gaps between full-width media tiles. The existing fill, type leading and Safari-safe 5px mobile top inset remain shared tokens.
 
-Work shows all eleven projects in the curated order from `src/lib/featured-order.json`. Projects are passive media: there is no filter, focused view or card overlay. The Info placeholder follows the supplied Figma screen, including its repeated role paragraph and contact list. The selected tab's gray fill slides with a 180ms ease, matching the content crossfade and directional 12px slide. Media remains mounted while hidden and pauses after the outgoing fade. Reduced motion disables the movement. Arrow keys and Home/End switch tabs; `node scripts/check-portfolio-navigation.mjs [origin]` verifies the current behavior in Chrome and WebKit.
+Work shows all eleven projects in the curated order from `src/lib/featured-order.json`. Projects are passive media: there is no filter, focused view or card overlay. The Info placeholder follows the supplied Figma screen, including its repeated role paragraph and contact list. The selected tab's gray fill slides with a 180ms ease, matching the content transition timing. Media remains mounted while hidden and pauses after the outgoing fade. Reduced motion disables the movement. Arrow keys and Home/End switch tabs; `node scripts/check-portfolio-navigation.mjs [origin]` verifies the current behavior in Chrome and WebKit.
 
-The views have real URLs: Work at `/`, Info at `/info`, and the agent reading view at `/ai`. Client navigation retains the header and media; no-JavaScript visitors get the same route-specific content. Content shares a small 1% shrink, 2px blur, fade and 12px directional slide over the 180ms tab timing. Reduced motion switches immediately.
+The views have real URLs: Work at `/`, Info at `/info`, and the agent reading view at `/ai`. Client navigation retains the header and media; no-JavaScript visitors get the same route-specific content. Content defaults to a small 1% shrink, 2px blur and fade over the 180ms tab timing. The debug menu switches between that effect and a 24px directional slide by itself; the effects are never combined. Reduced motion switches immediately.
 
 ## Agent reading view
 
-The `.md` label uses Otto with 8px desktop / 6px mobile padding. `/ai` uses self-hosted Geist Mono (`public/fonts/GeistMono-Regular.ttf`, OFL license alongside it). `text-bodyMono` is the agent view’s additional style; it reuses body size and leading, with no changes to the original four styles.
+The `.md` label defaults to Otto with 8px desktop / 6px mobile padding. The avatar debug menu can preview Geist Mono for this label. `/ai` uses self-hosted Geist Mono (`public/fonts/GeistMono-Regular.ttf`, OFL license alongside it). `text-bodyMono` is the agent view’s additional style; it reuses body size and leading, with no changes to the original four styles.
 
 | Endpoint | Contents |
 | --- | --- |
@@ -79,11 +79,15 @@ The `.md` label uses Otto with 8px desktop / 6px mobile padding. `/ai` uses self
 | `/projects/<id>.md` | A single published project with its files |
 | `/robots.txt`, `/sitemap.xml` | File and page discovery |
 
+The reader groups projects by company in native, initially collapsed disclosures. Expanding a project reveals its description, tools, credits and one poster/video or image download, without a list of sizes. Desktop adds numbered logical rows, 0.5px side borders and row hover strips using `--bg-secondary-fill`; mobile omits the borders, gutter and strips. Full media manifests remain available in the machine exports.
+
+On `/ai`, the portrait swaps to an original square bot through the same 8×8 cluster transition used by album artwork. Its eyes blink and look around, and each visit picks a new color from the shared palette. Reduced motion uses a still face and skips the swap.
+
 `src/lib/agent-portfolio.ts` generates the exports from the same curated projects as the feed. Public profile/contact facts are in `portfolio-profile.ts`. The document is a draft: missing descriptions remain explicit and absent contributor lists do not imply solo work. No private notes or unverified outcomes are exported. Images and video files remain served from their existing locations. Blob download URLs add `?download=1`; videos are never embedded in the agent view.
 
 `src/proxy.ts` redirects recognized OpenAI, Anthropic and Perplexity crawler/fetcher tokens to `/ai`, and negotiates explicit `Accept: text/markdown` requests to `/llms-full.txt`. This selects a public reading format; it is not identity verification or access control. Redirects skip file/API/asset paths and client navigation, use 307/private no-store, and vary on User-Agent and Accept. HTTP Link headers and ordinary HTML/robots links cover unknown agents. Existing Vercel deployment protection still applies to the branch preview.
 
-Run `node scripts/check-agent-portfolio.mjs [origin]` for routes, no-JavaScript rendering, typography/padding, history, media retention, exports, downloads and crawler redirects in Chrome/WebKit. `npm test` covers the generator and negotiation rules. The layout stays in `src/app/(portfolio)/layout.tsx`; its small page files provide route metadata while the layout retains the panels.
+Run `node scripts/check-agent-editor.mjs [origin]` for desktop/mobile reader treatment, disclosures, animated avatar swaps, per-visit colors, the three debug choices, inter-tab hit areas and reduced motion. Run `node scripts/check-agent-portfolio.mjs [origin]` for routes, no-JavaScript rendering, typography/padding, history, media retention, exports, downloads and crawler redirects in Chrome/WebKit. `npm test` covers the generator and negotiation rules. The layout stays in `src/app/(portfolio)/layout.tsx`; its small page files provide route metadata while the layout retains the panels.
 
 ## Design inspector
 
@@ -102,6 +106,9 @@ It works on the homepage and the palette lab:
   even after loading finishes. Switch it off to reveal the current content immediately; it resets off
   on reload. Available in the hidden avatar menu, with reduced-motion preferences respected.
 - The intro has two paragraphs: the Shopify role and the Milk Tooth creative practice (one link, to https://milktooth.studio). The site/process paragraph and the `/process` page were removed on 2026-11-07. The comparison variants and Intro toggle have been removed.
+- **Page transition** chooses shrink / fade / blur (default) or slide alone, with no combined mode.
+- **.md tab** previews the label in Otto (default) or Geist Mono.
+- **Tab spacing** previews consistent 4px spacing between the identity block and tabs, and between tabs on desktop/mobile. Link hit areas meet across the gaps while the selected fill continues to slide. These three experiments reset on reload.
 - **Extra bottom space** in the avatar menu sets desktop page bottom padding to 32px instead of 8px
   (48px below the footer content instead of 24px).
   It starts off on each page load and does not affect mobile.

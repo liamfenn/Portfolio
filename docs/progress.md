@@ -5,6 +5,13 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Agent reader, bot avatar and debug choices (2026-12-09)**
+- The `.md` reader now nests initially collapsed projects beneath company headings. Expanded projects show their description, tools, credits and a short set of download links; the full rendition manifest remains in the machine exports.
+- Desktop adds 0.5px side hairlines, numbered logical rows and hover strips in the exact `--bg-secondary-fill` gray. Mobile omits all three and retains compact text insets with 44px project disclosure targets.
+- The profile photo swaps to an original square bot on `/ai` through the existing album artwork’s 8×8 cluster effect. Eyes blink and look around; each tab visit chooses a new palette color. Live reduced-motion changes replace it with a still face without changing the current visit’s color.
+- Three avatar-menu experiments reset on reload: page motion chooses either 1% shrink / fade / 2px blur or a stronger 24px slide alone; `.md` type chooses Otto or Geist Mono; tab spacing chooses the existing layout or consistent 4px gaps across the bar. Expanded hit areas meet between tabs, and the selected fill still slides.
+- Validation: all 126 tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit at 1440px/393px verify the reader, 0.5px edge geometry, disclosures, bot swap/eye motion, fresh visit colors, live reduced motion, all debug modes and gap hit areas. Route/export/download/no-JavaScript checks and the existing scroll header, date, alpha media and navigation regressions also pass.
+
 **Contact body text restored (2026-12-09)**
 - Restored the email and social links on Work and Info to `text-bodySerif` at both breakpoints: 15px / 20px desktop and 14px / 18px mobile. Removed the redundant mobile font override so the shared class and design inspector agree.
 - Verified all five links on both routes at 1440px and 393px in Chrome/WebKit. All 126 tests, TypeScript, touched-file lint and the production build pass.

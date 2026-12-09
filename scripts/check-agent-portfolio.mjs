@@ -87,7 +87,7 @@ for (const engine of [chromium, webkit]) {
       await page.waitForTimeout(250);
       assert.equal(await page.locator("#portfolio-info").isVisible(), true);
       const frames = await page.evaluate(() => { cancelAnimationFrame(window.__panelFrame); return window.__panelFrames; });
-      assert.ok(frames.some(frame => frame.opacity > 0 && frame.opacity < 1 && frame.scale < 1 && frame.filter !== "none"), "Content fades, shrinks and unblurs with its slide");
+      assert.ok(frames.some(frame => frame.opacity > 0 && frame.opacity < 1 && frame.scale < 1 && frame.filter !== "none"), "Content fades, shrinks and unblurs in the default mode");
       await nav.getByRole("link", { name: "Work", exact: true }).click();
       await page.waitForURL(`${origin}/`);
       await page.waitForTimeout(250);

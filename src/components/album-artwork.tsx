@@ -11,7 +11,7 @@ const GRID_SIZE = 8;
 const CELLS = Array.from({ length: GRID_SIZE ** 2 }, (_, index) => ({ x: index % GRID_SIZE, y: Math.floor(index / GRID_SIZE) }));
 const milliseconds = (value: string) => parseFloat(value) * (value.trim().endsWith("ms") ? 1 : 1000);
 
-export function AlbumArtwork({ src }: { src?: string }) {
+export function AlbumArtwork({ src, priority = false, unoptimized = false, sizes = "28px" }: { src?: string; priority?: boolean; unoptimized?: boolean; sizes?: string }) {
   const reducedMotion = useReducedMotion();
   const [shown, setShown] = useState(src);
   // Retain the completed URL so a later render cannot lose the source for the swap.
@@ -23,7 +23,7 @@ export function AlbumArtwork({ src }: { src?: string }) {
 
   useEffect(() => {
     if (!src || src === shown || loaded?.src !== src) return;
-    if (!shown || reducedMotion) {
+    if (!shown || reducedMotion || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const frame = requestAnimationFrame(() => setShown(src));
       return () => cancelAnimationFrame(frame);
     }
@@ -62,9 +62,9 @@ export function AlbumArtwork({ src }: { src?: string }) {
   return <span className="homepage-album" aria-hidden="true">
     <Skeleton active={pending} />
     <span className="album-artwork-layer">{shown && <Image onLoad={() => setHasArtwork(true)} onError={() => setFailedIncoming(shown)}
-      className={shown === failedIncoming ? "loading-image-error" : undefined} src={shown} alt="" fill sizes="28px" />}</span>
+      className={shown === failedIncoming ? "loading-image-error" : undefined} src={shown} alt="" fill sizes={sizes} priority={priority && shown.startsWith("/")} unoptimized={unoptimized} />}</span>
     {src && src !== shown && <span key={src}>
-      <span className="album-artwork-preload"><Image src={src} alt="" fill sizes="28px" onLoad={event => setLoaded({ src, url: event.currentTarget.currentSrc })} onError={() => setFailedIncoming(src)} /></span>
+      <span className="album-artwork-preload"><Image src={src} alt="" fill sizes={sizes} unoptimized={unoptimized} onLoad={event => setLoaded({ src, url: event.currentTarget.currentSrc })} onError={() => setFailedIncoming(src)} /></span>
       <span ref={incoming} className="album-artwork-grid" style={{ "--album-grid-size": GRID_SIZE } as CSSProperties}>
         {CELLS.map(({ x, y }, index) => <span className="album-artwork-cell" key={index} style={{ backgroundPosition: `${x / (GRID_SIZE - 1) * 100}% ${y / (GRID_SIZE - 1) * 100}%` }}><span className="album-artwork-flash" /></span>)}
       </span>
