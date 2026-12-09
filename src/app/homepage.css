@@ -1,4 +1,4 @@
-/* The feed, intro, contacts and footer share one centered measure. */
+/* The feed and footer share a centered measure; the intro keeps its narrower width. */
 .portfolio-v4 {
   width: 100%;
   max-width: calc(var(--portfolio-column-width) + var(--content-padding-mobile) * 2);
@@ -23,49 +23,40 @@
 }
 .portfolio-v4 a[href], .portfolio-v4 button, .portfolio-v4 summary { cursor: pointer; }
 
-/* One bar in three states: default, narrowed once scrolled, and translucent over the images. */
+/* The identity and tabs join into one translucent project bar over the feed. */
 .portfolio-header {
-  --header-glyph: var(--work-glyph-desktop-size);
-  --header-label-inset: calc(var(--header-filter-slot) - var(--header-glyph) * var(--work-dot-ratio) - var(--portfolio-sort-gap));
   --header-transition: var(--header-scroll-duration) var(--header-scroll-ease);
+  --header-tabs-width: 0px;
   position: fixed; top: calc(var(--viewport-safe-top) + var(--portfolio-top)); left: 0; right: 0;
   z-index: var(--portfolio-header-layer); width: min(var(--portfolio-column-width), calc(100% - var(--content-padding-mobile) * 2)); height: var(--portfolio-control-size); margin-inline: auto; pointer-events: none;
   transition: width var(--header-transition);
 }
 .portfolio-header.is-scrolled { width: min(calc(var(--portfolio-column-width) - var(--header-narrow-inset)), calc(100% - var(--content-padding-mobile) * 2)); }
 .portfolio-header > :not(.header-fill) { pointer-events: auto; }
-.portfolio-header button { border: 0; padding: 0; background: transparent; }
-.header-fill { position: absolute; inset: 0 0 0 var(--portfolio-control-size); background-color: var(--bg-secondary-fill); pointer-events: none; transition: left var(--header-transition), background-color var(--header-transition), backdrop-filter var(--header-transition), -webkit-backdrop-filter var(--header-transition); }
-.portfolio-header.is-over-images .header-fill { left: 0; background-color: var(--header-translucent-fill); -webkit-backdrop-filter: blur(var(--header-translucent-blur)); backdrop-filter: blur(var(--header-translucent-blur)); }
-.header-avatar { position: absolute; z-index: 2; top: 0; left: 0; display: flex; width: var(--portfolio-control-size); height: var(--portfolio-control-size); transition: opacity var(--header-pop-duration) var(--motion-ease), transform var(--header-pop-duration) var(--motion-ease), filter var(--header-pop-duration) var(--motion-ease), visibility 0s; }
+.header-fill { position: absolute; inset: 0 calc(var(--header-tabs-width) + var(--portfolio-tab-gap)) 0 var(--portfolio-control-size); background: var(--bg-secondary-fill); pointer-events: none; transition: left var(--header-transition), right var(--header-transition), background var(--header-transition), backdrop-filter var(--header-transition); }
+.portfolio-header.is-over-images .header-fill { left: 0; right: 0; background: var(--header-translucent-fill); -webkit-backdrop-filter: blur(var(--header-translucent-blur)); backdrop-filter: blur(var(--header-translucent-blur)); }
+.header-avatar { position: absolute; z-index: 2; top: 0; left: 0; display: flex; width: var(--portfolio-control-size); height: var(--portfolio-control-size); border: 0; padding: 0; background: transparent; transition: opacity var(--header-pop-duration) var(--motion-ease), transform var(--header-pop-duration) var(--motion-ease), filter var(--header-pop-duration) var(--motion-ease), visibility 0s; }
 .header-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .portfolio-header.is-over-images .header-avatar { visibility: hidden; opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); transition-delay: 0s, 0s, 0s, var(--header-pop-duration); }
-:is(.header-avatar, .header-action)::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
-
-/* The same label sits past the avatar by default, then slides over as the square takes the avatar's place. */
-.header-label { position: absolute; z-index: 1; top: 0; left: var(--header-label-inset); height: 100%; color: var(--text-primary); --inspect-color-token: text-primary; --work-glyph-size: var(--header-glyph); --work-label-gap: var(--portfolio-sort-gap); transform: translateX(calc(var(--portfolio-control-size) + var(--portfolio-panel-padding) - var(--header-filter-slot))); transition: transform var(--header-transition); }
-.portfolio-header.is-over-images .header-label { transform: none; }
-.header-label { display: flex; align-items: center; white-space: nowrap; }
-.header-label .feed-filter-control { display: flex; align-items: center; width: auto; height: 100%; }
-.header-label .work-sort-control { width: auto; }
-.header-label a.work-sort-control { position: relative; height: 100%; }
-.header-label a.work-sort-control::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
-.header-label .work-control-dot { transition: opacity var(--header-pop-duration) var(--motion-ease), transform var(--header-pop-duration) var(--motion-ease), filter var(--header-pop-duration) var(--motion-ease); }
-.portfolio-header:not(.is-over-images) .header-label .work-control-dot { opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); }
-
-/* The focused view's details morph into this bar, so it rises above the view and stays there until it has closed. */
-body:has(.project-focus-root) .portfolio-header { z-index: var(--project-focus-header-layer); }
-.portfolio-header.is-project-focus { width: min(calc(var(--project-focus-column-width) - var(--header-narrow-inset)), calc(100% - var(--content-padding-mobile) * 2)); }
-.portfolio-header.is-project-focus .header-fill { left: 0; background-color: var(--header-translucent-fill); -webkit-backdrop-filter: blur(var(--header-translucent-blur)); backdrop-filter: blur(var(--header-translucent-blur)); }
-.portfolio-header.is-project-focus .header-avatar { visibility: hidden; opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); transition-delay: 0s, 0s, 0s, var(--header-pop-duration); }
-.portfolio-header.is-project-focus .header-label { right: var(--header-project-action-slot); transform: translateX(calc(var(--content-padding-mobile) - var(--header-filter-slot))); }
-.portfolio-header.is-project-focus .header-label .feed-filter-control { flex: none; }
-.portfolio-header.is-project-focus .header-project-detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.portfolio-header.is-project-focus .header-label .work-control-dot { opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); }
-.portfolio-header.is-project-focus .header-action { color: var(--text-muted); --inspect-color-token: text-muted; }
-.header-project-detail { margin-left: var(--content-padding-mobile); white-space: pre; color: var(--text-secondary); --inspect-color-token: text-secondary; }
-
-.header-action { position: absolute; z-index: 2; top: 0; right: var(--content-padding-mobile); display: flex; align-items: center; height: 100%; white-space: pre; color: var(--text-secondary); --inspect-color-token: text-secondary; }
+.header-avatar::before, .header-tabs button::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
+.header-label { position: absolute; z-index: 1; top: 0; left: var(--content-padding-mobile); right: calc(var(--header-tabs-width) + var(--portfolio-tab-gap) + var(--content-padding-mobile)); height: 100%; display: flex; align-items: center; gap: var(--portfolio-project-title-gap); white-space: nowrap; color: var(--text-primary); --inspect-color-token: text-primary; transform: translateX(calc(var(--portfolio-control-size) + var(--portfolio-panel-padding) - var(--content-padding-mobile))); transition: transform var(--header-transition), right var(--header-transition); }
+.portfolio-header.is-over-images .header-label { right: calc(var(--header-project-action-slot) + var(--content-padding-mobile)); transform: none; }
+.header-company { flex: none; }
+.header-project-detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); --inspect-color-token: text-secondary; }
+.header-period { position: absolute; right: var(--content-padding-mobile); top: 0; height: 100%; display: flex; align-items: center; color: var(--text-muted); --inspect-color-token: text-muted; }
+.header-tabs { position: absolute; top: 0; right: 0; height: 100%; display: flex; isolation: isolate; transition: opacity var(--portfolio-tab-duration) var(--portfolio-tab-ease), visibility 0s; }
+.header-tabs button { position: relative; height: 100%; border: 0; padding: 0 var(--portfolio-tab-padding); background: transparent; font: inherit; letter-spacing: inherit; color: var(--text-muted); --inspect-color-token: text-muted; }
+.header-tabs button[aria-selected="true"] { color: var(--text-primary); --inspect-color-token: text-primary; }
+.header-tab-highlight { position: absolute; z-index: -1; left: 0; top: 0; height: 100%; width: var(--tab-width); background: var(--bg-secondary-fill); transform: translateX(var(--tab-left)); transition: transform var(--portfolio-tab-duration) var(--portfolio-tab-ease), width var(--portfolio-tab-duration) var(--portfolio-tab-ease); }
+.portfolio-header.is-over-images .header-tabs { opacity: 0; visibility: hidden; pointer-events: none; transition-delay: 0s, var(--portfolio-tab-duration); }
+.portfolio-panels { position: relative; }
+.portfolio-panel[hidden] { display: none; }
+.portfolio-panel[data-active="true"] { position: relative; animation: portfolio-panel-enter var(--portfolio-tab-duration) var(--portfolio-tab-ease) both; }
+.portfolio-panel[data-active="false"]:not([hidden]) { position: absolute; inset: 0 0 auto; pointer-events: none; animation: portfolio-panel-exit var(--portfolio-tab-duration) var(--portfolio-tab-ease) both; }
+.portfolio-panels[data-active-tab="work"] { --panel-enter-x: calc(-1 * var(--portfolio-tab-travel)); }
+.portfolio-panels[data-active-tab="info"] { --panel-enter-x: var(--portfolio-tab-travel); }
+@keyframes portfolio-panel-exit { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(calc(-1 * var(--panel-enter-x))); } }
+@keyframes portfolio-panel-enter { from { opacity: 0; transform: translateX(var(--panel-enter-x)); } to { opacity: 1; transform: none; } }
 
 .portfolio-player { position: relative; display: flex; width: 100%; height: var(--portfolio-control-size); margin-top: var(--portfolio-section-gap); }
 .portfolio-player::before { content: ""; position: absolute; inset: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2) 0; }
@@ -95,18 +86,6 @@ body:has(.project-focus-root) .portfolio-header { z-index: var(--project-focus-h
 .player-track-copy.is-overflowing .player-track-fade-right { animation: homepage-track-right-fade var(--header-marquee-duration) ease-in-out infinite; }
 
 .portfolio-feed { margin-top: var(--portfolio-section-gap); padding-top: var(--portfolio-feed-top); }
-.feed-toolbar { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--portfolio-toolbar-gap); }
-.feed-toolbar > .feed-filter-control { transition: opacity var(--header-pop-duration) var(--motion-ease), filter var(--header-pop-duration) var(--motion-ease), transform var(--header-pop-duration) var(--motion-ease), visibility 0s; }
-.portfolio-v4:has(.portfolio-header.is-over-images) .feed-toolbar > .feed-filter-control { visibility: hidden; opacity: 0; filter: blur(var(--header-pop-blur)); transform: scale(var(--header-pop-scale)); pointer-events: none; transition-delay: 0s, 0s, 0s, var(--header-pop-duration); }
-/* Filter controls share the existing work-control geometry and glyph treatment. */
-.feed-toolbar { --work-glyph-size: var(--work-glyph-desktop-size); --work-label-gap: var(--portfolio-sort-gap); }
-.feed-toolbar .feed-filter-control { margin-left: var(--portfolio-sort-inset); }
-.feed-filter-control .work-control { position: relative; padding: 0; }
-.feed-filter-control .work-label-group { gap: var(--work-label-gap); }
-/* Safari paints native character highlights only when the control's text is selectable. */
-.feed-filter-control:has([data-link-glitch-active]), .feed-filter-control [data-link-glitch-active] { -webkit-user-select: text; user-select: text; }
-/* Keyboard focus shouldn't leave a tile under the fixed header. */
-.portfolio-v4 .homepage-card-trigger { scroll-margin-top: calc(var(--viewport-safe-top) + var(--portfolio-top) + var(--portfolio-control-size) + var(--page-frame)); }
 .feed-projects > [hidden] { display: none; }
 .feed-projects { display: flex; flex-direction: column; gap: var(--portfolio-feed-gap); margin: 0; padding: 0; list-style: none; }
 
@@ -115,22 +94,16 @@ body:has(.project-focus-root) .portfolio-header { z-index: var(--project-focus-h
   .portfolio-v4 .portfolio-intro { padding-inline: var(--content-padding-mobile); }
   /* The bar already sits at the mobile gutter, so scrolling doesn't narrow it further. */
   /* Safari tints its top area from opaque fixed elements near the edge. At 4px below the safe area it pulls the bar's gray; 5px, tested on an iPhone, stays clear. */
-  .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); --header-glyph: var(--page-frame); --work-dot-ratio: var(--work-dot-mobile-ratio); --header-filter-slot: var(--header-filter-mobile-slot); top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }
-  .portfolio-header.is-scrolled, .portfolio-header.is-project-focus { width: calc(100% - var(--content-padding-mobile) * 2); }
-  :is(.header-avatar, .header-action)::before { top: 0; bottom: calc(var(--portfolio-control-mobile-size) - var(--portfolio-hit-size)); }
-  .header-label .feed-filter-control .work-sort-control::before { inset: calc((100% - var(--portfolio-hit-size)) / 2) 0; }
+  .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); --portfolio-tab-gap: var(--portfolio-mobile-feed-gap); --portfolio-tab-padding: var(--page-frame); top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }
+  .portfolio-header.is-scrolled { width: calc(100% - var(--content-padding-mobile) * 2); }
   .portfolio-player { --portfolio-control-size: var(--portfolio-control-mobile-size); --player-track-gap: var(--player-track-mobile-gap); width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
   .portfolio-feed { margin-top: var(--portfolio-mobile-section-gap); padding-top: var(--portfolio-mobile-feed-top); }
-  .feed-toolbar { padding-inline: var(--content-padding-mobile); margin-bottom: var(--portfolio-mobile-toolbar-gap); font: var(--type-bodySans); }
-  .feed-toolbar { --work-glyph-size: var(--page-frame); --work-dot-ratio: var(--work-dot-mobile-ratio); }
-  .feed-filter-control .work-sort-control::before { content: ""; position: absolute; inset: calc(var(--type-body-leading) - var(--portfolio-hit-size)) 0 0; }
   .feed-projects { gap: var(--portfolio-mobile-feed-gap); }
-  .portfolio-v4 .homepage-contact { margin-top: var(--portfolio-mobile-section-gap); padding-inline: var(--content-padding-mobile); }
+  .portfolio-v4 .homepage-contact { font: var(--type-bodySerif); margin-top: var(--portfolio-mobile-section-gap); padding-inline: var(--content-padding-mobile); }
   .portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-mobile-section-gap); padding: 0 var(--content-padding-mobile); }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-v4 *, .portfolio-v4 *::before, .portfolio-v4 *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
-  .feed-toolbar > .feed-filter-control { transition-delay: 0s !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,16 +112,8 @@ body:has(.project-focus-root) .portfolio-header { z-index: var(--project-focus-h
   .player-track-fade { display: none; }
 }
 
-.portfolio-header.has-feed-label .header-label {
-  left: var(--content-padding-mobile);
-  right: var(--content-padding-mobile);
-  transform: translateX(calc(var(--portfolio-control-size) + var(--portfolio-panel-padding) - var(--content-padding-mobile)));
-  pointer-events: none;
-}
-.portfolio-header.has-feed-label.is-over-images .header-label { transform: none; }
-.header-feed-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-
-.portfolio-v4 .homepage-card-media-frame { position: relative; aspect-ratio: 1; height: auto; }
+.portfolio-v4 .homepage-card-media-frame { position: relative; aspect-ratio: 1; height: auto; cursor: auto; }
+.homepage-card-media-frame:not([data-media-kind="image"]) { -webkit-touch-callout: none; }
 .portfolio-v4 .homepage-project-details {
   gap: var(--portfolio-paragraph-gap);
   padding: var(--content-padding-mobile) var(--content-padding-mobile) var(--portfolio-paragraph-gap);

@@ -1,9 +1,18 @@
 # Progress and goals
 
-Last updated 2026-11-25. Branch: `portfolio-v4-redesign`. Update this file when something ships, gets
+Last updated 2026-12-08. Branch: `portfolio-v5-navigation`. Update this file when something ships, gets
 decided, or gets dropped.
 
 ## Where things stand
+
+**Work / Info navigation (2026-12-08)**
+- Started `portfolio-v5-navigation` from the current `portfolio-v4-redesign` branch.
+- Resting header now has the avatar/name identity block and Work / Info tabs. Over a project, it joins into one translucent bar showing company, title and quarter; company and title have a 12px gap. The previous Project names experiment is now the only feed behavior.
+- Desktop content is 700px wide while the intro stays 480px. Header-to-intro and intro-to-feed gaps are 44px desktop and 32px mobile; feed tiles remain one column with 8px / 4px gaps. The requested 2×2 media layout is deferred.
+- Removed the All filter, tile buttons, focused/overlay project entry points and the inspector's old project/feed controls. The previous focus implementation remains unused by the homepage.
+- Info uses the supplied placeholder: the repeated role paragraph, practice paragraph and contacts. Its selected gray tab slides without a spring; incoming/outgoing content shares the same 180ms ease and 12px travel. Media nodes survive tab changes and hidden videos pause after the exit animation. Arrow keys, Home/End and reduced motion are supported.
+- Added semantic tab/transition roles derived from existing spacing and motion tokens. Retained the existing #F6F8FA fill, shared text leading, and 5px mobile top inset (the latter avoids Safari toolbar tinting), rather than Figma's #F7F8FA, fractional leading and 4px inset.
+- Added `scripts/check-portfolio-navigation.mjs`. All 120 tests, TypeScript, component/script lint and the production build pass. Chrome and WebKit at 1440px and 393px verify layout, every reachable project header, exact 12px title gaps, passive tiles, keyboard/rapid tab changes, monotonic highlight motion, retained media nodes, hidden video pause and reduced motion. The final browser checks run against the production build; the development annotation service causes a separate WebKit CORS error.
 
 **Incentives video refresh**
 - Swapped in Liam's subsequent re-render as immutable version `b475604ea9b37d34`, regenerating all four H.264 renditions and three posters. Duration remains 18.45 seconds at 60fps.

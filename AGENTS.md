@@ -12,10 +12,10 @@ Read these before changing anything:
 
 ## Branch and deploy rules
 
-- Work on **`portfolio-v4-redesign`**, branched from `portfolio-v3-homepage` for the November redesign. The v3 branch remains the previous version.
+- Work on **`portfolio-v5-navigation`**, branched from `portfolio-v4-redesign` for the December navigation update. The v4 branch remains the previous version.
 - **Never push to `main`, merge into it, or open a PR against it unless Liam asks.** `main` is still the
   August version.
-- Pull before you start (`git pull origin portfolio-v4-redesign`). Liam works from several machines and
+- Pull before you start (`git pull origin portfolio-v5-navigation`). Liam works from several machines and
   agents, so the branch may have moved.
 - Commit small, focused changes. The subject says what changed; the body says why, especially for anything
   non-obvious. Reverts get their own commit (`git revert`), never a force push.

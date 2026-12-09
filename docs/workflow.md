@@ -4,7 +4,7 @@ How changes get from an editor (laptop, Codex, or Claude on a phone) to somethin
 
 ## Branches and deploys
 
-- **Work branch:** `portfolio-v4-redesign`, branched from `portfolio-v3-homepage` on November 5, 2026. The previous v3 version remains on its original branch.
+- **Work branch:** `portfolio-v5-navigation`, branched from `portfolio-v4-redesign` on December 8, 2026. The previous v4 and v3 versions remain on their original branches.
 - **`main`:** the August version, which is what production serves. Don't push or merge to it unless Liam asks.
 - **Vercel** builds every push. Pushes to `portfolio-v4-redesign` update the verified stable branch preview:
 
@@ -27,7 +27,7 @@ How changes get from an editor (laptop, Codex, or Claude on a phone) to somethin
 
 ## Working from a phone (Codex, Claude)
 
-1. Start the task on `portfolio-v4-redesign`. The agent reads `AGENTS.md` (Codex) or `CLAUDE.md`, which
+1. Start the task on `portfolio-v5-navigation`. The agent reads `AGENTS.md` (Codex) or `CLAUDE.md`, which
    imports it (Claude).
 2. Describe the change. Screenshots of the preview help a lot for visual feedback.
 3. The agent edits, runs `npm test` and `npx tsc --noEmit`, commits, and pushes to the branch.

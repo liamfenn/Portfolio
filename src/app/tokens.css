@@ -146,15 +146,15 @@ body {
 
 /* Centered homepage: the compact feed and expanding identity/music controls. */
 :root {
-  --portfolio-column-width: 552px;
+  --portfolio-column-width: 700px;
   --portfolio-bio-width: 480px;
   --portfolio-section-gap: 44px;
-  --portfolio-header-gap: 72px;
+  --portfolio-header-gap: var(--portfolio-section-gap);
   --portfolio-top: 24px;
   --portfolio-bottom: 60px;
   --portfolio-mobile-bottom: var(--portfolio-mobile-section-gap);
   --portfolio-paragraph-gap: 16px;
-  --portfolio-feed-top: 20px;
+  --portfolio-feed-top: 0px;
   --portfolio-feed-gap: 8px;
   --portfolio-globe-gap: 32px;
   --portfolio-control-size: 32px;
@@ -163,11 +163,17 @@ body {
   --portfolio-hit-size: 44px;
   --portfolio-header-layer: 20;
   --portfolio-control-gap: 3px;
+  --portfolio-tab-gap: var(--page-frame);
+  --portfolio-tab-padding: var(--content-padding-mobile);
+  --portfolio-project-title-gap: var(--content-padding-mobile);
+  --portfolio-tab-duration: var(--project-layout-duration);
+  --portfolio-tab-ease: cubic-bezier(var(--project-layout-ease));
+  --portfolio-tab-travel: var(--content-padding-mobile);
   --portfolio-panel-padding: 10px;
   --portfolio-sort-gap: 6px;
   --portfolio-sort-inset: 4px;
   --portfolio-mobile-section-gap: 32px;
-  --portfolio-mobile-feed-top: 32px;
+  --portfolio-mobile-feed-top: 0px;
   --portfolio-mobile-feed-gap: 4px;
 }
 

@@ -37,7 +37,7 @@ Colors remain independent so the same style can use primary or secondary text.
 These are the four named styles, including the palette lab and inspector UI.
 All use weight 400. Serif styles track at -2%; sans styles track at -1%.
 Change a named style's `--type-*` bundle to update its family, size, weight,
-and leading together. Email and social links use bodySerif. Project details,
+and leading together. Email and social links use captionSerif on desktop and bodySerif on mobile. Project details,
 project dates, and the player's listening status and time use captionSans.
 
 Shared loading surfaces use `Skeleton` and `SkeletonText` in `src/components/skeleton.tsx`.
@@ -60,9 +60,9 @@ On the redesigned homepage, click the avatar in the header to show or hide the i
 
 The redesigned homepage displays **all eleven filled projects, with no blank placeholders**, including Shop’s Developer icons (Q4 26, placeholder description with no stack or contributors), Shopping agent for Milktooth (Q1 26, Next.js and OpenAI API) and two separate Blink previews for Milktooth (Q4 26, UIKit and Metal). The existing project IDs, media, and credits are retained. `ProjectFeed` filters the registry to entries with media.
 
-The November layout uses a centered 552px column, a 480px bio, 8px desktop / 4px mobile tile gaps, and a fixed header bar with the avatar, name, and Contact email link, plus a music player row above the footer. Tapping a project opens one of two views, set by the avatar menu's **Projects** control or `?projects=overlay`: **Focused view** (default) or **Card overlay**. Desktop narrows the bar on scroll. Over the images it turns translucent, the avatar leaves, the name and Contact color-glitch into the current filter and Top, and the filter circle fades, grows, and unblurs in. Clicking the label there cycles All, Shop and Other; scrolling back reverses this. The new spacing roles live in `tokens.css` under `--portfolio-*`, with scoped layout rules in `homepage.css`. The intro and contacts use bodySerif (15/20 desktop, 14/18 mobile). Existing 20/19px leading and #F6F8FA fill are used instead of Figma’s fractional leading and #F7F8FA; the feed uses the shared 552px measure instead of the frame’s 553px rounding.
+The December layout on `portfolio-v5-navigation` uses a centered 700px column and a fixed 480px intro. The header rests as an avatar/name block beside Work / Info tabs. Once project media reaches it, the header joins into a translucent bar showing company, title and quarter with 12px between company and title. Scrolling back restores the tabs. Header-to-intro and intro-to-feed spacing is 44px desktop and 32px mobile, with 8px / 4px gaps between full-width media tiles. The existing fill, type leading and Safari-safe 5px mobile top inset remain shared tokens.
 
-The feed cycles **All → Shop → Other → All**, starting on All. All shows eleven projects, Shop shows eight, and Other shows the three non-Shop projects. One curated order lives in `src/lib/featured-order.json`; filtering preserves that relative order. Excluded tiles are hidden and removed from keyboard/accessibility navigation while their media stays mounted, so returning to a group reuses its players. New projects slot into the curated order by date, after others from their quarter. The existing top/bottom stacking tags are resolved once for the full feed before filtering; a filter never re-sorts the remaining projects.
+Work shows all eleven projects in the curated order from `src/lib/featured-order.json`. Projects are passive media: there is no filter, focused view or card overlay. The Info placeholder follows the supplied Figma screen, including its repeated role paragraph and contact list. The selected tab's gray fill slides with a 180ms ease, matching the content crossfade and directional 12px slide. Media remains mounted while hidden and pauses after the outgoing fade. Reduced motion disables the movement. Arrow keys and Home/End switch tabs; `node scripts/check-portfolio-navigation.mjs [origin]` verifies the current behavior in Chrome and WebKit.
 
 It works on the homepage and the palette lab:
 
@@ -78,13 +78,6 @@ It works on the homepage and the palette lab:
 - **Skeleton preview** keeps the real loading sweep visible over media and dynamic music/weather text
   even after loading finishes. Switch it off to reveal the current content immediately; it resets off
   on reload. Available in the hidden avatar menu, with reduced-motion preferences respected.
-- **Safari edge test** adds opaque green top and purple bottom strips above mobile project focus,
-  using native fixed edges without viewport-positioning JavaScript. Liam confirmed color extension in
-  all Safari tab layouts on iOS 27.2. It stays available for debugging and resets off on reload.
-  Normal focus uses the same placement with #f6f8fa at the top and white at the bottom. A short inward
-  fade sits behind the navigation controls; the edge sampled by Safari stays solid.
-- The hidden avatar menu’s **Projects** control cycles **Focused view → Card overlay** and resets to Focused view, the default, on reload. `?projects=overlay` picks Card overlay on load. Focused view is an opaque full-screen modal: the media keeps playing as it moves into place, the header morphs into the project's company, name, and date with a color glitch, and tapping anywhere except a link, pressing Escape, or on mobile swiping down from the top closes it. If paging left the project's tile off screen, the media collapses in place instead of flying back. Left and Right Arrow move between projects; there are no on-screen controls.
-- **Card overlay** adds Contributors/Stack credits inside the selected tile over an 88% white tint and 10px background blur. The blur surface fades over 180ms; credit rows enter top to bottom and exit bottom to top within the same window. The company and quarter labels color-glitch in with the panel on click, with no hover state, and stay until a second click, another selection, or keyboard focus on another project. Escape closes it. Credits reuse the focused-view component and links; the original video keeps playing in place. Reduced motion shows the surface and credits immediately. There is no shader or entry-style toggle.
 - The intro has two paragraphs: the Shopify role and the Milk Tooth creative practice (one link, to https://milktooth.studio). The site/process paragraph and the `/process` page were removed on 2026-11-07. The comparison variants and Intro toggle have been removed.
 - **Extra bottom space** in the avatar menu sets desktop page bottom padding to 32px instead of 8px
   (48px below the footer content instead of 24px).
@@ -93,54 +86,15 @@ It works on the homepage and the palette lab:
   view. Shortcuts ignore editable fields and modifier keys.
 
 Use `InspectableText` for new visible text, inside its text-style class. Its
-original React content stays mounted, and transitions share the filters' glyph
+original React content stays mounted, and transitions share the header's glyph
 effect. Pair text color declarations with `--inspect-color-token: text-primary`
 so the inspector reports the semantic token; unmatched colors show `unassigned`.
 The inspector reads rendered font metrics and color values at the current width.
 Labels retain the original text styling without added backgrounds or swatches.
 The intro is inspected as one paragraph, using its shared bodySerif style and base color.
 
-Only Shop previews are listed in `src/lib/project-previews.ts`; their badges use
-`--bg-purple-fill`. Other project assets remain available for later use.
-Each project can provide `team: [{ name, href }]` for linked credits in the focused view; the entire Contributors field is hidden when the array is absent or empty.
-The focus view also accepts `description` and `tech: string[]`. The description uses bodySerif. All focus
-text uses the same 600ms opacity fade starting 120ms after opening, staggered 40ms from top to bottom; rows at
-the same height enter together. On exit, the text disappears instantly.
-The backdrop and media start on the same tap.
-Grid hover labels hide immediately for the focus session, so their reverse stream cannot linger behind the moving media.
-Linked credits appear under **Contributors**,
-beside **Stack**, and empty fields are omitted. Stack takes the left column when contributors are absent.
-Projects may override their contributors and stack independently; placeholders retain the shared defaults.
-Focus labels render as ordinary native text without decorative glyph copies.
-Focused media stays inside its original grid button for the entire session. A single controller in
-`src/lib/project-focus-media.ts` positions that element over the overlay's layout slot and shares the
-paging/return transforms. Native video keeps playing through entry, scrolling, paging, and exit; there
-are no focus canvas copies, clock holds, or landing timers. Event-driven scroll/resize updates keep media
-aligned without an idle rendering loop. Text and controls occupy higher overlay layers, and the slot
-provides the media's accessible label while background controls remain inert.
-The dialog wrapper stays unstacked; its panels are viewport-fixed so their layer tokens can sit above
-background menus/globe glyphs and share the same stacking hierarchy as the original grid media.
-Focus text is removed after every staggered exit fade, with its layout height retained. The removal
-paints before the 180ms card return begins; scrolling locks during this sequence. Rendition upgrades wait
-until motion settles and retain one frame only while an actual source change loads; pause/error/policy
-handling remains owned by the shared video coordinator.
-On initial playback, the native video stays visible beneath an opaque skeleton until a presented frame
-has had two paint opportunities, avoiding a simultaneous surface unhide and skeleton removal.
+The homepage no longer imports the earlier focused view or card overlay components. Their helpers and historical checks remain for the earlier redesign; use `check-portfolio-navigation.mjs` for the current homepage.
 
-Left Arrow goes to the previous project and Right Arrow to the next, looping through the displayed order, including
-the active All, Shop or Other filter. Alt/Ctrl/Command shortcuts are left to the browser. Navigation retains
-the overlay, page lock, and media elements, resets the focus content's scroll to the top, and announces
-the current project to screen readers. Closing restores the original page position and opener focus.
-Desktop focus also supports horizontal trackpad/wheel scrolling and Shift+wheel: right advances and left
-returns, one project per finger stroke. New strokes can interrupt a previous fling’s momentum without
-moving the pointer; the idle reset uses the shared 150ms hover duration. On desktop the native scroller
-stays stationary while its panel slides inside it, preserving the wheel target across page changes. Vertical scrolling and pinch zoom remain native.
-Mobile focus also supports horizontal swipes: left advances and right goes back, with the next project
-following the drag. Short/canceled drags snap back; vertical scrolling, pinch zoom, and edge gestures
-remain available. Arrow keys use the same directional whole-page slide on desktop and mobile.
-Paging uses the shared 300ms motion duration and focus easing, shortened for the remaining swipe
-distance. The backdrop, Safari edge strips, bottom fade, and controls stay fixed. Text fades on initial
-open and stays fully readable during page changes. Reduced motion switches pages without sliding.
 The palette lives in `src/lib/palette-toy.ts`, independent of UI colors: 29
 colours kept from a 64-colour, full-spectrum quiz (pinks and raspberries,
 periwinkles through amethysts, light aquas and greens, highlighter yellows). It
@@ -150,7 +104,7 @@ reruns the quiz locally: each colour is previewed as type and glyphs on white
 (Y/N or arrow keys, Backspace to undo), then a final cut; **Copy settings**
 exports the result to bake in as the new default.
 
-Text links repeatedly flash one to three random alphabetic graphemes while hovered or keyboard-focused, never more than 60% at once. The 90ms flashes have random 40–100ms pauses, use the globe’s legible palette, and stop immediately on mouse-out. Native text stays intact via CSS Custom Highlights, beneath the swarm’s masks. Reduced motion disables the flashes; unsupported browsers retain ordinary hover dimming. The contact links also work with inspector display:contents wrappers enabled. The song timestamp opts out with `data-hover-glitch-skip`; alongside the track text, the Spotify block flashes while playing and its icon flashes when idle. The filter control shares the flash on its text and dot; tapping cycles All, Shop and Other on desktop and mobile, on the page and in the header. The tiles stay mounted in one curated DOM order; filtering hides excluded tiles without CSS reordering or sort-specific frame copies. Marks flash on about a third of pulses (`--link-glitch-mark-chance`). Timing and density live in `--link-glitch-*` tokens.
+Text links repeatedly flash one to three random alphabetic graphemes while hovered or keyboard-focused, never more than 60% at once. The 90ms flashes have random 40–100ms pauses, use the globe’s legible palette, and stop immediately on mouse-out. Native text stays intact via CSS Custom Highlights, beneath the swarm’s masks. Reduced motion disables the flashes; unsupported browsers retain ordinary hover dimming. The contact links also work with inspector display:contents wrappers enabled. The song timestamp opts out with `data-hover-glitch-skip`; alongside the track text, the Spotify block flashes while playing and its icon flashes when idle. The tiles stay mounted in one curated DOM order across Work / Info tab changes. Marks flash on about a third of pulses (`--link-glitch-mark-chance`). Timing and density live in `--link-glitch-*` tokens.
 
 The globe and exit ring use their own quiet ripples: a scattered subset of glyphs flickers from a random origin every couple of seconds at rest, and hover or keyboard focus shortens the gaps and colors more of them. This matches the v3 branch.
 
@@ -220,8 +174,8 @@ The color strip and its placement controls have been removed. The music player a
 
 Keep the original high-quality, tagged SDR master and its frame rate. `npm run media:import -- /path/to/master.mp4 --id project-id --alt "Project interaction prototype"` preserves 60fps sources, generates responsive H.264 and posters, validates and uploads immutable files, and updates the imported registry. Use `--local` for an unpublished check. See [`docs/media-workflow.md`](docs/media-workflow.md) for options, playback limits, and device validation.
 
-Every project video uses the same 640/800/1200/1600px ladder (without upscaling), CDN registry, source-rate policy, and poster sizes. `npm run media:audit` checks current delivery; tests enforce the published ladder and CDN policy. Hidden grid videos pause during both video and image focused views, while paging media stays active and neighboring clips preload without playing. The [measured media audit](docs/media-audit.md) records smaller-rendition savings, quality comparisons, and source limitations. Send original exports for new projects; the import workflow handles optimization.
+Every project video uses the same 640/800/1200/1600px ladder (without upscaling), CDN registry, source-rate policy, and poster sizes. `npm run media:audit` checks current delivery; tests enforce the published ladder and CDN policy. Hidden grid videos pause while Info is active and retain their media nodes for the return to Work. The [measured media audit](docs/media-audit.md) records smaller-rendition savings, quality comparisons, and source limitations. Send original exports for new projects; the import workflow handles optimization.
 
-For transparent Ultramock exports, keep the original VP9 WebM and add `--alpha` on macOS. This produces VP9 and HEVC alpha videos, matching-background H.264 mobile versions, and transparent posters. Both Blink previews, Baskets, and Bottom search use this path: the phone sits above the focused desktop header while its gray backdrop stays below it. Desktop verifies actual alpha decoding before selecting a format; mobile uses H.264 without the alpha probe and retains its existing layer order. Full workflow and validation notes are in the media guide.
+For transparent Ultramock exports, keep the original VP9 WebM and add `--alpha` on macOS. This produces VP9 and HEVC alpha videos, matching-background H.264 mobile versions, and transparent posters. Both Blink previews, Baskets, and Bottom search use this path. Desktop verifies actual alpha decoding before selecting a format; mobile uses H.264 without the alpha probe and retains its existing layer order. Full workflow and validation notes are in the media guide.
 
 Video tiles suppress native long-press callouts and text selection; there is no custom media menu. Real image tiles retain native image callouts and hit testing. Ordinary mobile taps still expand tiles. Text selection is also disabled on the globe/exit control and Spotify bar, while the intro and other page text remain selectable.

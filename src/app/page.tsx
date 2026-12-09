@@ -1,5 +1,5 @@
 import { PortfolioFooter } from "@/components/portfolio-footer";
-import { PortfolioHeader } from "@/components/portfolio-header";
+import { PortfolioContent } from "@/components/portfolio-content";
 import { PortfolioPlayer } from "@/components/portfolio-player";
 import { HomepageBio } from "@/components/homepage-bio";
 import { ProjectFeed } from "@/components/project-feed";
@@ -14,7 +14,7 @@ const CONTACT_LINKS = [
 
 function ContactLinks() {
   return (
-    <div className="portfolio-contact homepage-contact text-bodySerif">
+    <div className="portfolio-contact homepage-contact text-captionSerif">
       <a className="portfolio-link-strong" href="mailto:info@fennell.cv"><InspectableText>info@fennell.cv</InspectableText></a>
       <div className="portfolio-socials">
         {CONTACT_LINKS.map(link => <a key={link.label} href={link.href} target="_blank" rel="noreferrer"><InspectableText>{link.label}</InspectableText></a>)}
@@ -26,15 +26,19 @@ function ContactLinks() {
 export default function Home() {
   return (
     <DesignInspector><main className="portfolio-v2 portfolio-v4" data-page-frame>
-      <PortfolioHeader />
-      <header className="portfolio-intro">
+      <PortfolioContent work={<>
+        <header className="portfolio-intro">
           <h1 className="sr-only">Liam Fennell — Product Designer</h1>
           <HomepageBio />
-      </header>
-      <ProjectFeed />
-      <ContactLinks />
-      <PortfolioPlayer />
-      <PortfolioFooter />
+        </header>
+        <ProjectFeed />
+        <ContactLinks />
+        <PortfolioPlayer />
+        <PortfolioFooter />
+      </>} info={<>
+        <header className="portfolio-intro"><HomepageBio infoPlaceholder /></header>
+        <ContactLinks />
+      </>} />
     </main></DesignInspector>
   );
 }

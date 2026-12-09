@@ -40,11 +40,16 @@ function BioLink({ href, children }: { href: string; children: ReactNode }) {
   </a>;
 }
 
-export function HomepageBio() {
-  return <div className="portfolio-bio text-bodySerif">
-    <p><InspectableText>
+function BioRoleParagraph() {
+  return <p><InspectableText>
       I&apos;m a Staff Product Designer at <BioLink href="https://shopify.com">Shopify</BioLink> working somewhere between pixels and code on <BioLink href="https://shop.com/">Shop</BioLink>. Previously, I spent time at <BioLink href="https://s.engineering">OpenPurpose</BioLink> where I designed interfaces for <BioLink href="https://bird.com/">Bird</BioLink>, <BioLink href="https://plasticity.xyz/">Plasticity</BioLink>, and others.
-    </InspectableText></p>
+    </InspectableText></p>;
+}
+
+export function HomepageBio({ infoPlaceholder = false }: { infoPlaceholder?: boolean }) {
+  return <div className="portfolio-bio text-bodySerif">
+    <BioRoleParagraph />
+    {infoPlaceholder && <BioRoleParagraph />}
     <p><InspectableText>
       I also run <BioLink href="https://milktooth.studio">Milk Tooth</BioLink>, a small creative practice and idea incubator. At this time, we’re not open for new business.
     </InspectableText></p>

@@ -30,7 +30,7 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
 
 ## Layout and spacing
 
-The November redesign on `portfolio-v4-redesign` uses a centered 552px column with a 480px intro, 8px desktop / 4px mobile feed gaps, and a fixed 32px desktop / 28px mobile header bar that becomes the feed filter over the images. Mobile projects remain full bleed with 12px text insets. New roles live under `--portfolio-*`; the older frame/grid rules below remain relevant to secondary pages and retained v3 components.
+The December redesign on `portfolio-v5-navigation` uses a centered 700px column with a 480px intro, 8px desktop / 4px mobile feed gaps, and a fixed 32px desktop / 28px mobile header bar. The resting identity and Work / Info tabs join into a company/title/quarter bar over the images, with 12px between company and title. Tabs and their content use a snappy 180ms eased transition without bounce. Mobile projects remain full bleed with 12px text insets. New roles live under `--portfolio-*`; the older frame/grid rules below remain relevant to secondary pages and retained v3 components.
 
 - **Page frame:** 8px around the page (`--page-frame`); text sections add 16px inside it
   (`--content-padding`), or 12px on mobile.
@@ -43,7 +43,7 @@ The November redesign on `portfolio-v4-redesign` uses a centered 552px column wi
 
 - **Three hover patterns, one focus ring:**
   - text links flash a few random letters in the shared glyph palette for the duration of hover or keyboard-visible focus, capped at 60% and three letters at once; text buttons and reduced-motion/unsupported-browser links retain `--hover-dim`;
-  - menu choices darken from `--text-secondary` to `--text-primary`; the All/Shop/Other filter and its dot share the text-link flashes and it taps to change;
+  - menu choices darken from `--text-secondary` to `--text-primary`; the selected Work / Info tab uses `--text-primary` above its sliding gray fill;
   - surfaces (the music player, the avatar) keep full opacity, and their badges slide out instead.
   - Every link and button shares `--focus-ring`.
 - **The playful controls** (globe, exit ring) use motion instead: faster spin, a 1.12× swell, a color glitch.
