@@ -3,7 +3,9 @@ import { AgentDocumentActions } from "@/components/agent-document-actions";
 import { agentProjects, type AgentFile } from "@/lib/agent-portfolio";
 import { CONTACT_LINKS, COSMOS_COLLECTIONS, PORTFOLIO_PROFILE as profile } from "@/lib/portfolio-profile";
 import { geistMono } from "@/lib/portfolio-fonts";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
+import { AgentRow as Row, AgentHeading as Heading, AgentLink as MarkdownLink, AgentNumberGutter as NumberGutter } from "@/components/agent-document-parts";
+import { AgentFooter } from "@/components/agent-footer";
 
 const projects = agentProjects(profile.website);
 const companies = [...new Set(projects.map(project => project.company))];
@@ -13,19 +15,6 @@ function primaryFiles(files: AgentFile[]) {
   const video = files.filter(file => file.format === "mp4").at(-1);
   const image = files.find(file => file.label === "Image");
   return [image, poster, video].filter((file): file is AgentFile => Boolean(file));
-}
-function NumberGutter() { return <span className="agent-row-number" aria-hidden="true" />; }
-function Row({ children, depth = 0, blank = false }: { children?: ReactNode; depth?: number; blank?: boolean }) {
-  return <div className="agent-row" style={{ "--agent-row-depth": depth } as CSSProperties} aria-hidden={blank || undefined}>
-    <NumberGutter /><div className="agent-row-content">{children}</div>
-  </div>;
-}
-function Heading({ level = 2, children }: { level?: 1 | 2 | 3; children: ReactNode }) {
-  const Tag = `h${level}` as "h1" | "h2" | "h3";
-  return <Tag><span className="agent-md-mark" aria-hidden="true">{"#".repeat(level)} </span><InspectableText>{children}</InspectableText></Tag>;
-}
-function MarkdownLink({ href, children, download }: { href: string; children: ReactNode; download?: boolean }) {
-  return <><span className="agent-md-mark" aria-hidden="true">[</span><a href={href.startsWith(profile.website) ? href.slice(profile.website.length) || "/" : href} download={download || undefined}><InspectableText>{children}</InspectableText></a><span className="agent-md-mark" aria-hidden="true">]</span></>;
 }
 
 export function AgentPortfolio() {
@@ -72,9 +61,7 @@ export function AgentPortfolio() {
       <Row depth={1}><MarkdownLink href={`mailto:${profile.email}`}>{profile.email}</MarkdownLink></Row>
       <Row depth={1}>{CONTACT_LINKS.map((item, index) => <span key={item.href}>{index > 0 && <InspectableText> </InspectableText>}<MarkdownLink href={item.href}>{item.label}</MarkdownLink></span>)}</Row>
       <Row blank />
-      <Row><Heading>Colophon</Heading></Row>
-      <Row depth={1}><InspectableText>ABC Otto, ABC Oracle and Geist Mono. Next.js, React and TypeScript. Hosted on Vercel.</InspectableText></Row>
-      <Row blank />
+      <AgentFooter />
     </div>
   </article>;
 }

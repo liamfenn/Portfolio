@@ -148,6 +148,7 @@ body {
 :root {
   --portfolio-column-width: 700px;
   --portfolio-bio-width: 480px;
+  --type-mono-optical-scale: .94;
   --portfolio-section-gap: 44px;
   --portfolio-header-gap: var(--portfolio-section-gap);
   --portfolio-top: 24px;

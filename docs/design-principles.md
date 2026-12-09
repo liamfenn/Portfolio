@@ -24,7 +24,7 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
   opacity.
 - **Type:** the main site uses four styles, `text-bodySerif`, `text-bodySans`, `text-captionSerif`, `text-captionSans`
   (15/20 and 14/19 on desktop, 14/18 and 13/18 on mobile, all weight 400). Pick one; don't set size, leading,
-  or weight by hand. The agent view adds `text-bodyMono` with the same body metrics.
+  or weight by hand. The agent view adds `text-bodyMono` with the shared body leading and a 0.94 optical-size correction for Geist’s larger lowercase.
 - **When a rule depends on another value**, derive it with a custom property instead of repeating the
   number. For example, the sort menu indent is the dot size plus `--work-label-gap`, and the space above the
   mobile globe subtracts `--footer-row-gap`.

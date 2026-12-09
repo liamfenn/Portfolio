@@ -30,5 +30,5 @@ body {
   }
 }
 
-/* The agent reading view keeps the shared body scale in a monospace face. */
-.text-bodyMono { --type-bodyMono: var(--font-weight-regular) var(--type-body-size) / var(--type-body-leading) var(--font-geist-mono), monospace; font: var(--type-bodyMono); letter-spacing: normal; }
+/* Geist's larger lowercase needs an optical correction; the body baseline rhythm stays shared. */
+.text-bodyMono { --type-bodyMono-size: calc(var(--type-body-size) * var(--type-mono-optical-scale)); --type-bodyMono: var(--font-weight-regular) var(--type-bodyMono-size) / var(--type-body-leading) var(--font-geist-mono), monospace; font: var(--type-bodyMono); letter-spacing: normal; }

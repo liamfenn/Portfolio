@@ -1,6 +1,7 @@
-import { PortfolioFooter } from "@/components/portfolio-footer";
+import { SharedPortfolioFooter as PortfolioFooter } from "@/components/portfolio-footer";
 import { PortfolioContent } from "@/components/portfolio-content";
-import { PortfolioPlayer } from "@/components/portfolio-player";
+import { SharedPortfolioPlayer as PortfolioPlayer } from "@/components/portfolio-player";
+import { PortfolioLiveData } from "@/components/portfolio-live-data";
 import { HomepageBio, PortfolioInfoBio } from "@/components/homepage-bio";
 import { ProjectFeed } from "@/components/project-feed";
 import { AgentPortfolio } from "@/components/agent-portfolio";
@@ -22,7 +23,7 @@ function ContactLinks() {
 
 export default function PortfolioLayout({ children }: { children: ReactNode }) {
   return (
-    <DesignInspector><main className="portfolio-v2 portfolio-v4" data-page-frame>
+    <DesignInspector><PortfolioLiveData><main id="portfolio-top" className="portfolio-v2 portfolio-v4" data-page-frame>
       <PortfolioContent work={<>
         <header className="portfolio-intro">
           <h1 className="sr-only">Liam Fennell — Product Designer</h1>
@@ -38,6 +39,6 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
         <ContactLinks />
       </>} markdown={<AgentPortfolio />} />
       {children}
-    </main></DesignInspector>
+    </main></PortfolioLiveData></DesignInspector>
   );
 }

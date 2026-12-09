@@ -5,6 +5,12 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Markdown footer and mono optical sizing (2026-12-09)**
+- Rebuilt the `.md` closing section as numbered Markdown rows: quoted Spotify track/artist/album, a text progress meter while playing or the existing relative listening time when idle, office/copyright/local time/weather, type/build credits, and an EOF row with the letter globe and a native back-to-top link.
+- Work and Markdown share one Spotify and weather subscription through `PortfolioLiveData`. The regular player/footer keep standalone wrappers for the 404 and video-lab routes. The single globe controller moves to the active footer, cancels an in-flight swarm on navigation and preserves its existing entry/return behavior.
+- Added a 0.94 mono optical-size token. Measured lowercase x-heights at a normalized 100px: Oracle 50.7px, Otto 48.44px, Geist Mono 53px. The correction brings bodyMono to 14.1/20 on desktop and 13.16/18 on mobile, between the other body faces optically while retaining their baseline spacing. Other body styles and the serif `.md` tab label keep their metrics.
+- Validation: all 126 tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit at 1440px/393px confirm shared one-request Spotify/weather feeds, live progress, paused history, long-title wrapping, weather failure, no-JavaScript Spotify/back-to-top links, globe entry/return/navigation cancellation and reduced motion. Measured corrected lowercase stays within 1% of the Oracle/Otto average, with exact shared 20px/18px leading. Existing route/export/download, bot, arrow focus, header/alpha and retained-media navigation checks also pass.
+
 **Cosmos collections and agent-view refinements (2026-12-09)**
 - Added the five Info collection rows from Figma 696:9706: gfx, attire, objects, interiors and interface. Downloaded each exact cover to local assets, with 28px square crops, 4px row gaps and 10px label insets. Titles/counts use shared bodySans metrics (15/20 desktop, 14/18 mobile rather than fractional Figma leading). Each full row links to its matching Cosmos collection; displayed counts retain the design snapshot.
 - Shared collection links now appear in the agent reader, Markdown and JSON exports.

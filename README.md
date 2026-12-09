@@ -68,7 +68,7 @@ The views have real URLs: Work at `/`, Info at `/info`, and the agent reading vi
 
 ## Agent reading view
 
-The `.md` label defaults to Otto with 8px desktop / 6px mobile padding. `/ai` uses self-hosted Geist Mono (`public/fonts/GeistMono-Regular.ttf`, OFL license alongside it). `text-bodyMono` is the agent view’s additional style; it reuses body size and leading, with no changes to the original four styles.
+The `.md` label defaults to Otto with 8px desktop / 6px mobile padding. `/ai` uses self-hosted Geist Mono (`public/fonts/GeistMono-Regular.ttf`, OFL license alongside it). `text-bodyMono` is the agent view’s additional style. Geist’s larger lowercase gets a 0.94 optical-size correction (14.1px desktop / 13.16px mobile) while keeping the body’s 20px / 18px line spacing. The four original styles retain their metrics. The correction is `--type-mono-optical-scale` in `tokens.css`, and still follows the shared text-size preview.
 
 | Endpoint | Contents |
 | --- | --- |
@@ -87,7 +87,9 @@ On `/ai`, the portrait swaps to an original square bot through the same 8×8 clu
 
 `src/proxy.ts` redirects recognized OpenAI, Anthropic and Perplexity crawler/fetcher tokens to `/ai`, and negotiates explicit `Accept: text/markdown` requests to `/llms-full.txt`. This selects a public reading format; it is not identity verification or access control. Redirects skip file/API/asset paths and client navigation, use 307/private no-store, and vary on User-Agent and Accept. HTTP Link headers and ordinary HTML/robots links cover unknown agents. Existing Vercel deployment protection still applies to the branch preview.
 
-Run `node scripts/check-agent-editor.mjs [origin]` for desktop/mobile reader treatment, disclosures, animated avatar swaps, per-visit colors, the three debug choices, inter-tab hit areas and reduced motion. Run `node scripts/check-agent-portfolio.mjs [origin]` for routes, no-JavaScript rendering, typography/padding, history, media retention, exports, downloads and crawler redirects in Chrome/WebKit. `npm test` covers the generator and negotiation rules. The layout stays in `src/app/(portfolio)/layout.tsx`; its small page files provide route metadata while the layout retains the panels.
+The document ends with a numbered Markdown footer: a quoted Spotify track/artist block and text progress meter, office/copyright/local time/weather details, the colophon, and an `<!-- EOF -->` row with the letter globe and a back-to-top link. The link works without JavaScript; live fields use useful static fallbacks. The same globe controller moves between Work and `.md`, and leaving a view cancels an active swarm. `PortfolioLiveData` shares one Spotify and weather subscription across both views; the standalone player/footer still support the 404 and video-lab pages.
+
+Run `node scripts/check-agent-footer.mjs [origin]` for shared request counts, live/paused states, long text, no-JavaScript links, optical x-height/leading, globe entry/exit/navigation, and reduced motion. Run `node scripts/check-agent-editor.mjs [origin]` for desktop/mobile reader treatment, disclosures, animated avatar swaps, per-visit colors, the three debug choices, inter-tab hit areas and reduced motion. Run `node scripts/check-agent-portfolio.mjs [origin]` for routes, no-JavaScript rendering, typography/padding, history, media retention, exports, downloads and crawler redirects in Chrome/WebKit. `npm test` covers the generator and negotiation rules. The layout stays in `src/app/(portfolio)/layout.tsx`; its small page files provide route metadata while the layout retains the panels.
 
 ## Design inspector
 

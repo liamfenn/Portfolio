@@ -8,6 +8,7 @@ import { InspectableText } from "@/components/design-inspector";
 import { SkeletonText } from "@/components/skeleton";
 import { useSpotify } from "@/hooks/use-spotify";
 import { trackClockParts, trackPositionAt } from "@/lib/track-clock";
+import { usePortfolioLiveData } from "@/components/portfolio-live-data";
 
 /** The colon stays in the layout so minutes and seconds keep its gap without showing it. */
 function TrackClock({ minutes, seconds }: ReturnType<typeof trackClockParts>) {
@@ -15,8 +16,17 @@ function TrackClock({ minutes, seconds }: ReturnType<typeof trackClockParts>) {
 }
 
 export function PortfolioPlayer() {
+  const spotify = useSpotify();
+  return <PlayerContent spotify={spotify} />;
+}
+
+export function SharedPortfolioPlayer() {
+  const { spotify } = usePortfolioLiveData();
+  return <PlayerContent spotify={spotify} />;
+}
+
+function PlayerContent({ spotify: { data, cachedAt } }: { spotify: ReturnType<typeof useSpotify> }) {
   const [now, setNow] = useState(0);
-  const { data, cachedAt } = useSpotify();
   const reducedMotion = useReducedMotion();
   const trackLine = useRef<HTMLSpanElement>(null);
   const trackContent = useRef<HTMLSpanElement>(null);

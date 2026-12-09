@@ -6,6 +6,7 @@ import { compactWeatherCondition } from "@/lib/weather-condition";
 import { PaletteToy } from "@/components/palette-toy";
 import { InspectableText } from "@/components/design-inspector";
 import { SkeletonText } from "@/components/skeleton";
+import { usePortfolioLiveData } from "@/components/portfolio-live-data";
 
 function getNewYorkTime() {
   return new Date().toLocaleTimeString("en-US", {
@@ -17,7 +18,16 @@ function getNewYorkTime() {
 }
 
 export function PortfolioFooter() {
-  const { data, isLoading } = useWeather();
+  const weather = useWeather();
+  return <FooterContent weather={weather} />;
+}
+
+export function SharedPortfolioFooter() {
+  const { weather } = usePortfolioLiveData();
+  return <FooterContent weather={weather} />;
+}
+
+function FooterContent({ weather: { data, isLoading } }: { weather: ReturnType<typeof useWeather> }) {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {

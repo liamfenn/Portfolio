@@ -10,6 +10,7 @@ import { InspectableText } from "@/components/design-inspector";
 import { usePortfolioExperiments } from "@/components/portfolio-experiments";
 import { GlyphGlobe } from "@/components/glyph-globe";
 import type { GlyphMode } from "@/components/glyph-globe";
+import { usePathname } from "next/navigation";
 
 const STORAGE_KEY = "portfolio-palette-lab-v2";
 // Votes on the first, pastel palette stay saved under the old key, untouched; only the glyph tuning carries over.
@@ -17,6 +18,7 @@ const LEGACY_STORAGE_KEY = "portfolio-palette-lab-v1";
 // The quiz previews each colour as it will be used: thin glyphs on the white page.
 const PREVIEW_GLYPHS = "a&Ro7?g*Q2ks@m0yt%cWb#f5j";
 export function PaletteToy() {
+  const pathname = usePathname();
   const [votes, setVotes] = useState<PaletteVotes>({});
   // Colours voted Yes and then dropped in the final cut, and the order of votes for undo.
   const [cuts, setCuts] = useState<string[]>([]);
@@ -65,7 +67,6 @@ export function PaletteToy() {
       setGlyphs(raw ? saved.glyphs : parsePalettePreferences(legacy).glyphs);
       if (new URLSearchParams(window.location.search).has("palette-lab")) setPaletteLabOpen(true);
       updateMotion();
-      setGlobeHost(document.getElementById("glyph-globe-slot"));
       setReady(true);
     });
     motionQuery.addEventListener("change", updateMotion);
@@ -74,6 +75,17 @@ export function PaletteToy() {
       motionQuery.removeEventListener("change", updateMotion);
     };
   }, [setPaletteLabOpen]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      runRef.current?.abort();
+      runRef.current = null;
+      swarmRef.current = null;
+      setMode("idle");
+      setGlobeHost(document.getElementById(pathname === "/ai" ? "agent-glyph-globe-slot" : "glyph-globe-slot"));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
 
   useEffect(() => {
     if (!ready) return;
