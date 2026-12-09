@@ -170,11 +170,13 @@ body {
   --portfolio-tab-duration: var(--project-layout-duration);
   --portfolio-tab-ease: cubic-bezier(var(--project-layout-ease));
   --portfolio-tab-travel: var(--player-track-gap);
-  --portfolio-tab-scale: .99;
-  --portfolio-tab-blur: 2px;
+  --portfolio-tab-scale: .995;
+  --portfolio-tab-blur: 1px;
+  --portfolio-content-exit-duration: calc(var(--portfolio-tab-duration) / 2);
   --portfolio-markdown-tab-padding: var(--page-frame);
   --portfolio-tabs-inner-gap: 0px;
   --agent-hairline-width: .5px;
+  --agent-hairline-color: color-mix(in srgb, var(--bg-secondary-fill) 80%, var(--text-muted));
   --agent-row-gutter: 4ch;
   --agent-row-indent: 2ch;
   --agent-row-mobile-indent: 1ch;

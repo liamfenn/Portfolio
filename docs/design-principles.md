@@ -31,7 +31,7 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
 
 ## Layout and spacing
 
-The December redesign on `portfolio-v5-navigation` uses a centered 700px column with a 480px intro, 8px desktop / 4px mobile feed gaps, and a fixed 32px desktop / 28px mobile header bar. The resting identity and Work / Info tabs join into a company/title/quarter bar over the images, with 12px between company and title. Tabs and their content use a snappy 180ms eased transition without bounce. Mobile projects remain full bleed with 12px text insets. New roles live under `--portfolio-*`; the older frame/grid rules below remain relevant to secondary pages and retained v3 components.
+The December redesign on `portfolio-v5-navigation` uses a centered 700px column with a 480px intro, 8px desktop / 4px mobile feed gaps, and a fixed 32px desktop / 28px mobile header bar. The resting identity and Work / Info tabs join into a company/title/quarter bar over the images, with 12px between company and title. The selected tab slides for 180ms without bounce; page content hands off with a quick 90ms exit and 180ms entry so text never overlaps. Mobile projects remain full bleed with 12px text insets. New roles live under `--portfolio-*`; the older frame/grid rules below remain relevant to secondary pages and retained v3 components.
 
 - **Page frame:** 8px around the page (`--page-frame`); text sections add 16px inside it
   (`--content-padding`), or 12px on mobile.

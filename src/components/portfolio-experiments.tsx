@@ -8,8 +8,8 @@ export type PageTransitionMode = "surface" | "slide";
 type Experiments = {
   pageTransitionMode: PageTransitionMode;
   setPageTransitionMode: Dispatch<SetStateAction<PageTransitionMode>>;
-  markdownTabMono: boolean;
-  setMarkdownTabMono: Dispatch<SetStateAction<boolean>>;
+  invertedBot: boolean;
+  setInvertedBot: Dispatch<SetStateAction<boolean>>;
   compactTabSpacing: boolean;
   setCompactTabSpacing: Dispatch<SetStateAction<boolean>>;
   paletteLabOpen: boolean;
@@ -21,7 +21,7 @@ type Experiments = {
 };
 const ExperimentsContext = createContext<Experiments>({
   pageTransitionMode: "surface", setPageTransitionMode: () => {},
-  markdownTabMono: false, setMarkdownTabMono: () => {},
+  invertedBot: false, setInvertedBot: () => {},
   compactTabSpacing: false, setCompactTabSpacing: () => {},
   paletteLabOpen: false, setPaletteLabOpen: () => {},
   skeletonPreviewEnabled: false, setSkeletonPreviewEnabled: () => {},
@@ -31,12 +31,12 @@ export const usePortfolioExperiments = () => useContext(ExperimentsContext);
 
 export function PortfolioExperiments({ children }: { children: ReactNode }) {
   const [pageTransitionMode, setPageTransitionMode] = useState<PageTransitionMode>("surface");
-  const [markdownTabMono, setMarkdownTabMono] = useState(false);
+  const [invertedBot, setInvertedBot] = useState(false);
   const [compactTabSpacing, setCompactTabSpacing] = useState(false);
   const [paletteLabOpen, setPaletteLabOpen] = useState(false);
   const [skeletonPreviewEnabled, setSkeletonPreviewEnabled] = useState(false);
   const [safariEdgeTestEnabled, setSafariEdgeTestEnabled] = useState(false);
-  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, markdownTabMono, setMarkdownTabMono, compactTabSpacing, setCompactTabSpacing, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
+  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, invertedBot, setInvertedBot, compactTabSpacing, setCompactTabSpacing, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
     {children}
   </ExperimentsContext.Provider>;
 }

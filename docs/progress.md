@@ -5,6 +5,13 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Info copy and agent detail polish (2026-12-09)**
+- Replaced the repeated Info placeholder with five edited paragraphs: Shopify/Shop since July 2025, minimalism and mobile, simple systems, the portable design harness, and Milk Tooth. Kept the existing bodySerif style, paragraph spacing, 480px measure and contact links.
+- The start date and approach now live in the shared public profile and flow into JSON and Markdown exports. The agent reader also shows the start date.
+- Removed the bot’s black visor; its white eyes animate directly on the visit’s palette color. Replaced the rejected mono-tab toggle with inverted bot colors: gray fill and legible palette eyes that change at each closed blink. Reduced motion freezes them. Desktop hairlines remain 0.5px but now use a semantic color mixed from 80% gray fill / 20% muted text. Row hover stays the original gray fill, and mobile still has no hairlines or hover strips.
+- Left/Right now switch tabs from anywhere outside editing/native controls; focused tabs retain Home/End and arrow navigation. A single visible panel exits for 90ms before its replacement enters for 180ms, with softer 0.5% scale / 1px blur in surface mode, no first-load or idle mode-switch replay, and a live reduced-motion preference. Slide remains a separate mode.
+- Validation: all 126 tests, TypeScript, touched-file lint and the production build pass. Chrome/WebKit at 1440px/393px verify Info copy/measure/body type, matching agent exports, consecutive blink color changes without artwork swaps, global and rapid arrows (including a Safari URL/effect timing fix), editing-control exclusions, a single visible panel in both motion modes, reduced motion and the existing route/download/history/header/alpha/media-retention behavior.
+
 **Agent reader, bot avatar and debug choices (2026-12-09)**
 - The `.md` reader now nests initially collapsed projects beneath company headings. Expanded projects show their description, tools, credits and a short set of download links; the full rendition manifest remains in the machine exports.
 - Desktop adds 0.5px side hairlines, numbered logical rows and hover strips in the exact `--bg-secondary-fill` gray. Mobile omits all three and retains compact text insets with 44px project disclosure targets.

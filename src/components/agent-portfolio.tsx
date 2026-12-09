@@ -42,7 +42,7 @@ export function AgentPortfolio() {
       <Row><InspectableText>A text-first version of my portfolio. Expand a project for its description, credits and files, or read everything in one Markdown file.</InspectableText></Row>
       <Row blank />
       <Row><Heading>Profile</Heading></Row>
-      <Row depth={1}><InspectableText>Currently: </InspectableText><MarkdownLink href={profile.employerUrl}>Shopify</MarkdownLink><InspectableText> / </InspectableText><MarkdownLink href={profile.productUrl}>Shop</MarkdownLink></Row>
+      <Row depth={1}><InspectableText>Currently: </InspectableText><MarkdownLink href={profile.employerUrl}>Shopify</MarkdownLink><InspectableText> / </InspectableText><MarkdownLink href={profile.productUrl}>Shop</MarkdownLink><InspectableText> · since July 2025</InspectableText></Row>
       <Row depth={1}><InspectableText>Previously: </InspectableText><MarkdownLink href={profile.previous.url}>OpenPurpose</MarkdownLink><InspectableText>, designing for </InspectableText><MarkdownLink href="https://bird.com/">Bird</MarkdownLink><InspectableText>, </InspectableText><MarkdownLink href="https://plasticity.xyz/">Plasticity</MarkdownLink><InspectableText>, and others.</InspectableText></Row>
       <Row depth={1}><InspectableText>Practice: </InspectableText><MarkdownLink href={profile.practice.url}>Milk Tooth</MarkdownLink><InspectableText> — a small creative practice and idea incubator. Not open for new business.</InspectableText></Row>
       <Row blank />

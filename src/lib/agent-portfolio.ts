@@ -80,6 +80,7 @@ export function portfolioMarkdown(origin: string, full = false) {
     profile.summary, "",
     `Previously: ${link(profile.previous.company, profile.previous.url)}, designing interfaces for ${profile.previous.projects.map(project => link(project.name, project.url)).join(", ")}, and others.`, "",
     `Liam also runs ${link(profile.practice.name, profile.practice.url)}, ${profile.practice.description.charAt(0).toLowerCase()}${profile.practice.description.slice(1)} ${profile.practice.availability}`, "",
+    "## Approach", "", ...profile.approach.flatMap(paragraph => [paragraph, ""]),
     "## Contact", "", `- Email: ${link(profile.email, `mailto:${profile.email}`)}`, `- Website: ${profile.website}`,
     ...profile.links.map(item => `- ${link(item.label, item.href)}`), "",
     "## Files", "", `- ${link("Agent reading view", absoluteUrl("/ai", origin))}`,

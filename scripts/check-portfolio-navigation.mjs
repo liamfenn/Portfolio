@@ -79,7 +79,7 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.NAV_BROWSE
       await page.waitForTimeout(300);
       assert.equal(await page.locator("#portfolio-work").isVisible(), false);
       assert.equal(await page.locator("#portfolio-info").isVisible(), true);
-      assert.equal(await page.locator("#portfolio-info .portfolio-bio p").count(), 3);
+      assert.equal(await page.locator("#portfolio-info .portfolio-bio p").count(), 5);
       assert.equal(await page.locator("#portfolio-info .portfolio-player, #portfolio-info .portfolio-footer").count(), 0);
       assert.equal(await page.locator(".feed-projects video").evaluateAll(videos => videos.every(video => video.paused)), true);
       await page.getByRole("link", { name: "Info", exact: true }).press("ArrowLeft");

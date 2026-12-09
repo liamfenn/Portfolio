@@ -53,7 +53,6 @@
 .header-tabs a[data-link-glitch-active], .header-tabs a[data-link-glitch-active] * { -webkit-user-select: text; user-select: text; }
 .header-tabs a[aria-current="page"] { color: var(--text-primary); --inspect-color-token: text-primary; }
 .header-tabs a[data-tab="md"] { font: var(--type-bodySerif); letter-spacing: var(--tracking-prose); padding-inline: var(--portfolio-markdown-tab-padding); }
-.portfolio-header[data-markdown-tab-mono] .header-tabs a[data-tab="md"] { font-family: var(--font-geist-mono), monospace; letter-spacing: normal; }
 .portfolio-header[data-compact-tabs] { --portfolio-tab-gap: var(--portfolio-mobile-feed-gap); --portfolio-tabs-inner-gap: var(--portfolio-mobile-feed-gap); }
 .portfolio-header[data-compact-tabs] .header-tabs a::before { inset-inline: calc(-1 * var(--portfolio-tabs-inner-gap) / 2); }
 .portfolio-avatar-artwork, .header-avatar .homepage-album { position: relative; display: block; width: 100%; height: 100%; }
@@ -61,16 +60,17 @@
 .portfolio-header.is-over-images .header-tabs { opacity: 0; visibility: hidden; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); pointer-events: none; transition-delay: 0s, 0s, 0s, var(--header-pop-duration); }
 .portfolio-panels { position: relative; }
 .portfolio-panel[hidden] { display: none; }
-.portfolio-panel[data-active="true"] { position: relative; animation: portfolio-panel-enter var(--portfolio-tab-duration) var(--portfolio-tab-ease) backwards; }
-.portfolio-panel[data-active="false"]:not([hidden]) { position: absolute; inset: 0 0 auto; pointer-events: none; animation: portfolio-panel-exit var(--portfolio-tab-duration) var(--portfolio-tab-ease) both; }
+.portfolio-panel[data-active="true"] { position: relative; }
+.portfolio-panels[data-phase="enter"] .portfolio-panel[data-active="true"] { animation: portfolio-panel-enter var(--portfolio-tab-duration) var(--portfolio-tab-ease) backwards; }
+.portfolio-panels[data-phase="exit"] .portfolio-panel[data-active="true"] { pointer-events: none; animation: portfolio-panel-exit var(--portfolio-content-exit-duration) var(--portfolio-tab-ease) both; }
 .portfolio-panels[data-direction="previous"] { --panel-enter-x: calc(-1 * var(--portfolio-tab-travel)); }
 .portfolio-panels[data-direction="next"] { --panel-enter-x: var(--portfolio-tab-travel); }
 @keyframes portfolio-panel-exit { from { opacity: 1; transform: none; filter: none; } to { opacity: 0; transform: scale(var(--portfolio-tab-scale)); filter: blur(var(--portfolio-tab-blur)); } }
 @keyframes portfolio-panel-enter { from { opacity: 0; transform: scale(var(--portfolio-tab-scale)); filter: blur(var(--portfolio-tab-blur)); } to { opacity: 1; transform: none; filter: none; } }
 
 /* The debug choice keeps slide and surface effects mutually exclusive. */
-.portfolio-panels[data-transition-mode="slide"] .portfolio-panel[data-active="true"] { animation-name: portfolio-panel-slide-enter; }
-.portfolio-panels[data-transition-mode="slide"] .portfolio-panel[data-active="false"]:not([hidden]) { animation-name: portfolio-panel-slide-exit; }
+.portfolio-panels[data-transition-mode="slide"][data-phase="enter"] .portfolio-panel[data-active="true"] { animation-name: portfolio-panel-slide-enter; }
+.portfolio-panels[data-transition-mode="slide"][data-phase="exit"] .portfolio-panel[data-active="true"] { animation-name: portfolio-panel-slide-exit; }
 @keyframes portfolio-panel-slide-enter { from { transform: translateX(var(--panel-enter-x)); } to { transform: none; } }
 @keyframes portfolio-panel-slide-exit { from { transform: none; } to { transform: translateX(calc(-1 * var(--panel-enter-x))); } }
 

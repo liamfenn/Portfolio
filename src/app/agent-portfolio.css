@@ -22,7 +22,7 @@
 @media (min-width: 768px) {
   .agent-document { --agent-indent: var(--agent-row-indent); position: relative; }
   /* Filled edges retain half-pixel geometry in Chromium, which rounds thin borders up. */
-  .agent-document::before, .agent-document::after { content: ""; position: absolute; inset-block: 0; width: var(--agent-hairline-width); background: var(--bg-secondary-fill); pointer-events: none; }
+  .agent-document::before, .agent-document::after { content: ""; position: absolute; inset-block: 0; width: var(--agent-hairline-width); background: var(--agent-hairline-color); pointer-events: none; }
   .agent-document::before { inset-inline-start: 0; }
   .agent-document::after { inset-inline-end: 0; }
   .agent-document-toolbar { padding-inline: var(--content-padding); }

@@ -3,6 +3,7 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { InspectableText } from "@/components/design-inspector";
+import { PORTFOLIO_PROFILE } from "@/lib/portfolio-profile";
 
 export function InlineBioExpansion({ word, children }: { word: string; children?: string }) {
   const [expanded, setExpanded] = useState(false);
@@ -46,12 +47,19 @@ function BioRoleParagraph() {
     </InspectableText></p>;
 }
 
-export function HomepageBio({ infoPlaceholder = false }: { infoPlaceholder?: boolean }) {
+export function HomepageBio() {
   return <div className="portfolio-bio text-bodySerif">
     <BioRoleParagraph />
-    {infoPlaceholder && <BioRoleParagraph />}
     <p><InspectableText>
       I also run <BioLink href="https://milktooth.studio">Milk Tooth</BioLink>, a small creative practice and idea incubator. At this time, we’re not open for new business.
     </InspectableText></p>
+  </div>;
+}
+
+export function PortfolioInfoBio() {
+  return <div className="portfolio-bio text-bodySerif">
+    <p><InspectableText>I’ve been a Staff Product Designer at <BioLink href={PORTFOLIO_PROFILE.employerUrl}>Shopify</BioLink> since July 2025. I spend my days building <BioLink href={PORTFOLIO_PROFILE.productUrl}>Shop</BioLink>.</InspectableText></p>
+    {PORTFOLIO_PROFILE.approach.map(paragraph => <p key={paragraph}><InspectableText>{paragraph}</InspectableText></p>)}
+    <p><InspectableText>I also run <BioLink href={PORTFOLIO_PROFILE.practice.url}>Milk Tooth</BioLink>, a small creative practice and idea incubator. At this time, we’re not open for new business.</InspectableText></p>
   </div>;
 }
