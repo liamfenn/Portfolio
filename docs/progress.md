@@ -6,7 +6,7 @@ decided, or gets dropped.
 ## Where things stand
 
 **Work / Info navigation (2026-12-08)**
-- Started `portfolio-v5-navigation` from the current `portfolio-v4-redesign` branch.
+- Started `portfolio-v5-navigation` from the current `portfolio-v4-redesign` branch. Vercel deployment succeeded; the verified stable branch preview is recorded in `docs/workflow.md`.
 - Resting header now has the avatar/name identity block and Work / Info tabs. Over a project, it joins into one translucent bar showing company, title and quarter; company and title have a 12px gap. The previous Project names experiment is now the only feed behavior.
 - Desktop content is 700px wide while the intro stays 480px. Header-to-intro and intro-to-feed gaps are 44px desktop and 32px mobile; feed tiles remain one column with 8px / 4px gaps. The requested 2×2 media layout is deferred.
 - Removed the All filter, tile buttons, focused/overlay project entry points and the inspector's old project/feed controls. The previous focus implementation remains unused by the homepage.

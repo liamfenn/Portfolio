@@ -6,7 +6,11 @@ How changes get from an editor (laptop, Codex, or Claude on a phone) to somethin
 
 - **Work branch:** `portfolio-v5-navigation`, branched from `portfolio-v4-redesign` on December 8, 2026. The previous v4 and v3 versions remain on their original branches.
 - **`main`:** the August version, which is what production serves. Don't push or merge to it unless Liam asks.
-- **Vercel** builds every push. Pushes to `portfolio-v4-redesign` update the verified stable branch preview:
+- **Vercel** builds every push. Pushes to `portfolio-v5-navigation` update the verified stable branch preview:
+
+  **https://portfolio-git-portfolio-5a5be1-lliamfennell-gmailcoms-projects.vercel.app**
+
+  The previous `portfolio-v4-redesign` preview remains:
 
   **https://portfolio-git-portfolio-8002bc-lliamfennell-gmailcoms-projects.vercel.app**
 
@@ -14,7 +18,7 @@ How changes get from an editor (laptop, Codex, or Claude on a phone) to somethin
 
   **https://portfolio-git-portfolio-cf6d8e-lliamfennell-gmailcoms-projects.vercel.app**
 
-  Each branch link stays the same for that branch, so share it rather than the per-deploy `portfolio-<hash>-…` URLs. Vercel shortened the branch names and assigned `8002bc` to v4 and `cf6d8e` to v3; do not hand-build these URLs.
+  Each branch link stays the same for that branch, so share it rather than the per-deploy `portfolio-<hash>-…` URLs. Vercel shortened the branch names and assigned `5a5be1` to v5, `8002bc` to v4 and `cf6d8e` to v3; do not hand-build these URLs.
 - **The preview is behind Vercel login** (deployment protection). Open it in a browser signed in to
   Liam's Vercel account. Agents can't load it themselves.
 - **Checking a deploy:** the Vercel check on the GitHub commit reports `success` when the preview is ready.
