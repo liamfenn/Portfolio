@@ -10,12 +10,13 @@ import { PROJECTS } from "@/components/project-feed";
 import { useColorScramble } from "@/hooks/use-color-scramble";
 import { FILTER_SCRAMBLE } from "@/lib/text-scramble";
 
-function ProjectDetail({ text, className }: { text: string; className: string }) {
+function ProjectDetail({ text, className, href }: { text: string; className: string; href?: string }) {
   const reducedMotion = useReducedMotion();
   const { ref } = useColorScramble({
     ...FILTER_SCRAMBLE, text, ignore: [], playOnMount: false, speed: reducedMotion ? 0 : FILTER_SCRAMBLE.speed,
   });
-  return <span className={className}><InspectableText text={text}><span className="sr-only">{text}</span><span ref={ref} aria-hidden="true">{text}</span></InspectableText></span>;
+  const content = <InspectableText text={text}><span className="sr-only">{text}</span><span ref={ref} data-hover-glitch-text={href ? "" : undefined} aria-hidden="true">{text}</span></InspectableText>;
+  return href ? <a className={className} href={href} target="_blank" rel="noreferrer">{content}</a> : <span className={className}>{content}</span>;
 }
 
 export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTabChange: (tab: PortfolioTab) => void }) {
@@ -82,7 +83,7 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
       <Image src="/images/redesign/avatar.webp" width={384} height={384} alt="Liam Fennell" priority unoptimized />
     </button>
     <div className={`header-label ${overImages ? "text-bodySans" : "text-bodySerif"}`}>
-      <ProjectDetail text={overImages ? feedProject.company : "Liam Fennell"} className="header-company" />
+      <ProjectDetail text={overImages ? feedProject.company : "Liam Fennell"} className="header-company" href={overImages ? feedProject.companyHref : undefined} />
       {overImages && <ProjectDetail text={feedProject.label} className="header-project-detail" />}
     </div>
     <div ref={tabs} className="header-tabs text-bodySans" role="tablist" aria-label="Portfolio" inert={overImages} aria-hidden={overImages}>

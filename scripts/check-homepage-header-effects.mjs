@@ -38,18 +38,21 @@ for (const engine of [chromium, webkit]) {
       scrollTo({ top: scrollY + card.getBoundingClientRect().top, behavior: "instant" });
       const frames = [];
       const start = performance.now();
-      while (performance.now() - start < 600) {
+      while (performance.now() - start < 750) {
         await new Promise(requestAnimationFrame);
         const period = document.querySelector(".header-period");
         if (!period) continue;
-        frames.push({ opacity: Number(getComputedStyle(period).opacity), right: parseFloat(getComputedStyle(document.querySelector(".header-fill")).right) });
+        frames.push({ opacity: Number(getComputedStyle(period).opacity), transform: getComputedStyle(period).transform, filter: getComputedStyle(period).filter, right: parseFloat(getComputedStyle(document.querySelector(".header-fill")).right) });
       }
       return frames;
     });
     assert.ok(periodFrames.some(frame => frame.right > 1 && frame.opacity === 0), "Quarter stays hidden while the bar expands");
     assert.ok(periodFrames.filter(frame => frame.opacity > 0).every(frame => frame.right === 0), "Quarter appears only after the bar reaches its full width");
     assert.ok(periodFrames.some(frame => frame.opacity > 0 && frame.opacity < 1), "Quarter fades in after the expansion");
+    assert.ok(periodFrames.some(frame => frame.opacity > 0 && frame.opacity < 1 && frame.transform !== "none" && frame.filter !== "none"), "Quarter grows and unblurs during its fade");
     assert.equal(periodFrames.at(-1).opacity, 1);
+    assert.equal(periodFrames.at(-1).transform, "none");
+    assert.equal(periodFrames.at(-1).filter, "none");
     let samples = await pop();
     assert.deepEqual(samples[0], samples[1], "Tabs and avatar share every exit property and timing");
     assert.equal(samples[1].opacity, "0");

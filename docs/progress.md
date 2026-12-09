@@ -5,8 +5,13 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Company links in the scrolling header (2026-12-08)**
+- Restored the project company’s existing destination and new-tab behavior from focused mode: Shop opens `https://shop.com/` and Milk Tooth opens `https://milktooth.studio`.
+- Links use the shared hover flashes, retain the 12px title gap and offer the same 44px hit height as the other header controls. The resting name remains plain text.
+- Extended the navigation browser check to verify every header destination and actual new-tab activation for both companies, including hover flashes. Chrome and WebKit pass at desktop/mobile widths. Popup activation runs after reduced motion releases native decoders, isolating a headless WebKit crash triggered by opening popups during video playback. All 120 tests, TypeScript, touched-file lint and the production build pass.
+
 **Quarter label reveal timing (2026-12-08)**
-- The project quarter waits for the bar’s 360ms width expansion before fading in over the shared 150ms hover duration. The delay applies when entering the feed; changing projects keeps the existing text transition. Scrolling back cancels the reveal by removing the label, and reduced motion removes the delay and fade.
+- The project quarter waits for the bar’s 360ms width expansion before a quick fade, grow and blur over the shared 280ms header pop duration. The delay applies when entering the feed; changing projects keeps the existing text transition. Scrolling back cancels the reveal by removing the label, and reduced motion removes the delay and fade.
 - Extended the browser check to sample the fill’s right edge and quarter opacity frame by frame, ensuring no quarter is visible before the bar reaches full width. Chrome and WebKit pass, including the existing alpha, hover and pop checks and immediate reduced-motion reveal. All 120 tests, TypeScript, script lint and the production build pass.
 
 **Homepage alpha layering and tab effects (2026-12-08)**

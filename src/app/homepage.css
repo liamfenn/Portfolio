@@ -42,9 +42,11 @@
 .header-label { position: absolute; z-index: 1; top: 0; left: var(--content-padding-mobile); right: calc(var(--header-tabs-width) + var(--portfolio-tab-gap) + var(--content-padding-mobile)); height: 100%; display: flex; align-items: center; gap: var(--portfolio-project-title-gap); white-space: nowrap; color: var(--text-primary); --inspect-color-token: text-primary; transform: translateX(calc(var(--portfolio-control-size) + var(--portfolio-panel-padding) - var(--content-padding-mobile))); transition: transform var(--header-transition), right var(--header-transition); }
 .portfolio-header.is-over-images .header-label { right: calc(var(--header-project-action-slot) + var(--content-padding-mobile)); transform: none; }
 .header-company { flex: none; }
+.header-company[href] { position: relative; display: flex; align-items: center; height: 100%; }
+.header-company[href]::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
 .header-project-detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-secondary); --inspect-color-token: text-secondary; }
-.header-period { animation: header-period-enter var(--hover-duration) var(--motion-ease) var(--header-scroll-duration) backwards; position: absolute; right: var(--content-padding-mobile); top: 0; height: 100%; display: flex; align-items: center; color: var(--text-muted); --inspect-color-token: text-muted; }
-@keyframes header-period-enter { from { opacity: 0; } to { opacity: 1; } }
+.header-period { animation: header-period-enter var(--header-pop-duration) var(--motion-ease) var(--header-scroll-duration) backwards; position: absolute; right: var(--content-padding-mobile); top: 0; height: 100%; display: flex; align-items: center; color: var(--text-muted); --inspect-color-token: text-muted; }
+@keyframes header-period-enter { from { opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); } to { opacity: 1; transform: none; filter: none; } }
 .header-tabs { position: absolute; top: 0; right: 0; height: 100%; display: flex; isolation: isolate; transition: opacity var(--header-pop-duration) var(--motion-ease), transform var(--header-pop-duration) var(--motion-ease), filter var(--header-pop-duration) var(--motion-ease), visibility 0s; }
 .header-tabs button { position: relative; height: 100%; border: 0; padding: 0 var(--portfolio-tab-padding); background: transparent; font: inherit; letter-spacing: inherit; color: var(--text-muted); --inspect-color-token: text-muted; }
 /* Native character highlights need selectable text in Safari. */

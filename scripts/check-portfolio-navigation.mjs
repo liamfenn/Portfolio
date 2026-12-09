@@ -8,6 +8,8 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.NAV_BROWSE
     for (const width of [1440, 393].filter(width => !process.env.NAV_WIDTH || width === Number(process.env.NAV_WIDTH))) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       const errors = [];
+      const hoveredCompanies = new Set();
+      await page.context().route(/^https:\/\/(?:shop\.com|milktooth\.studio)\/?$/, route => route.fulfill({ contentType: "text/html", body: "Company link destination" }));
       page.on("pageerror", error => errors.push(error.message));
       await page.goto(`${origin}/?inspect=off`, { waitUntil: "domcontentloaded" });
       await page.evaluate(() => document.fonts.ready);
@@ -48,12 +50,24 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.NAV_BROWSE
           await page.waitForFunction(expected => document.querySelector(".header-company > span:last-child")?.textContent === expected.company, expected);
           await page.waitForFunction(expected => document.querySelector(".header-project-detail > span:last-child")?.textContent === expected.label, expected);
         } catch (error) {
-          await page.screenshot({ path: "/tmp/portfolio-navigation-failure.png" });
+          console.error(error);
+          await page.screenshot({ path: "/tmp/portfolio-navigation-failure.png" }).catch(() => {});
           console.error({ index, expected, actual: await page.locator(".portfolio-header").innerText(), position: await page.evaluate(() => ({ scrollY, height: innerHeight, documentHeight: document.documentElement.scrollHeight })) });
           throw error;
         }
         await page.waitForTimeout(400);
         assert.equal(await page.locator(".header-label").evaluate(node => getComputedStyle(node).gap), "12px");
+        const companyLink = page.locator(".header-label").getByRole("link", { name: expected.company, exact: true });
+        assert.equal(await companyLink.getAttribute("href"), expected.company === "Shop" ? "https://shop.com/" : "https://milktooth.studio");
+        assert.equal(await companyLink.getAttribute("target"), "_blank");
+        assert.equal(await companyLink.getAttribute("rel"), "noreferrer");
+        if (width === 1440 && !hoveredCompanies.has(expected.company)) {
+          await companyLink.hover();
+          if (await page.evaluate(() => Boolean(globalThis.Highlight && CSS.highlights))) {
+            await page.waitForFunction(() => document.querySelector("a.header-company")?.hasAttribute("data-link-glitch-active"));
+          }
+          hoveredCompanies.add(expected.company);
+        }
         await card.locator(".homepage-card-media-frame").click({ position: { x: 20, y: 100 } });
         assert.equal(await page.getByRole("dialog").count(), 0);
       }
@@ -101,6 +115,22 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.NAV_BROWSE
       assert.equal(reduced.duration, "0s");
       assert.equal(reduced.opacity, "1");
       assert.equal(await page.locator("#portfolio-info").isVisible(), false);
+      // Open external destinations after reduced motion releases the native decoders, keeping popup checks independent of playback.
+      if (width === 1440) {
+        for (const company of ["Shop", "Milk Tooth"]) {
+          await page.locator(`.homepage-card[data-company="${company}"]`).first().evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().top, behavior: "instant" }));
+          const link = page.locator(".header-label").getByRole("link", { name: company, exact: true });
+          await link.waitFor({ state: "visible" });
+          const opened = page.waitForEvent("popup");
+          await link.click();
+          const popup = await opened;
+          await popup.waitForURL(/^https:\/\/(?:shop\.com|milktooth\.studio)\//, { waitUntil: "domcontentloaded" });
+          assert.equal(new URL(popup.url()).origin, company === "Shop" ? "https://shop.com" : "https://milktooth.studio");
+          await popup.close();
+          await page.bringToFront();
+        }
+        await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+      }
       await page.screenshot({ path: `/tmp/portfolio-navigation-${engine.name()}-${width}.png` });
       assert.deepEqual(errors, []);
       console.log(JSON.stringify({ browser: engine.name(), width, geometry, projectHeaders: await cards.count(), tabs: true, noBounce: true, mediaRetention: true, reducedMotion: true }));
