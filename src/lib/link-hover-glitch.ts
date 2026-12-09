@@ -53,7 +53,7 @@ export function installLinkHoverGlitch() {
     return link && !link.closest("[inert], .design-inspector, .palette-lab") ? link : null;
   };
   const wanted = () => !reducedMotion.matches && !document.hidden && document.hasFocus()
-    ? (hover.matches && hovered?.matches(":hover") ? hovered : focused?.matches(":focus-visible") ? focused : null)
+    ? (hover.matches && hovered?.matches(":hover") && linkAt(hovered) === hovered ? hovered : focused?.matches(":focus-visible") && linkAt(focused) === focused ? focused : null)
     : null;
   const pulse = () => {
     if (!active?.isConnected || wanted() !== active) { stop(); return; }

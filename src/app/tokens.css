@@ -162,6 +162,7 @@ body {
   --portfolio-icon-size: 16px;
   --portfolio-hit-size: 44px;
   --portfolio-header-layer: 20;
+  --portfolio-alpha-media-layer: calc(var(--portfolio-header-layer) + 1);
   --portfolio-control-gap: 3px;
   --portfolio-tab-gap: var(--page-frame);
   --portfolio-tab-padding: var(--content-padding-mobile);

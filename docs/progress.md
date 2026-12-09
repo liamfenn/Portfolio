@@ -5,6 +5,13 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Homepage alpha layering and tab effects (2026-12-08)**
+- Ready desktop alpha media now scrolls above the home header, using a new layer token derived from the header layer. Its gray tile backing stays below the bar; loading skeletons and opaque H.264 fallbacks are never raised. The existing alpha probe, performance fallback and mobile H.264 policy are unchanged.
+- The tab content’s entry animation no longer retains a stacking context after it finishes, allowing transparent media to reach the header’s layer without moving or duplicating videos.
+- The unselected Work / Info tab uses the existing link hover flashes and dimming. Selecting a hovered tab stops its flashes; selected tabs remain still. Native highlights retain Safari’s selectable-text workaround.
+- The tabs block now shares the avatar’s 280ms opacity / scale / blur / visibility transitions on feed entry and return. The selected tab’s internal gray-fill slide remains unchanged.
+- All 120 tests, TypeScript, touched-file lint and the production build pass. `check-homepage-header-effects.mjs` verifies hover behavior, identical avatar/tab transitions, actual decoded transparency and above-header stacking for all four alpha clips in Chrome (VP9) and WebKit (HEVC), plus the mobile matte fallback and reduced motion. The existing navigation check covers desktop/mobile tabs, widths, titles and retained players.
+
 **Work / Info navigation (2026-12-08)**
 - Started `portfolio-v5-navigation` from the current `portfolio-v4-redesign` branch. Vercel deployment succeeded; the verified stable branch preview is recorded in `docs/workflow.md`.
 - Resting header now has the avatar/name identity block and Work / Info tabs. Over a project, it joins into one translucent bar showing company, title and quarter; company and title have a 12px gap. The previous Project names experiment is now the only feed behavior.

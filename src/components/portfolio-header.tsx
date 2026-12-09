@@ -88,7 +88,7 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
     <div ref={tabs} className="header-tabs text-bodySans" role="tablist" aria-label="Portfolio" inert={overImages} aria-hidden={overImages}>
       <span className="header-tab-highlight" aria-hidden="true" />
       {(["work", "info"] as const).map(value => <button key={value} id={`portfolio-tab-${value}`} data-tab={value} role="tab" type="button"
-        aria-selected={tab === value} aria-controls={`portfolio-${value}`} tabIndex={tab === value ? 0 : -1}
+        data-hover-glitch={tab !== value ? "" : undefined} aria-selected={tab === value} aria-controls={`portfolio-${value}`} tabIndex={tab === value ? 0 : -1}
         onClick={() => onTabChange(value)} onKeyDown={event => {
           if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
           event.preventDefault();
