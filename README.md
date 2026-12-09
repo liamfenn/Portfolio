@@ -37,7 +37,7 @@ Colors remain independent so the same style can use primary or secondary text.
 These are the four named styles, including the palette lab and inspector UI.
 All use weight 400. Serif styles track at -2%; sans styles track at -1%.
 Change a named style's `--type-*` bundle to update its family, size, weight,
-and leading together. Email and social links use captionSerif on desktop and bodySerif on mobile. Project details,
+and leading together. Email and social links use bodySerif on desktop and mobile. Project details,
 project dates, and the player's listening status and time use captionSans.
 
 Shared loading surfaces use `Skeleton` and `SkeletonText` in `src/components/skeleton.tsx`.

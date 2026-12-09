@@ -1,9 +1,13 @@
 # Progress and goals
 
-Last updated 2026-12-08. Branch: `portfolio-v5-navigation`. Update this file when something ships, gets
+Last updated 2026-12-09. Branch: `portfolio-v5-navigation`. Update this file when something ships, gets
 decided, or gets dropped.
 
 ## Where things stand
+
+**Contact body text restored (2026-12-09)**
+- Restored the email and social links on Work and Info to `text-bodySerif` at both breakpoints: 15px / 20px desktop and 14px / 18px mobile. Removed the redundant mobile font override so the shared class and design inspector agree.
+- Verified all five links on both routes at 1440px and 393px in Chrome/WebKit. All 126 tests, TypeScript, touched-file lint and the production build pass.
 
 **Routed tabs and agent portfolio draft (2026-12-08)**
 - Work, Info and the new `.md` tab have real routes at `/`, `/info` and `/ai`. A shared layout retains the existing media nodes and header across client navigation. Links work without JavaScript; direct loads, refresh, browser history and page metadata select the appropriate view.
