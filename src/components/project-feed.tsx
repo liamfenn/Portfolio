@@ -1,10 +1,6 @@
 import { HomepageCard } from "@/components/homepage-card";
-import { PROJECT_PREVIEWS } from "@/lib/project-previews";
-import { placeNewProjects } from "@/lib/project-order";
-import { arrangeProjectGrid } from "@/lib/project-arrangement";
-import featuredOrder from "@/lib/featured-order.json";
-
-export const PROJECTS = arrangeProjectGrid(placeNewProjects(PROJECT_PREVIEWS.filter(project => project.media), featuredOrder.order), 1);
+import { PROJECTS } from "@/lib/portfolio-projects";
+export { PROJECTS } from "@/lib/portfolio-projects";
 
 export function ProjectFeed() {
   return <section className="portfolio-feed" aria-label="Selected work">

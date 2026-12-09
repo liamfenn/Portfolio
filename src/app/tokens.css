@@ -170,6 +170,9 @@ body {
   --portfolio-tab-duration: var(--project-layout-duration);
   --portfolio-tab-ease: cubic-bezier(var(--project-layout-ease));
   --portfolio-tab-travel: var(--content-padding-mobile);
+  --portfolio-tab-scale: .99;
+  --portfolio-tab-blur: 2px;
+  --portfolio-markdown-tab-padding: var(--page-frame);
   --portfolio-panel-padding: 10px;
   --portfolio-sort-gap: 6px;
   --portfolio-sort-inset: 4px;

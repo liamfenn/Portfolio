@@ -50,7 +50,7 @@ export function installLinkHoverGlitch() {
   };
   const linkAt = (target: EventTarget | null) => {
     const link = target instanceof Element ? target.closest<HTMLElement>("main a[href], main [data-hover-glitch], .project-focus-root a[href]") : null;
-    return link && !link.closest("[inert], .design-inspector, .palette-lab") ? link : null;
+    return link && !link.closest("[inert], [data-hover-glitch-skip], .design-inspector, .palette-lab") ? link : null;
   };
   const wanted = () => !reducedMotion.matches && !document.hidden && document.hasFocus()
     ? (hover.matches && hovered?.matches(":hover") && linkAt(hovered) === hovered ? hovered : focused?.matches(":focus-visible") && linkAt(focused) === focused ? focused : null)

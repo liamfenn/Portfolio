@@ -29,3 +29,6 @@ body {
     --type-caption-leading: var(--leading-mobile);
   }
 }
+
+/* The agent reading view keeps the shared body scale in a monospace face. */
+.text-bodyMono { --type-bodyMono: var(--font-weight-regular) var(--type-body-size) / var(--type-body-leading) var(--font-geist-mono), monospace; font: var(--type-bodyMono); letter-spacing: normal; }

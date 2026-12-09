@@ -3,14 +3,10 @@ import { PortfolioContent } from "@/components/portfolio-content";
 import { PortfolioPlayer } from "@/components/portfolio-player";
 import { HomepageBio } from "@/components/homepage-bio";
 import { ProjectFeed } from "@/components/project-feed";
+import { AgentPortfolio } from "@/components/agent-portfolio";
+import { CONTACT_LINKS } from "@/lib/portfolio-profile";
+import type { ReactNode } from "react";
 import { DesignInspector, InspectableText } from "@/components/design-inspector";
-
-const CONTACT_LINKS = [
-  { label: "Twitter", href: "https://x.com/liammm" },
-  { label: "Instagram", href: "https://instagram.com/lliamfennell" },
-  { label: "Cosmos", href: "https://cosmos.so/notliam" },
-  { label: "Github", href: "https://github.com/lliamfennell" },
-];
 
 function ContactLinks() {
   return (
@@ -23,7 +19,7 @@ function ContactLinks() {
   );
 }
 
-export default function Home() {
+export default function PortfolioLayout({ children }: { children: ReactNode }) {
   return (
     <DesignInspector><main className="portfolio-v2 portfolio-v4" data-page-frame>
       <PortfolioContent work={<>
@@ -38,7 +34,8 @@ export default function Home() {
       </>} info={<>
         <header className="portfolio-intro"><HomepageBio infoPlaceholder /></header>
         <ContactLinks />
-      </>} />
+      </>} markdown={<AgentPortfolio />} />
+      {children}
     </main></DesignInspector>
   );
 }

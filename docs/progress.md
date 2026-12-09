@@ -5,6 +5,16 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Routed tabs and agent portfolio draft (2026-12-08)**
+- Work, Info and the new `.md` tab have real routes at `/`, `/info` and `/ai`. A shared layout retains the existing media nodes and header across client navigation. Links work without JavaScript; direct loads, refresh, browser history and page metadata select the appropriate view.
+- `.md` uses Otto with 8px horizontal padding on desktop and 6px on mobile. Its document uses self-hosted Geist Mono with the shared body metrics; the font’s OFL license is bundled. Added the `text-bodyMono` style and semantic tab padding, 0.99 transition scale and 2px transition blur tokens. Work/Info type and spacing stay as before.
+- Content now fades, shrinks, blurs and slides over the same 180ms ease. The active panel clears its stacking context after entry so alpha media can still pass over the header. Reduced motion removes the effects.
+- The draft reading view contains the public profile, 11 curated projects with complete descriptions/tools/credits, a project index, contact links and downloadable posters, images, MP4s and available transparent WebM/MOV renditions. The missing Developer icons description remains unpublished. Profile details come from the existing public bio; no dates, results or private source material were invented.
+- `/llms.txt`, `/llms-full.txt`, `/profile.json` and `/projects/<id>.md` are generated from the shared project data. File URLs use the request origin for bundled assets and retain public CDN URLs; Blob download links use its supported `download=1` form. The page can copy or download the complete Markdown. There is no duplicate video playback in the reading view.
+- Vendor-documented OpenAI, Anthropic and Perplexity agents requesting `/` or `/info` receive a temporary redirect to `/ai`. Explicit Markdown requests receive `/llms-full.txt`. Ordinary browsers/search crawlers, file requests and client navigation keep their normal behavior. Headers, robots.txt and sitemap provide discovery without relying only on detection. Redirects are private/no-store and vary on User-Agent/Accept; no logging, accounts or guestbook were added.
+- References: Rafael Cespedes’ `/agents` and Outpace Studios’ `/ai/about`, with original content and the portfolio’s existing design tokens.
+- Validation: all 126 tests, TypeScript, touched-area lint and the production build pass. Chrome/WebKit at 1440px/393px verify routes, no-JavaScript server rendering, real history/reload, exact serif 8px/6px tab padding, loaded Geist Mono, copy/download bytes, retained media nodes, content fade/scale/blur, reduced motion and the existing home header/alpha/date/company-link behavior. HTTP checks cover every project file, JSON, robots/sitemap, crawler redirects and Markdown negotiation. HEAD checks confirm 20 published primary media files respond with nonzero bytes; 18 CDN downloads advertise attachment headers.
+
 **Company links in the scrolling header (2026-12-08)**
 - Restored the project company’s existing destination and new-tab behavior from focused mode: Shop opens `https://shop.com/` and Milk Tooth opens `https://milktooth.studio`.
 - Links use the shared hover flashes, retain the 12px title gap and offer the same 44px hit height as the other header controls. The resting name remains plain text.

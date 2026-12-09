@@ -46,7 +46,10 @@ tests, the type checker, and a local `npm run build`. Liam checks the look on th
 
 | URL | What it does |
 | --- | --- |
-| `/` | The homepage. |
+| `/` | Work feed. |
+| `/info` | Info view. |
+| `/ai` | Agent reading view (`.md` tab). |
+| `/llms.txt`, `/llms-full.txt`, `/profile.json` | Machine-readable portfolio exports. |
 | `/?palette-lab` | Opens the palette lab: **Colors** (the palette quiz) and **Glyphs** (swarm tuning). |
 | `/?inspect=off`, `/?inspect` | Turns the design inspector off or on in that browser (remembered). |
 

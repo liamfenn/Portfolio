@@ -1,0 +1,122 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { chromium, webkit } from "playwright-core";
+
+const origin = process.argv[2] ?? "http://localhost:3007";
+const request = (path, headers = {}) => fetch(`${origin}${path}`, { headers, redirect: "manual" });
+const index = await request("/llms.txt");
+assert.match(index.headers.get("content-type"), /text\/markdown/);
+assert.ok((await index.text()).includes(`${origin}/projects/shop-01.md`));
+const full = await request("/llms-full.txt");
+const markdown = await full.text();
+assert.ok(markdown.includes("Gyroscope-driven movement"));
+assert.ok(markdown.includes("Transparent WebM"));
+const manifest = await (await request("/profile.json")).json();
+assert.equal(manifest.projects.length, 11);
+for (const project of manifest.projects) {
+  const response = await fetch(project.markdownUrl);
+  assert.equal(response.status, 200);
+  assert.ok((await response.text()).includes(project.description));
+}
+assert.equal((await request("/projects/not-published.md")).status, 404);
+for (const ua of ["GPTBot/1.4", "OAI-SearchBot/1.4", "ChatGPT-User/1.0", "ClaudeBot/1.0", "Claude-SearchBot/1.0", "PerplexityBot/1.0"]) {
+  const response = await request("/", { "User-Agent": ua });
+  assert.equal(response.status, 307);
+  assert.equal(new URL(response.headers.get("location"), origin).pathname, "/ai");
+  assert.match(response.headers.get("vary"), /User-Agent/);
+  assert.match(response.headers.get("cache-control"), /no-store/);
+  assert.equal((await request("/ai", { "User-Agent": ua })).status, 200);
+}
+assert.equal((await request("/", { "User-Agent": "Googlebot/2.1" })).status, 200);
+assert.equal((await request("/", { "User-Agent": "Mozilla/5.0 Chrome/131 Safari/537.36" })).status, 200);
+const negotiated = await request("/ai", { Accept: "text/markdown" });
+assert.equal(new URL(negotiated.headers.get("location"), origin).pathname, "/llms-full.txt");
+assert.match((await request("/ai")).headers.get("link"), /llms-full/);
+assert.ok((await (await request("/robots.txt")).text()).includes("/llms.txt"));
+assert.ok((await (await request("/sitemap.xml")).text()).includes(`${origin}/ai`));
+console.log(JSON.stringify({ endpoints: true, projectFiles: manifest.projects.length, crawlerRedirects: true, contentNegotiation: true }));
+
+for (const engine of [chromium, webkit]) {
+  const browser = await engine.launch({ headless: true, ...(engine === chromium ? { channel: "chrome" } : {}) });
+  try {
+    for (const width of [1440, 393]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true });
+      await context.addInitScript(() => { Object.defineProperty(navigator, "clipboard", { value: { writeText: async text => { window.__copiedMarkdown = text; } }, configurable: true }); });
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      await page.route(/\.(?:mp4|webm|mov)(?:\?|$)/, route => route.abort());
+      await page.goto(`${origin}/ai?inspect=off`);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(300);
+      const nav = page.getByRole("navigation", { name: "Portfolio" });
+      const md = nav.getByRole("link", { name: ".md", exact: true });
+      assert.equal(await md.getAttribute("aria-current"), "page");
+      const style = await md.evaluate(node => { const style = getComputedStyle(node); return { font: style.fontFamily, padding: style.paddingLeft }; });
+      assert.match(style.font, /otto/i);
+      assert.equal(style.padding, width === 1440 ? "8px" : "6px");
+      assert.match(await page.locator(".agent-document").evaluate(node => getComputedStyle(node).fontFamily), /geist/i);
+      assert.equal(await page.evaluate(() => [...document.fonts].some(face => /geist/i.test(face.family) && face.status === "loaded")), true);
+      assert.equal(await page.locator("#portfolio-work").isVisible(), false);
+      assert.equal(await page.locator(".agent-project").count(), 11);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await page.screenshot({ path: `/tmp/agent-portfolio-${engine.name()}-${width}.png` });
+      await page.getByRole("button", { name: "Copy .md", exact: true }).click();
+      await page.waitForFunction(() => window.__copiedMarkdown);
+      assert.equal(await page.evaluate(() => window.__copiedMarkdown), markdown);
+      const downloading = page.waitForEvent("download");
+      await page.getByRole("link", { name: "Download .md", exact: true }).click();
+      const download = await downloading;
+      assert.equal(download.suggestedFilename(), "liam-fennell.md");
+      assert.equal(await readFile(await download.path(), "utf8"), markdown);
+      await page.evaluate(() => { window.__media = [...document.querySelectorAll(".homepage-project-media")]; window.__documentToken = "retained"; });
+      await page.evaluate(() => {
+        window.__panelFrames = [];
+        const sample = () => {
+          const node = document.querySelector('#portfolio-info[data-active="true"]:not([hidden])');
+          if (node) {
+            const style = getComputedStyle(node);
+            window.__panelFrames.push({ opacity: Number(style.opacity), scale: new DOMMatrixReadOnly(style.transform).a, filter: style.filter });
+          }
+          window.__panelFrame = requestAnimationFrame(sample);
+        };
+        sample();
+      });
+      await nav.getByRole("link", { name: "Info", exact: true }).click();
+      await page.waitForURL(`${origin}/info`);
+      await page.waitForTimeout(250);
+      assert.equal(await page.locator("#portfolio-info").isVisible(), true);
+      const frames = await page.evaluate(() => { cancelAnimationFrame(window.__panelFrame); return window.__panelFrames; });
+      assert.ok(frames.some(frame => frame.opacity > 0 && frame.opacity < 1 && frame.scale < 1 && frame.filter !== "none"), "Content fades, shrinks and unblurs with its slide");
+      await nav.getByRole("link", { name: "Work", exact: true }).click();
+      await page.waitForURL(`${origin}/`);
+      await page.waitForTimeout(250);
+      assert.equal(await page.locator("#portfolio-work").isVisible(), true);
+      assert.equal(await page.evaluate(() => window.__documentToken), "retained");
+      assert.equal(await page.evaluate(() => window.__media.every((node, index) => node === document.querySelectorAll(".homepage-project-media")[index])), true);
+      await page.goBack();
+      await page.waitForURL(`${origin}/info`);
+      await page.goBack();
+      await page.waitForURL(`${origin}/ai?inspect=off`);
+      await page.waitForTimeout(250);
+      assert.equal(await page.locator("#portfolio-md").isVisible(), true);
+      await page.reload();
+      assert.equal(await md.getAttribute("aria-current"), "page");
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await nav.getByRole("link", { name: "Info", exact: true }).click();
+      await page.waitForURL(`${origin}/info`);
+      assert.equal(await page.locator("#portfolio-info").evaluate(node => getComputedStyle(node).animationDuration), "0s");
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify({ browser: engine.name(), width, routes: true, font: style, clipboardAndDownload: true, historyAndReload: true, retainedMedia: true, reducedMotion: true }));
+      await context.close();
+    }
+    const noJs = await browser.newContext({ javaScriptEnabled: false });
+    const page = await noJs.newPage();
+    for (const [path, panel] of [["/ai", "md"], ["/info", "info"], ["/", "work"]]) {
+      await page.goto(`${origin}${path}`);
+      assert.equal(await page.locator(`#portfolio-${panel}`).isVisible(), true, `Server renders ${path} without JavaScript`);
+      assert.equal(await page.locator(".header-tabs a").count(), 3);
+    }
+    await noJs.close();
+  } finally { await browser.close(); }
+}

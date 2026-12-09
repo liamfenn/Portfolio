@@ -1,0 +1,23 @@
+.agent-document { color: var(--text-secondary); --inspect-color-token: text-secondary; }
+.agent-document > section { margin-top: var(--portfolio-globe-gap); }
+.agent-document h1, .agent-document h2, .agent-document h3 { font: inherit; color: var(--text-primary); --inspect-color-token: text-primary; margin-bottom: var(--portfolio-paragraph-gap); }
+.agent-document p + p, .agent-document p + ul, .agent-document ul + p, .agent-document details + p { margin-top: var(--portfolio-paragraph-gap); }
+.agent-document a { color: var(--text-primary); --inspect-color-token: text-primary; overflow-wrap: anywhere; }
+.agent-document-file { display: flex; justify-content: space-between; gap: var(--content-padding-mobile); color: var(--text-primary); --inspect-color-token: text-primary; }
+.agent-muted, .agent-md-mark { color: var(--text-muted); --inspect-color-token: text-muted; }
+.agent-document ul, .agent-document ol { padding-left: var(--content-padding); list-style: none; }
+.agent-document li { position: relative; overflow-wrap: anywhere; }
+.agent-document li + li { margin-top: var(--page-frame); }
+.agent-document li::before { content: "-"; position: absolute; right: calc(100% + var(--portfolio-mobile-feed-gap)); color: var(--text-muted); }
+.agent-document-actions { display: flex; flex-wrap: wrap; gap: var(--page-frame) var(--content-padding); margin-top: var(--content-padding-mobile); }
+.agent-document-actions button { padding: 0; border: 0; background: none; color: var(--text-primary); --inspect-color-token: text-primary; font: inherit; }
+.agent-document-actions [role="status"] { color: var(--text-muted); --inspect-color-token: text-muted; }
+.agent-project { scroll-margin-top: calc(var(--portfolio-top) + var(--portfolio-control-size) + var(--portfolio-section-gap)); }
+.agent-renditions { margin-top: var(--portfolio-paragraph-gap); }
+.agent-renditions summary { color: var(--text-secondary); --inspect-color-token: text-secondary; }
+.agent-renditions[open] ul { margin-top: var(--page-frame); }
+@media (max-width: 767px) {
+  .agent-document { padding-inline: var(--content-padding-mobile); }
+  .agent-document-file { flex-wrap: wrap; }
+  .agent-project { scroll-margin-top: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)); }
+}

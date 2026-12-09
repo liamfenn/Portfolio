@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { InspectableText } from "@/components/design-inspector";
-import type { PortfolioTab } from "@/components/portfolio-content";
+import { PORTFOLIO_TABS, type PortfolioTab } from "@/lib/portfolio-navigation";
 import type { ProjectPreview } from "@/lib/project-previews";
-import { PROJECTS } from "@/components/project-feed";
+import { PROJECTS } from "@/lib/portfolio-projects";
 import { useColorScramble } from "@/hooks/use-color-scramble";
 import { FILTER_SCRAMBLE } from "@/lib/text-scramble";
 
@@ -23,7 +24,7 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
   const [scrolled, setScrolled] = useState(false);
   const [feedProject, setFeedProject] = useState<ProjectPreview | null>(null);
   const header = useRef<HTMLDivElement>(null);
-  const tabs = useRef<HTMLDivElement>(null);
+  const tabs = useRef<HTMLElement>(null);
   const overImages = tab === "work" && feedProject !== null;
 
   useEffect(() => {
@@ -86,18 +87,19 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
       <ProjectDetail text={overImages ? feedProject.company : "Liam Fennell"} className="header-company" href={overImages ? feedProject.companyHref : undefined} />
       {overImages && <ProjectDetail text={feedProject.label} className="header-project-detail" />}
     </div>
-    <div ref={tabs} className="header-tabs text-bodySans" role="tablist" aria-label="Portfolio" inert={overImages} aria-hidden={overImages}>
+    <nav ref={tabs} className="header-tabs text-bodySans" aria-label="Portfolio" inert={overImages} aria-hidden={overImages}>
       <span className="header-tab-highlight" aria-hidden="true" />
-      {(["work", "info"] as const).map(value => <button key={value} id={`portfolio-tab-${value}`} data-tab={value} role="tab" type="button"
-        data-hover-glitch={tab !== value ? "" : undefined} aria-selected={tab === value} aria-controls={`portfolio-${value}`} tabIndex={tab === value ? 0 : -1}
-        onClick={() => onTabChange(value)} onKeyDown={event => {
+      {PORTFOLIO_TABS.map(({ value, label, href }, index) => <Link key={value} id={`portfolio-tab-${value}`} data-tab={value} href={href} scroll={false}
+        className={`hover-surface${value === "md" ? " text-bodySerif" : ""}`} data-hover-glitch={tab !== value ? "" : undefined} data-hover-glitch-skip={tab === value ? "" : undefined}
+        aria-current={tab === value ? "page" : undefined} aria-controls={`portfolio-${value}`}
+        onNavigate={() => window.scrollTo({ top: 0, behavior: "instant" })} onKeyDown={event => {
           if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
           event.preventDefault();
-          const next = event.key === "Home" ? "work" : event.key === "End" ? "info" : tab === "work" ? "info" : "work";
-          onTabChange(next);
-          tabs.current?.querySelector<HTMLButtonElement>(`[data-tab="${next}"]`)?.focus();
-        }}><InspectableText>{value === "work" ? "Work" : "Info"}</InspectableText></button>)}
-    </div>
+          const next = PORTFOLIO_TABS[event.key === "Home" ? 0 : event.key === "End" ? PORTFOLIO_TABS.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + PORTFOLIO_TABS.length) % PORTFOLIO_TABS.length];
+          onTabChange(next.value);
+          tabs.current?.querySelector<HTMLAnchorElement>(`[data-tab="${next.value}"]`)?.focus();
+        }}><InspectableText>{label}</InspectableText></Link>)}
+    </nav>
     {overImages && <div className="header-period text-bodySans"><ProjectDetail text={`${feedProject.quarter ? `Q${feedProject.quarter} ` : ""}${String(feedProject.year).slice(-2)}`} className="header-project-period" /></div>}
   </div>;
 }

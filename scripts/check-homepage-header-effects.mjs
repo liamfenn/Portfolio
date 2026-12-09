@@ -11,8 +11,8 @@ for (const engine of [chromium, webkit]) {
     await page.goto(`${origin}/?inspect=off`);
     await page.evaluate(() => document.fonts.ready);
     await page.bringToFront();
-    const info = page.getByRole("tab", { name: "Info", exact: true });
-    const work = page.getByRole("tab", { name: "Work", exact: true });
+    const info = page.getByRole("link", { name: "Info", exact: true });
+    const work = page.getByRole("link", { name: "Work", exact: true });
     const highlights = await page.evaluate(() => Boolean(globalThis.Highlight && CSS.highlights));
     await info.hover();
     if (highlights) await page.waitForFunction(() => document.querySelector('[data-tab="info"]')?.hasAttribute("data-link-glitch-active"));

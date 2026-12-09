@@ -60,9 +60,32 @@ On the redesigned homepage, click the avatar in the header to show or hide the i
 
 The redesigned homepage displays **all eleven filled projects, with no blank placeholders**, including Shop’s Developer icons (Q4 26, placeholder description with no stack or contributors), Shopping agent for Milktooth (Q1 26, Next.js and OpenAI API) and two separate Blink previews for Milktooth (Q4 26, UIKit and Metal). The existing project IDs, media, and credits are retained. `ProjectFeed` filters the registry to entries with media.
 
-The December layout on `portfolio-v5-navigation` uses a centered 700px column and a fixed 480px intro. The header rests as an avatar/name block beside Work / Info tabs. Once project media reaches it, the header joins into a translucent bar showing a linked company, title and quarter with 12px between company and title. Company links keep their existing destinations, open in a new tab and share the text-link hover effect. Scrolling back restores the tabs. The tabs block uses the avatar’s fade, shrink and blur in both directions; the unselected tab shares the text links’ hover flashes. Header-to-intro and intro-to-feed spacing is 44px desktop and 32px mobile, with 8px / 4px gaps between full-width media tiles. The existing fill, type leading and Safari-safe 5px mobile top inset remain shared tokens.
+The December layout on `portfolio-v5-navigation` uses a centered 700px column and a fixed 480px intro. The header rests as an avatar/name block beside Work / Info / .md links. Once project media reaches it, the header joins into a translucent bar showing a linked company, title and quarter with 12px between company and title. Company links keep their existing destinations, open in a new tab and share the text-link hover effect. Scrolling back restores the tabs. The tabs block uses the avatar’s fade, shrink and blur in both directions; the unselected tab shares the text links’ hover flashes. Header-to-intro and intro-to-feed spacing is 44px desktop and 32px mobile, with 8px / 4px gaps between full-width media tiles. The existing fill, type leading and Safari-safe 5px mobile top inset remain shared tokens.
 
 Work shows all eleven projects in the curated order from `src/lib/featured-order.json`. Projects are passive media: there is no filter, focused view or card overlay. The Info placeholder follows the supplied Figma screen, including its repeated role paragraph and contact list. The selected tab's gray fill slides with a 180ms ease, matching the content crossfade and directional 12px slide. Media remains mounted while hidden and pauses after the outgoing fade. Reduced motion disables the movement. Arrow keys and Home/End switch tabs; `node scripts/check-portfolio-navigation.mjs [origin]` verifies the current behavior in Chrome and WebKit.
+
+The views have real URLs: Work at `/`, Info at `/info`, and the agent reading view at `/ai`. Client navigation retains the header and media; no-JavaScript visitors get the same route-specific content. Content shares a small 1% shrink, 2px blur, fade and 12px directional slide over the 180ms tab timing. Reduced motion switches immediately.
+
+## Agent reading view
+
+The `.md` label uses Otto with 8px desktop / 6px mobile padding. `/ai` uses self-hosted Geist Mono (`public/fonts/GeistMono-Regular.ttf`, OFL license alongside it). `text-bodyMono` is the agent view’s additional style; it reuses body size and leading, with no changes to the original four styles.
+
+| Endpoint | Contents |
+| --- | --- |
+| `/ai` | Server-rendered reading view, project index, downloads and copy action |
+| `/llms.txt` | Profile and links to individual project Markdown |
+| `/llms-full.txt` | Complete portfolio, descriptions, credits and every media rendition |
+| `/profile.json` | Structured profile, projects, metadata and media manifest |
+| `/projects/<id>.md` | A single published project with its files |
+| `/robots.txt`, `/sitemap.xml` | File and page discovery |
+
+`src/lib/agent-portfolio.ts` generates the exports from the same curated projects as the feed. Public profile/contact facts are in `portfolio-profile.ts`. The document is a draft: missing descriptions remain explicit and absent contributor lists do not imply solo work. No private notes or unverified outcomes are exported. Images and video files remain served from their existing locations. Blob download URLs add `?download=1`; videos are never embedded in the agent view.
+
+`src/proxy.ts` redirects recognized OpenAI, Anthropic and Perplexity crawler/fetcher tokens to `/ai`, and negotiates explicit `Accept: text/markdown` requests to `/llms-full.txt`. This selects a public reading format; it is not identity verification or access control. Redirects skip file/API/asset paths and client navigation, use 307/private no-store, and vary on User-Agent and Accept. HTTP Link headers and ordinary HTML/robots links cover unknown agents. Existing Vercel deployment protection still applies to the branch preview.
+
+Run `node scripts/check-agent-portfolio.mjs [origin]` for routes, no-JavaScript rendering, typography/padding, history, media retention, exports, downloads and crawler redirects in Chrome/WebKit. `npm test` covers the generator and negotiation rules. The layout stays in `src/app/(portfolio)/layout.tsx`; its small page files provide route metadata while the layout retains the panels.
+
+## Design inspector
 
 It works on the homepage and the palette lab:
 

@@ -45,7 +45,7 @@ weather show placeholders. That's fine for most UI work.
 ## Code rules
 
 - **Tokens only.** Every color, text style, spacing, and motion value comes from `src/app/tokens.css`
-  (colors, spacing, hover and motion) and the four text styles in `src/app/text-styles.css`. When a design
+  (colors, spacing, hover and motion) and the shared text styles in `src/app/text-styles.css` (the four original styles plus `text-bodyMono` for the agent view). When a design
   value is close to a token, use the token and mention the mismatch. Don't add one-off values. Add a new
   token only when no existing role fits, and say so.
 - **Visible text** goes through `InspectableText`, inside one of the text-style classes. Pair every text
@@ -64,7 +64,7 @@ weather show placeholders. That's fine for most UI work.
 
 | Area | Files |
 | --- | --- |
-| Page shell, header, footer slot | `src/app/page.tsx`, `src/app/layout.tsx`, `src/components/portfolio-header.tsx`, `src/components/portfolio-footer.tsx` |
+| Page shell, header, footer slot | `src/app/(portfolio)/layout.tsx`, `src/app/layout.tsx`, `src/components/portfolio-header.tsx`, `src/components/portfolio-footer.tsx` |
 | Global styles, tokens, text styles | `src/app/globals.css`, `src/app/homepage.css`, `src/app/tokens.css`, `src/app/text-styles.css` |
 | Header bar and music player | `src/components/portfolio-header.tsx`, `src/components/portfolio-player.tsx` |
 | Work feed, project views and sorting | `src/components/project-feed.tsx`, `src/components/homepage-card.tsx`, `src/components/project-focus.tsx`, `src/lib/project-previews.ts` |
@@ -75,6 +75,7 @@ weather show placeholders. That's fine for most UI work.
 | Globe and exit ring | `src/components/glyph-globe.tsx` |
 | Palette, palette lab, footer strip | `src/lib/palette-toy.ts`, `src/components/palette-toy.tsx` |
 | Text scramble with color glitch | `src/hooks/use-color-scramble.ts`, `src/lib/text-scramble.ts` |
+| Agent reading view and exports | `src/components/agent-portfolio.tsx`, `src/lib/agent-portfolio.ts`, `src/lib/portfolio-profile.ts`, `src/proxy.ts` |
 | Media registry and video renditions | `src/lib/media-assets.ts`, `src/lib/media-delivery.ts`, `docs/media-workflow.md` |
 
 ## Known gotchas
