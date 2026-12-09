@@ -5,6 +5,10 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Quarter label reveal timing (2026-12-08)**
+- The project quarter waits for the bar’s 360ms width expansion before fading in over the shared 150ms hover duration. The delay applies when entering the feed; changing projects keeps the existing text transition. Scrolling back cancels the reveal by removing the label, and reduced motion removes the delay and fade.
+- Extended the browser check to sample the fill’s right edge and quarter opacity frame by frame, ensuring no quarter is visible before the bar reaches full width. Chrome and WebKit pass, including the existing alpha, hover and pop checks and immediate reduced-motion reveal. All 120 tests, TypeScript, script lint and the production build pass.
+
 **Homepage alpha layering and tab effects (2026-12-08)**
 - Ready desktop alpha media now scrolls above the home header, using a new layer token derived from the header layer. Its gray tile backing stays below the bar; loading skeletons and opaque H.264 fallbacks are never raised. The existing alpha probe, performance fallback and mobile H.264 policy are unchanged.
 - The tab content’s entry animation no longer retains a stacking context after it finishes, allowing transparent media to reach the header’s layer without moving or duplicating videos.
