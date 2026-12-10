@@ -24,7 +24,7 @@ export function AgentFooter() {
   const reducedMotion = useReducedMotionPreference();
   const [now, setNow] = useState(0);
   useEffect(() => {
-    if (pathname !== "/ai") return;
+    if (pathname !== "/agents") return;
     let timer = 0;
     const tick = () => {
       if (!document.hidden) setNow(Date.now());

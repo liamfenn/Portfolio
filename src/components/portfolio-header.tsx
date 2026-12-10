@@ -43,7 +43,7 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
       if (tab === "work" && feed.getBoundingClientRect().bottom > line) {
         // Hold the preceding project through the gap until the next media reaches the bar.
         for (const card of cards) {
-          if (card.getBoundingClientRect().top > line) break;
+          if ((card.querySelector(".homepage-card-media-frame") ?? card).getBoundingClientRect().top > line) break;
           project = PROJECTS.find(project => project.id === card.dataset.projectId) ?? null;
         }
       }
@@ -67,37 +67,36 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
   useEffect(() => {
     const group = tabs.current;
     const selected = group?.querySelector<HTMLElement>(`[data-tab="${tab}"]`);
-    if (!group || !selected) return;
+    if (!group) return;
     const update = () => {
       header.current?.style.setProperty("--header-tabs-width", `${group.offsetWidth}px`);
-      group.style.setProperty("--tab-left", `${selected.offsetLeft}px`);
-      group.style.setProperty("--tab-width", `${selected.offsetWidth}px`);
+      group.style.setProperty("--tab-left", `${selected?.offsetLeft ?? 0}px`);
+      group.style.setProperty("--tab-width", `${selected?.offsetWidth ?? 0}px`);
     };
     const observer = new ResizeObserver(update);
     observer.observe(group);
-    observer.observe(selected);
+    if (selected) observer.observe(selected);
     update();
     return () => observer.disconnect();
-  }, [tab]);
+  }, [tab, overImages, compactTabSpacing]);
 
-  return <div ref={header} data-compact-tabs={compactTabSpacing || undefined} className={`portfolio-header${scrolled ? " is-scrolled" : ""}${overImages ? " is-over-images" : ""}`}>
+  return <div ref={header} data-agent-page={tab === "md" || undefined} data-compact-tabs={compactTabSpacing || undefined} className={`portfolio-header${scrolled ? " is-scrolled" : ""}${overImages ? " is-over-images" : ""}`}>
     <span className="header-fill" aria-hidden="true" />
     <button className="header-avatar hover-surface" type="button" data-inspector-toggle aria-label="Open design controls" inert={overImages}>
       <PortfolioAvatar agent={tab === "md"} />
     </button>
-    <div className={`header-label ${overImages ? "text-bodySans" : "text-bodySerif"}`}>
-      <ProjectDetail text={overImages ? feedProject.company : "Liam Fennell"} className="header-company" href={overImages ? feedProject.companyHref : undefined} />
-      {overImages && <ProjectDetail text={feedProject.label} className="header-project-detail" />}
+    <div id="portfolio-file-title" className="header-label text-bodySerif">
+      <ProjectDetail text={overImages ? feedProject.company : tab === "md" ? "liam.md" : "Liam Fennell"} className="header-company" href={overImages ? feedProject.companyHref : undefined} />
     </div>
-    <nav ref={tabs} className="header-tabs text-bodySans" aria-label="Portfolio" inert={overImages} aria-hidden={overImages}
+    <nav ref={tabs} className="header-tabs text-bodySans" aria-label="Portfolio"
       onPointerDown={event => { delete event.currentTarget.dataset.arrowFocus; }}
       onKeyDown={event => { if (event.key === "Tab") delete event.currentTarget.dataset.arrowFocus; }}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) delete event.currentTarget.dataset.arrowFocus; }}>
       <span className="header-tab-highlight" aria-hidden="true" />
       {PORTFOLIO_TABS.map(({ value, label, href }, index) => <Link key={value} id={`portfolio-tab-${value}`} data-tab={value} href={href} scroll={false}
-        className={`hover-surface${value === "md" ? " text-bodySerif" : ""}`} data-hover-glitch={tab !== value ? "" : undefined} data-hover-glitch-skip={tab === value ? "" : undefined}
+        className="hover-surface" data-hover-glitch={tab !== value ? "" : undefined} data-hover-glitch-skip={tab === value ? "" : undefined}
         aria-current={tab === value ? "page" : undefined} aria-controls={`portfolio-${value}`}
-        onNavigate={() => window.scrollTo({ top: 0, behavior: "instant" })} onKeyDown={event => {
+        onNavigate={() => { if (tab === value) window.scrollTo({ top: 0, behavior: "instant" }); }} onKeyDown={event => {
           if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
           event.preventDefault();
           if (tabs.current) tabs.current.dataset.arrowFocus = "";
@@ -106,6 +105,5 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
           tabs.current?.querySelector<HTMLAnchorElement>(`[data-tab="${next.value}"]`)?.focus();
         }}><InspectableText>{label}</InspectableText></Link>)}
     </nav>
-    {overImages && <div className="header-period text-bodySans"><ProjectDetail text={`${feedProject.quarter ? `Q${feedProject.quarter} ` : ""}${String(feedProject.year).slice(-2)}`} className="header-project-period" /></div>}
   </div>;
 }

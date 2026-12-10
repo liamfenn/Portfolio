@@ -221,7 +221,7 @@ body {
   --player-track-mobile-gap: 20px;
   --player-artist-gap: 6px;
   --header-translucent-fill: color-mix(in srgb, var(--bg-fill) 72%, transparent);
-  --header-translucent-blur: 6px;
+  --header-translucent-blur: var(--portfolio-mobile-feed-gap);
   --header-scroll-duration: 360ms;
   --header-scroll-ease: cubic-bezier(.4, 0, .2, 1);
   --scroll-top-min-duration: var(--motion-duration);

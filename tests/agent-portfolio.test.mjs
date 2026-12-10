@@ -61,9 +61,10 @@ test("recognized AI requests go to the reading view without redirect loops or ch
   for (const agent of ["GPTBot/1.4", "OAI-SearchBot/1.4", "ChatGPT-User/1.0", "ClaudeBot/1.0", "Claude-User", "Claude-SearchBot", "Claude-Agent", "PerplexityBot/1.0", "Perplexity-User/1.0"]) {
     const userAgent = `Mozilla/5.0 (compatible; ${agent}; example.com)`;
     assert.equal(isAgentUserAgent(userAgent), true);
-    assert.equal(agentDestination("/", userAgent, "text/html"), "/ai");
-    assert.equal(agentDestination("/info", userAgent, "text/html"), "/ai");
-    assert.equal(agentDestination("/ai", userAgent, "text/html"), null);
+    assert.equal(agentDestination("/", userAgent, "text/html"), "/agents");
+    assert.equal(agentDestination("/info", userAgent, "text/html"), "/agents");
+    assert.equal(agentDestination("/agents", userAgent, "text/html"), null);
+    assert.equal(agentDestination("/ai", userAgent, "text/html"), "/agents");
     assert.equal(agentDestination("/profile.json", userAgent, "*/*"), null);
     assert.equal(agentDestination("/", userAgent, "text/html", true), null);
   }
@@ -76,7 +77,7 @@ test("explicit Markdown negotiation respects quality values and preserves file r
   assert.equal(prefersMarkdown("text/html;q=1, text/markdown;q=0.2"), false);
   assert.equal(prefersMarkdown("text/markdown;q=0, */*"), false);
   assert.equal(prefersMarkdown("text/markdown;q=invalid"), false);
-  assert.equal(agentDestination("/ai", "", "text/markdown"), "/llms-full.txt");
+  assert.equal(agentDestination("/agents", "", "text/markdown"), "/llms-full.txt");
   assert.equal(agentDestination("/projects/shop-01.md", "GPTBot/1.4", "text/markdown"), null);
 });
 

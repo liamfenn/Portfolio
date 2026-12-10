@@ -11,4 +11,4 @@ export function proxy(request: NextRequest) {
   if (destination) response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
-export const config = { matcher: ["/", "/info", "/ai"] };
+export const config = { matcher: ["/", "/info", "/agents", "/ai"] };

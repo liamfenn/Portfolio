@@ -35,7 +35,7 @@ export function agentProjects(origin: string) {
     description: project.description ?? "Description not yet published.",
     tools: project.tech ?? [], contributors: project.team ?? [],
     markdownUrl: absoluteUrl(`/projects/${project.id}.md`, origin),
-    pageUrl: absoluteUrl(`/ai#project-${project.id}`, origin),
+    pageUrl: absoluteUrl(`/agents#project-${project.id}`, origin),
     media: project.media ? {
       kind: project.media.kind, alt: project.media.alt, width: project.media.width, height: project.media.height,
       ...(project.media.kind === "video" ? { durationSeconds: project.media.duration, framesPerSecond: project.media.frameRate } : {}),
@@ -85,7 +85,7 @@ export function portfolioMarkdown(origin: string, full = false) {
     "## Collections", "", profile.references, "", ...profile.collections.map(collection => `- ${link(collection.title, collection.url)}`), "",
     "## Contact", "", `- Email: ${link(profile.email, `mailto:${profile.email}`)}`, `- Website: ${profile.website}`,
     ...profile.links.map(item => `- ${link(item.label, item.href)}`), "",
-    "## Files", "", `- ${link("Agent reading view", absoluteUrl("/ai", origin))}`,
+    "## Files", "", `- ${link("Agent reading view", absoluteUrl("/agents", origin))}`,
     `- ${link("Index and overview", profile.files.index)}`, `- ${link("Full portfolio with every project and media file", profile.files.full)}`, `- ${link("Structured profile and media manifest (JSON)", profile.files.json)}`, "",
     "## Reading the work", "",
     "Project IDs distinguish separate studies with the same title. Dates refer to the work shown. Descriptions and contributor credits are shared with the visual portfolio. An omitted contributor list means no list has been published.", "",

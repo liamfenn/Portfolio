@@ -14,6 +14,8 @@ type Experiments = {
   setBotColorMode: Dispatch<SetStateAction<BotColorMode>>;
   compactTabSpacing: boolean;
   setCompactTabSpacing: Dispatch<SetStateAction<boolean>>;
+  infoFullWidth: boolean;
+  setInfoFullWidth: Dispatch<SetStateAction<boolean>>;
   paletteLabOpen: boolean;
   setPaletteLabOpen: Dispatch<SetStateAction<boolean>>;
   skeletonPreviewEnabled: boolean;
@@ -23,8 +25,9 @@ type Experiments = {
 };
 const ExperimentsContext = createContext<Experiments>({
   pageTransitionMode: "surface", setPageTransitionMode: () => {},
-  botColorMode: "original", setBotColorMode: () => {},
+  botColorMode: "inverted", setBotColorMode: () => {},
   compactTabSpacing: false, setCompactTabSpacing: () => {},
+  infoFullWidth: false, setInfoFullWidth: () => {},
   paletteLabOpen: false, setPaletteLabOpen: () => {},
   skeletonPreviewEnabled: false, setSkeletonPreviewEnabled: () => {},
   safariEdgeTestEnabled: false, setSafariEdgeTestEnabled: () => {},
@@ -33,12 +36,13 @@ export const usePortfolioExperiments = () => useContext(ExperimentsContext);
 
 export function PortfolioExperiments({ children }: { children: ReactNode }) {
   const [pageTransitionMode, setPageTransitionMode] = useState<PageTransitionMode>("surface");
-  const [botColorMode, setBotColorMode] = useState<BotColorMode>("original");
+  const [botColorMode, setBotColorMode] = useState<BotColorMode>("inverted");
   const [compactTabSpacing, setCompactTabSpacing] = useState(false);
+  const [infoFullWidth, setInfoFullWidth] = useState(false);
   const [paletteLabOpen, setPaletteLabOpen] = useState(false);
   const [skeletonPreviewEnabled, setSkeletonPreviewEnabled] = useState(false);
   const [safariEdgeTestEnabled, setSafariEdgeTestEnabled] = useState(false);
-  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, compactTabSpacing, setCompactTabSpacing, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
+  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, compactTabSpacing, setCompactTabSpacing, infoFullWidth, setInfoFullWidth, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
     {children}
   </ExperimentsContext.Provider>;
 }

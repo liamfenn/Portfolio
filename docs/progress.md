@@ -5,6 +5,14 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Connected navigation and inline project details (2026-12-10)**
+- Applied Figma 700:11098 / 700:10996: connected translucent header, persistent Work/Info tabs, serif linked company on scroll and the existing avatar exit/return. Kept shared gray/type tokens and the Safari-safe mobile inset; used the shared 4px role for reference blur.
+- Removed the Work intro. Every media tile now has an inline date/title/More heading (700:11115 / 700:11089). More/Less uses the color glitch, shared descriptions/credits/stack and a 180ms disclosure. One section stays expanded, and scroll compensation preserves the clicked heading while a previous section closes; user input cancels compensation. Native exclusive disclosures provide the no-JavaScript fallback. Media remains passive and mounted, including desktop alpha layers.
+- Moved the bot/`liam.md` entry below Work and Info content (702:12021). `/agents` is canonical, with a permanent `/ai` redirect; reader metadata, crawler destinations, exports, robots, sitemap and the single globe controller use it. The agent header follows 708:12411 with the bot/filename and two unselected tabs. Its default bot matches the gray background/colored-eye reference; all three debug color modes remain.
+- Mobile horizontal swipes page between Work and Info, preserving vertical scrolling, zoom, controls and browser edge gestures. Arrow keys cycle the two top-level tabs. Scroll resets occur between outgoing and incoming panels, avoiding an old-content jump.
+- Added a desktop Info-width debug toggle: biography and Cosmos collection rows switch together between fixed 480px and full 700px, with mobile unchanged.
+- Validation: 128 unit tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit at 1440px/393px cover routes/history, no-JavaScript pages/disclosures, stable accordion anchoring, both Info widths, retained media, arrow focus, swipe intent, all bot/debug modes, exports/downloads, live Markdown footer and the single shared globe/API subscriptions. Native Chrome touch injection confirms horizontal paging and uninterrupted vertical scrolling. All four alpha clips decode with transparent corners and paint above the header in both desktop engines; mobile keeps its opaque fallback.
+
 **Final Info copy and layout (2026-12-10)**
 - Applied the approved six paragraphs from Figma 706:12252, including “taken an interest,” the OpenPurpose paragraph and the references introduction. Retained linked Shopify/Shop/Bird/Plasticity/OpenPurpose names and shared bodySerif metrics. The revised approach and references also flow into the Markdown and JSON exports.
 - Info now continues from collections/contact links into the existing live Spotify player and regular footer. All three tabs share one API subscription and one globe controller, which moves between unique footer slots. Mobile bio/collections use the frame’s 12px inner padding around the group.

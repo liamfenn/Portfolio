@@ -15,8 +15,8 @@ export function prefersMarkdown(accept: string) {
 }
 
 export function agentDestination(pathname: string, userAgent: string, accept: string, clientNavigation = false) {
-  if (clientNavigation || !["/", "/info", "/ai"].includes(pathname)) return null;
+  if (clientNavigation || !["/", "/info", "/agents", "/ai"].includes(pathname)) return null;
   if (prefersMarkdown(accept)) return "/llms-full.txt";
-  return pathname !== "/ai" && isAgentUserAgent(userAgent) ? "/ai" : null;
+  return pathname !== "/agents" && isAgentUserAgent(userAgent) ? "/agents" : null;
 }
 export const AGENT_LINK_HEADER = '</llms.txt>; rel="describedby"; type="text/markdown", </llms-full.txt>; rel="alternate"; type="text/markdown", </profile.json>; rel="alternate"; type="application/json"';
