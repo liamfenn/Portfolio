@@ -73,7 +73,14 @@ for (const engine of [chromium, webkit]) {
       await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
       await page.waitForFunction(() => document.querySelector("#glyph-globe-slot .glyph-globe"));
       assert.equal(await page.locator("#agent-glyph-globe-slot .glyph-globe").count(), 0);
-      assert.ok((await page.locator(".portfolio-player").innerText()).includes(fixture.title));
+      assert.ok((await page.locator("#portfolio-work .portfolio-player").innerText()).includes(fixture.title));
+      await nav.getByRole("link", { name: "Info", exact: true }).click();
+      await page.waitForURL(`${origin}/info`);
+      await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
+      await page.waitForFunction(() => document.querySelector("#info-glyph-globe-slot .glyph-globe"));
+      assert.ok((await page.locator("#portfolio-info .portfolio-player").innerText()).includes(fixture.title));
+      assert.ok((await page.locator("#portfolio-info .portfolio-footer").innerText()).includes("Clear at 48°F"));
+      assert.equal(await page.locator(".glyph-globe").count(), 1, "Info reuses the same globe controller");
       await nav.getByRole("link", { name: ".md", exact: true }).click();
       await page.waitForURL(`${origin}/ai`);
       await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");

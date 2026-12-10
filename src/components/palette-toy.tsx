@@ -82,7 +82,7 @@ export function PaletteToy() {
       runRef.current = null;
       swarmRef.current = null;
       setMode("idle");
-      setGlobeHost(document.getElementById(pathname === "/ai" ? "agent-glyph-globe-slot" : "glyph-globe-slot"));
+      setGlobeHost(document.getElementById(pathname === "/ai" ? "agent-glyph-globe-slot" : pathname === "/info" ? "info-glyph-globe-slot" : "glyph-globe-slot"));
     });
     return () => cancelAnimationFrame(frame);
   }, [pathname]);

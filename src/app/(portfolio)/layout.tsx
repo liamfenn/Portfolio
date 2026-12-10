@@ -34,9 +34,13 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
         <PortfolioPlayer />
         <PortfolioFooter />
       </>} info={<>
-        <header className="portfolio-intro"><h1 className="sr-only">About Liam Fennell</h1><PortfolioInfoBio /></header>
-        <PortfolioCollections />
+        <div className="portfolio-info-main">
+          <header className="portfolio-intro"><h1 className="sr-only">About Liam Fennell</h1><PortfolioInfoBio /></header>
+          <PortfolioCollections />
+        </div>
         <ContactLinks />
+        <PortfolioPlayer />
+        <PortfolioFooter placement="info" />
       </>} markdown={<AgentPortfolio />} />
       {children}
     </main></PortfolioLiveData></DesignInspector>

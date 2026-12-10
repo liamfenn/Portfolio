@@ -58,8 +58,9 @@ export function HomepageBio() {
 
 export function PortfolioInfoBio() {
   return <div className="portfolio-bio text-bodySerif">
-    <p><InspectableText>I’ve been a Staff Product Designer at <BioLink href={PORTFOLIO_PROFILE.employerUrl}>Shopify</BioLink> since July 2025. I spend my days building <BioLink href={PORTFOLIO_PROFILE.productUrl}>Shop</BioLink>.</InspectableText></p>
+    <p><InspectableText>I’m a Staff Product Designer at <BioLink href={PORTFOLIO_PROFILE.employerUrl}>Shopify</BioLink>, working somewhere between pixels and code on <BioLink href={PORTFOLIO_PROFILE.productUrl}>Shop</BioLink>.</InspectableText></p>
+    <p><InspectableText>Previously, I designed interfaces for <BioLink href={PORTFOLIO_PROFILE.previous.projects[0].url}>Bird</BioLink>, <BioLink href={PORTFOLIO_PROFILE.previous.projects[1].url}>Plasticity</BioLink>, and others at <BioLink href={PORTFOLIO_PROFILE.previous.url}>OpenPurpose</BioLink>.</InspectableText></p>
     {PORTFOLIO_PROFILE.approach.map(paragraph => <p key={paragraph}><InspectableText>{paragraph}</InspectableText></p>)}
-    <p><InspectableText>I also run <BioLink href={PORTFOLIO_PROFILE.practice.url}>Milk Tooth</BioLink>, a small creative practice and idea incubator. At this time, we’re not open for new business.</InspectableText></p>
+    <p><InspectableText>{PORTFOLIO_PROFILE.references}</InspectableText></p>
   </div>;
 }

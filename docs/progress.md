@@ -1,9 +1,15 @@
 # Progress and goals
 
-Last updated 2026-12-09. Branch: `portfolio-v5-navigation`. Update this file when something ships, gets
+Last updated 2026-12-10. Branch: `portfolio-v5-navigation`. Update this file when something ships, gets
 decided, or gets dropped.
 
 ## Where things stand
+
+**Final Info copy and layout (2026-12-10)**
+- Applied the approved six paragraphs from Figma 706:12252, including “taken an interest,” the OpenPurpose paragraph and the references introduction. Retained linked Shopify/Shop/Bird/Plasticity/OpenPurpose names and shared bodySerif metrics. The revised approach and references also flow into the Markdown and JSON exports.
+- Info now continues from collections/contact links into the existing live Spotify player and regular footer. All three tabs share one API subscription and one globe controller, which moves between unique footer slots. Mobile bio/collections use the frame’s 12px inner padding around the group.
+- Reused all five collection covers after byte-for-byte verification against the new Figma exports. Existing shared header behavior, the Safari-safe 5px mobile inset, body leading and fill tokens are retained; the reference’s device/browser chrome is outside the website implementation.
+- Validation: all 126 tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit at 1440px/393px verify the exact six paragraphs, linked names, 480px/369px reading widths, collection assets/geometry, new spacing, regular player/footer, one shared API request and one globe controller across all three views. No-JavaScript rendering, updated agent exports, navigation/media retention, bot modes, keyboard focus and Markdown footer checks also pass.
 
 **Markdown footer and mono optical sizing (2026-12-09)**
 - Rebuilt the `.md` closing section as numbered Markdown rows: quoted Spotify track/artist/album, a text progress meter while playing or the existing relative listening time when idle, office/copyright/local time/weather, type/build credits, and an EOF row with the letter globe and a native back-to-top link.

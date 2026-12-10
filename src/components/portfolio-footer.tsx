@@ -22,12 +22,12 @@ export function PortfolioFooter() {
   return <FooterContent weather={weather} />;
 }
 
-export function SharedPortfolioFooter() {
+export function SharedPortfolioFooter({ placement = "work" }: { placement?: "work" | "info" }) {
   const { weather } = usePortfolioLiveData();
-  return <FooterContent weather={weather} />;
+  return <FooterContent weather={weather} placement={placement} />;
 }
 
-function FooterContent({ weather: { data, isLoading } }: { weather: ReturnType<typeof useWeather> }) {
+function FooterContent({ weather: { data, isLoading }, placement = "work" }: { weather: ReturnType<typeof useWeather>; placement?: "work" | "info" }) {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -57,8 +57,8 @@ function FooterContent({ weather: { data, isLoading } }: { weather: ReturnType<t
           <SkeletonText loading={isLoading && !data} label="Loading weather"><InspectableText>{condition} at {temperature}°F</InspectableText></SkeletonText>
         </span>
       </div>
-      <PaletteToy />
-      <div id="glyph-globe-slot" className="glyph-globe-row" />
+      {placement === "work" && <PaletteToy />}
+      <div id={placement === "info" ? "info-glyph-globe-slot" : "glyph-globe-slot"} className="glyph-globe-row" />
     </footer>
   );
 }

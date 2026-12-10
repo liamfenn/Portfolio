@@ -117,7 +117,10 @@
 @media (max-width: 767px) {
   .portfolio-v4 { max-width: none; padding: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)) 0 var(--portfolio-mobile-bottom); }
   .portfolio-v4 .portfolio-intro { padding-inline: var(--content-padding-mobile); }
+  .portfolio-info-main { padding: var(--content-padding-mobile); }
+  .portfolio-v4 .portfolio-info-main .portfolio-intro { padding: 0; }
   .portfolio-collections { width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
+  .portfolio-info-main .portfolio-collections { width: 100%; margin-inline: 0; }
   /* The bar already sits at the mobile gutter, so scrolling doesn't narrow it further. */
   /* Safari tints its top area from opaque fixed elements near the edge. At 4px below the safe area it pulls the bar's gray; 5px, tested on an iPhone, stays clear. */
   .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); --portfolio-tab-gap: var(--portfolio-mobile-feed-gap); --portfolio-tab-padding: var(--page-frame); --portfolio-markdown-tab-padding: var(--portfolio-sort-gap); top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }

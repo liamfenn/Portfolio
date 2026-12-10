@@ -10,12 +10,13 @@ export const PORTFOLIO_PROFILE = {
   timezone: "America/New_York",
   website: "https://www.fennell.cv",
   email: "info@fennell.cv",
-  summary: "Liam Fennell has been a Staff Product Designer at Shopify since July 2025, working on Shop. Previously, he worked at OpenPurpose, designing interfaces for Bird, Plasticity, and others.",
+  summary: "Liam Fennell is a Staff Product Designer at Shopify, working somewhere between pixels and code on Shop. Previously, he designed interfaces for Bird, Plasticity, and others at OpenPurpose.",
   approach: [
-    "My approach to design is rooted in minimalism. I believe a lot can be done with very little. Most of my time is spent in a 393 × 852 px viewport. I’m drawn to mobile because its constraints force clarity: fewer distractions, simpler decisions, and room for novel interactions and moments of delight where they matter most.",
-    "I like building and extending tight, simple systems that make ideas easier to explore and refine. This usually starts at the feature level: something clicks, a useful pattern emerges, and it becomes a foundation to build on. I’m always looking for ways to cut noise and reduce the steps between an idea and something I can try.",
-    "Lately, I’ve been exploring how design principles can live in a codebase, limiting design drift and making iteration more efficient. I’m working on a portable design harness that plugs into a repo, reads its design system and architecture, and helps me prototype quickly and find inconsistencies.",
+    "My approach to design is rooted in minimalism. A lot can be done with very little. I’m especially drawn to mobile, where constraints force simplicity and leave room for novel interaction patterns.",
+    "I thrive on working in tight, simple systems that make ideas easier to explore. Often, a useful pattern emerges while I’m working on a feature, and I look for ways to carry it into the rest of the product. Each addition should make the system clearer and the next idea easier to try.",
+    "Lately, I’ve taken an interest in tooling that empowers designers to take ownership of code. I’m working with a portable design harness that makes design intent explicit in the repo, giving agents the constraints they need to maintain and evolve an interface autonomously.",
   ],
+  references: "I believe good work starts with good references. I’m a serial collector of things that inspire me. Below are a few collections I return to often.",
   previous: { company: "OpenPurpose", url: "https://s.engineering", projects: [{ name: "Bird", url: "https://bird.com/" }, { name: "Plasticity", url: "https://plasticity.xyz/" }] },
   practice: { name: "Milk Tooth", url: "https://milktooth.studio", description: "A small creative practice and idea incubator.", availability: "Not open for new business." },
 };
