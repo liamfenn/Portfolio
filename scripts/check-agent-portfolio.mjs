@@ -22,18 +22,21 @@ assert.equal((await request("/projects/not-published.md")).status, 404);
 for (const ua of ["GPTBot/1.4", "OAI-SearchBot/1.4", "ChatGPT-User/1.0", "ClaudeBot/1.0", "Claude-SearchBot/1.0", "PerplexityBot/1.0"]) {
   const response = await request("/", { "User-Agent": ua });
   assert.equal(response.status, 307);
-  assert.equal(new URL(response.headers.get("location"), origin).pathname, "/ai");
+  assert.equal(new URL(response.headers.get("location"), origin).pathname, "/agents");
   assert.match(response.headers.get("vary"), /User-Agent/);
   assert.match(response.headers.get("cache-control"), /no-store/);
-  assert.equal((await request("/ai", { "User-Agent": ua })).status, 200);
+  assert.equal((await request("/agents", { "User-Agent": ua })).status, 200);
 }
 assert.equal((await request("/", { "User-Agent": "Googlebot/2.1" })).status, 200);
 assert.equal((await request("/", { "User-Agent": "Mozilla/5.0 Chrome/131 Safari/537.36" })).status, 200);
-const negotiated = await request("/ai", { Accept: "text/markdown" });
+const legacy = await request("/ai");
+assert.equal(legacy.status, 308);
+assert.equal(new URL(legacy.headers.get("location"), origin).pathname, "/agents");
+const negotiated = await request("/agents", { Accept: "text/markdown" });
 assert.equal(new URL(negotiated.headers.get("location"), origin).pathname, "/llms-full.txt");
-assert.match((await request("/ai")).headers.get("link"), /llms-full/);
+assert.match((await request("/agents")).headers.get("link"), /llms-full/);
 assert.ok((await (await request("/robots.txt")).text()).includes("/llms.txt"));
-assert.ok((await (await request("/sitemap.xml")).text()).includes(`${origin}/ai`));
+assert.ok((await (await request("/sitemap.xml")).text()).includes(`${origin}/agents`));
 console.log(JSON.stringify({ endpoints: true, projectFiles: manifest.projects.length, crawlerRedirects: true, contentNegotiation: true }));
 
 for (const engine of [chromium, webkit]) {
@@ -46,15 +49,15 @@ for (const engine of [chromium, webkit]) {
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       await page.route(/\.(?:mp4|webm|mov)(?:\?|$)/, route => route.abort());
-      await page.goto(`${origin}/ai?inspect=off`);
+      await page.goto(`${origin}/agents?inspect=off`);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
       const nav = page.getByRole("navigation", { name: "Portfolio" });
-      const md = nav.getByRole("link", { name: ".md", exact: true });
-      assert.equal(await md.getAttribute("aria-current"), "page");
-      const style = await md.evaluate(node => { const style = getComputedStyle(node); return { font: style.fontFamily, padding: style.paddingLeft }; });
+      assert.equal(await nav.locator("a").count(), 2);
+      assert.equal(await nav.locator('[aria-current="page"]').count(), 0);
+      assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
+      const style = await page.locator(".header-label").evaluate(node => ({ font: getComputedStyle(node).fontFamily }));
       assert.match(style.font, /otto/i);
-      assert.equal(style.padding, width === 1440 ? "8px" : "6px");
       assert.match(await page.locator(".agent-document").evaluate(node => getComputedStyle(node).fontFamily), /geist/i);
       assert.equal(await page.evaluate(() => [...document.fonts].some(face => /geist/i.test(face.family) && face.status === "loaded")), true);
       assert.equal(await page.locator("#portfolio-work").isVisible(), false);
@@ -97,11 +100,11 @@ for (const engine of [chromium, webkit]) {
       await page.goBack();
       await page.waitForURL(`${origin}/info`);
       await page.goBack();
-      await page.waitForURL(`${origin}/ai?inspect=off`);
+      await page.waitForURL(`${origin}/agents?inspect=off`);
       await page.waitForTimeout(250);
       assert.equal(await page.locator("#portfolio-md").isVisible(), true);
       await page.reload();
-      assert.equal(await md.getAttribute("aria-current"), "page");
+      assert.equal(await nav.locator('[aria-current="page"]').count(), 0);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await nav.getByRole("link", { name: "Info", exact: true }).click();
       await page.waitForURL(`${origin}/info`);
@@ -112,10 +115,10 @@ for (const engine of [chromium, webkit]) {
     }
     const noJs = await browser.newContext({ javaScriptEnabled: false });
     const page = await noJs.newPage();
-    for (const [path, panel] of [["/ai", "md"], ["/info", "info"], ["/", "work"]]) {
+    for (const [path, panel] of [["/agents", "md"], ["/info", "info"], ["/", "work"]]) {
       await page.goto(`${origin}${path}`);
       assert.equal(await page.locator(`#portfolio-${panel}`).isVisible(), true, `Server renders ${path} without JavaScript`);
-      assert.equal(await page.locator(".header-tabs a").count(), 3);
+      assert.equal(await page.locator(".header-tabs a").count(), 2);
     }
     await noJs.close();
   } finally { await browser.close(); }

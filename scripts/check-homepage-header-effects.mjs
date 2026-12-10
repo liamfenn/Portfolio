@@ -33,36 +33,18 @@ for (const engine of [chromium, webkit]) {
       const style = getComputedStyle(document.querySelector(selector));
       return { opacity: style.opacity, transform: style.transform, filter: style.filter, visibility: style.visibility, duration: style.transitionDuration, timing: style.transitionTimingFunction };
     }));
-    const periodFrames = await page.evaluate(async () => {
-      const card = document.querySelector(".homepage-card");
-      scrollTo({ top: scrollY + card.getBoundingClientRect().top, behavior: "instant" });
-      const frames = [];
-      const start = performance.now();
-      while (performance.now() - start < 750) {
-        await new Promise(requestAnimationFrame);
-        const period = document.querySelector(".header-period");
-        if (!period) continue;
-        frames.push({ opacity: Number(getComputedStyle(period).opacity), transform: getComputedStyle(period).transform, filter: getComputedStyle(period).filter, right: parseFloat(getComputedStyle(document.querySelector(".header-fill")).right) });
-      }
-      return frames;
-    });
-    assert.ok(periodFrames.some(frame => frame.right > 1 && frame.opacity === 0), "Quarter stays hidden while the bar expands");
-    assert.ok(periodFrames.filter(frame => frame.opacity > 0).every(frame => frame.right === 0), "Quarter appears only after the bar reaches its full width");
-    assert.ok(periodFrames.some(frame => frame.opacity > 0 && frame.opacity < 1), "Quarter fades in after the expansion");
-    assert.ok(periodFrames.some(frame => frame.opacity > 0 && frame.opacity < 1 && frame.transform !== "none" && frame.filter !== "none"), "Quarter grows and unblurs during its fade");
-    assert.equal(periodFrames.at(-1).opacity, 1);
-    assert.equal(periodFrames.at(-1).transform, "none");
-    assert.equal(periodFrames.at(-1).filter, "none");
+    await page.locator(".homepage-card-media-frame").first().evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().top, behavior: "instant" }));
+    await page.waitForTimeout(450);
     let samples = await pop();
-    assert.deepEqual(samples[0], samples[1], "Tabs and avatar share every exit property and timing");
-    assert.equal(samples[1].opacity, "0");
-    assert.equal(samples[1].visibility, "hidden");
+    assert.equal(samples[0].opacity, "0");
+    assert.equal(samples[0].visibility, "hidden");
+    assert.equal(samples[1].opacity, "1", "Work and Info remain visible above the feed");
+    assert.equal(samples[1].visibility, "visible");
+    assert.equal(await page.locator(".header-project-detail, .header-period").count(), 0);
+    assert.equal(await page.locator(".header-company").getAttribute("href"), "https://shop.com/");
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-    await page.waitForTimeout(100);
-    samples = await pop();
-    assert.deepEqual(samples[0], samples[1], "Tabs and avatar share every re-entry property and timing");
-    await page.waitForTimeout(300);
-    assert.equal((await pop())[1].opacity, "1");
+    await page.waitForTimeout(400);
+    assert.equal((await pop())[0].opacity, "1");
 
     const alphaCards = page.locator(".homepage-card:has([data-media-alpha])");
     const alphaResults = [];
@@ -126,12 +108,10 @@ for (const engine of [chromium, webkit]) {
     assert.equal(await mobileAlpha.locator(".project-preview-media").evaluate(node => getComputedStyle(node).zIndex), "auto");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-    await page.waitForFunction(() => !document.querySelector(".header-period"));
-    await page.locator(".homepage-card").first().evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().top, behavior: "instant" }));
-    await page.waitForFunction(() => document.querySelector(".header-period"));
-    assert.equal(await page.locator(".header-period").evaluate(node => getComputedStyle(node).animationDelay), "0s");
-    assert.equal(await page.locator(".header-tabs").evaluate(node => getComputedStyle(node).transitionDuration.split(",").every(value => value.trim() === "0s")), true);
+    await page.locator(".homepage-card-media-frame").first().evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().top, behavior: "instant" }));
+    await page.waitForFunction(() => document.querySelector(".portfolio-header.is-over-images"));
+    assert.equal(await page.locator(".header-avatar").evaluate(node => getComputedStyle(node).transitionDuration.split(",").every(value => value.trim() === "0s")), true);
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ browser: engine.name(), hover: highlights, matchingPop: true, alphaResults, mobileFallback: true, reducedMotion: true }));
+    console.log(JSON.stringify({ browser: engine.name(), hover: highlights, persistentTabs: true, alphaResults, mobileFallback: true, reducedMotion: true }));
   } finally { await browser.close(); }
 }

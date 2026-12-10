@@ -19,7 +19,7 @@ for (const engine of [chromium, webkit]) {
       await page.route(/\.(?:mp4|webm|mov)(?:\?|$)/, route => route.abort());
       await page.route("**/api/spotify/now-playing", route => { spotifyRequests++; return route.fulfill({ json: { ...fixture, fetchedAt: new Date().toISOString() } }); });
       await page.route("**/api/weather", route => { weatherRequests++; return route.fulfill({ json: { temperature: 48, condition: "Clear", location: "Atlanta, GA" } }); });
-      await page.goto(`${origin}/ai?inspect=off`);
+      await page.goto(`${origin}/agents?inspect=off`);
       await page.bringToFront();
       await page.evaluate(() => document.fonts.ready);
       const footer = page.locator(".agent-footer");
@@ -41,7 +41,7 @@ for (const engine of [chromium, webkit]) {
       const type = await page.evaluate(() => {
         const mono = getComputedStyle(document.querySelector(".agent-document"));
         const sans = getComputedStyle(document.querySelector(".header-tabs"));
-        const serif = getComputedStyle(document.querySelector("#portfolio-work .portfolio-bio"));
+        const serif = getComputedStyle(document.querySelector("#portfolio-info .portfolio-bio"));
         const context = document.createElement("canvas").getContext("2d");
         const xHeight = style => { context.font = `400 ${parseFloat(style.fontSize) * 10}px ${style.fontFamily}`; return context.measureText("x").actualBoundingBoxAscent / 10; };
         const heights = [xHeight(mono), xHeight(sans), xHeight(serif)];
@@ -81,8 +81,8 @@ for (const engine of [chromium, webkit]) {
       assert.ok((await page.locator("#portfolio-info .portfolio-player").innerText()).includes(fixture.title));
       assert.ok((await page.locator("#portfolio-info .portfolio-footer").innerText()).includes("Clear at 48°F"));
       assert.equal(await page.locator(".glyph-globe").count(), 1, "Info reuses the same globe controller");
-      await nav.getByRole("link", { name: ".md", exact: true }).click();
-      await page.waitForURL(`${origin}/ai`);
+      await page.locator("#portfolio-info .portfolio-agent-entry").click();
+      await page.waitForURL(`${origin}/agents`);
       await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
       await footer.scrollIntoViewIfNeeded();
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -98,7 +98,7 @@ for (const engine of [chromium, webkit]) {
       await paused.route(/\.(?:mp4|webm|mov)(?:\?|$)/, route => route.abort());
       await paused.route("**/api/spotify/now-playing", route => route.fulfill({ json: { ...fixture, isPlaying: false, title: "A very long song title ".repeat(10), artist: "An artist with a long name ".repeat(4), playedAt: new Date(Date.now() - 181000).toISOString() } }));
       await paused.route("**/api/weather", route => route.fulfill({ status: 503, body: "Unavailable" }));
-      await paused.goto(`${origin}/ai?inspect=off`);
+      await paused.goto(`${origin}/agents?inspect=off`);
       await paused.locator(".agent-footer").getByRole("heading", { name: "Last played", exact: true }).waitFor();
       assert.equal(await paused.locator(".agent-footer [role=progressbar]").count(), 0);
       await paused.getByText("Weather unavailable", { exact: true }).waitFor();
@@ -108,7 +108,7 @@ for (const engine of [chromium, webkit]) {
     }
     const noJs = await browser.newContext({ javaScriptEnabled: false });
     const page = await noJs.newPage();
-    await page.goto(`${origin}/ai`);
+    await page.goto(`${origin}/agents`);
     assert.equal(await page.locator(".agent-footer").getByRole("link", { name: "Spotify ↗", exact: true }).count(), 1);
     assert.ok((await page.locator(".agent-footer").innerText()).includes("Office of Liam Fennell"));
     await page.locator(".agent-footer").getByRole("link", { name: "Back to top ↑", exact: true }).click();
