@@ -81,7 +81,7 @@ for (const engine of [chromium, webkit]) {
       assert.ok((await page.locator("#portfolio-info .portfolio-player").innerText()).includes(fixture.title));
       assert.ok((await page.locator("#portfolio-info .portfolio-footer").innerText()).includes("Clear at 48°F"));
       assert.equal(await page.locator(".glyph-globe").count(), 1, "Info reuses the same globe controller");
-      await page.locator("#portfolio-info .portfolio-agent-entry").click();
+      await nav.getByRole("link", { name: "Agents", exact: true }).click();
       await page.waitForURL(`${origin}/agents`);
       await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
       await footer.scrollIntoViewIfNeeded();

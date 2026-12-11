@@ -53,8 +53,8 @@ for (const engine of [chromium, webkit]) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
       const nav = page.getByRole("navigation", { name: "Portfolio" });
-      assert.equal(await nav.locator("a").count(), 2);
-      assert.equal(await nav.locator('[aria-current="page"]').count(), 0);
+      assert.equal(await nav.locator("a").count(), 3);
+      assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
       assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
       const style = await page.locator(".header-label").evaluate(node => ({ font: getComputedStyle(node).fontFamily }));
       assert.match(style.font, /otto/i);
@@ -104,7 +104,7 @@ for (const engine of [chromium, webkit]) {
       await page.waitForTimeout(250);
       assert.equal(await page.locator("#portfolio-md").isVisible(), true);
       await page.reload();
-      assert.equal(await nav.locator('[aria-current="page"]').count(), 0);
+      assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await nav.getByRole("link", { name: "Info", exact: true }).click();
       await page.waitForURL(`${origin}/info`);
@@ -118,7 +118,7 @@ for (const engine of [chromium, webkit]) {
     for (const [path, panel] of [["/agents", "md"], ["/info", "info"], ["/", "work"]]) {
       await page.goto(`${origin}${path}`);
       assert.equal(await page.locator(`#portfolio-${panel}`).isVisible(), true, `Server renders ${path} without JavaScript`);
-      assert.equal(await page.locator(".header-tabs a").count(), 2);
+      assert.equal(await page.locator(".header-tabs a").count(), 3);
     }
     await noJs.close();
   } finally { await browser.close(); }

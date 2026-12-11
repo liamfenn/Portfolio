@@ -12,54 +12,42 @@ for (const engine of [chromium, webkit]) {
       await page.route(/\.(?:mp4|webm|mov)(?:\?|$)/, route => route.abort());
       await page.goto(`${origin}/?inspect`);
       await page.evaluate(() => document.fonts.ready);
-      await page.waitForFunction(() => document.querySelector('.feed-project-details[data-ready]'));
+      await page.waitForTimeout(300);
       const nav = page.getByRole("navigation", { name: "Portfolio" });
-      assert.equal(await nav.locator("a").count(), 2);
-      assert.equal(await page.locator("#portfolio-work .portfolio-bio, .homepage-card button").count(), 0);
+      assert.equal(await nav.locator("a").count(), 3);
+      assert.equal(await page.locator("#portfolio-work .portfolio-bio p").count(), 2);
+      assert.equal(await page.locator("#portfolio-work").getByRole("link", { name: "Get in touch", exact: true }).getAttribute("href"), "mailto:info@fennell.cv");
+      assert.equal(await page.locator(".feed-project-heading, .homepage-card details, .portfolio-agent-entry").count(), 0);
       const geometry = await page.evaluate(() => {
         const header = document.querySelector(".portfolio-header").getBoundingClientRect();
+        const bio = document.querySelector("#portfolio-work .portfolio-bio").getBoundingClientRect();
         const feed = document.querySelector(".feed-projects").getBoundingClientRect();
-        return { width: feed.width, gap: feed.top - header.bottom, overflow: document.documentElement.scrollWidth > innerWidth };
+        const cards = document.querySelectorAll(".homepage-card");
+        return { width: feed.width, bio: bio.width, introGap: bio.top - header.bottom, feedGap: feed.top - bio.bottom,
+          tileGap: cards[1].getBoundingClientRect().top - cards[0].getBoundingClientRect().bottom, overflow: document.documentElement.scrollWidth > innerWidth };
       });
       assert.equal(geometry.width, width === 1440 ? 700 : width);
-      assert.equal(geometry.gap, width === 1440 ? 44 : 32);
+      assert.equal(geometry.bio, width === 1440 ? 480 : width - 24);
+      assert.equal(geometry.introGap, width === 1440 ? 44 : 32);
+      assert.equal(geometry.feedGap, width === 1440 ? 44 : 32);
+      assert.equal(geometry.tileGap, width === 1440 ? 8 : 4);
       assert.equal(geometry.overflow, false);
       await page.evaluate(() => { window.__media = [...document.querySelectorAll(".homepage-project-media")]; });
-      const headings = page.locator(".feed-project-heading");
-      assert.equal(await headings.count(), 11);
-      await headings.first().click();
-      await page.waitForTimeout(250);
-      assert.equal(await page.locator('.feed-project-details[data-expanded="true"]').count(), 1);
-      assert.equal(await page.locator('.feed-project-details[data-expanded="true"] .project-focus-summary').isVisible(), true);
-      assert.equal(await page.locator('.feed-project-details[data-expanded="true"] .feed-project-more .sr-only').innerText(), "- Less");
-      await headings.nth(2).evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().top - 150, behavior: "instant" }));
-      const anchored = await headings.nth(2).evaluate(async node => {
-        const top = node.getBoundingClientRect().top;
-        const samples = [];
-        node.click();
-        const start = performance.now();
-        while (performance.now() - start < 300) {
-          await new Promise(requestAnimationFrame);
-          // Observe after all frame callbacks have applied the scroll compensation.
-          await new Promise(resolve => setTimeout(resolve, 0));
-          samples.push(node.getBoundingClientRect().top);
-        }
-        return { top, samples };
-      });
-      assert.ok(anchored.samples.every(top => Math.abs(top - anchored.top) < 1.5), JSON.stringify(anchored));
-      assert.equal(await page.locator('.feed-project-details[open]').count(), 1);
-      assert.equal(await page.locator('.feed-project-details[data-expanded="true"]').count(), 1);
-      assert.equal(await page.locator('.feed-project-details[data-expanded="true"]').getAttribute("data-ready"), "true");
-      assert.equal(await page.evaluate(() => document.documentElement.hasAttribute("data-feed-anchoring")), false);
-      assert.equal(await page.evaluate(() => window.__media.every((node, index) => node === document.querySelectorAll(".homepage-project-media")[index])), true);
+      assert.equal(await page.locator(".homepage-card").count(), 11);
+      await page.locator(".homepage-card-media-frame").first().evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().top, behavior: "instant" }));
       await page.waitForFunction(() => document.querySelector(".portfolio-header.is-over-images"));
-      assert.equal(await nav.isVisible(), true);
+      await page.waitForTimeout(700);
+      assert.equal(await nav.isVisible(), false);
       assert.equal(await page.locator(".header-company").getAttribute("href"), "https://shop.com/");
-      assert.match(await page.locator(".header-label").evaluate(node => getComputedStyle(node).fontFamily), /otto/i);
+      assert.equal(await page.locator(".header-period .sr-only").innerText(), "Q4 26");
+      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+      await page.waitForTimeout(400);
       await nav.getByRole("link", { name: "Info", exact: true }).click();
       await page.waitForURL(`${origin}/info`);
       await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
       assert.equal(await page.locator("#portfolio-info").isVisible(), true);
+      assert.equal(await page.locator("#portfolio-info .portfolio-bio p").count(), 4);
+      assert.equal(await page.locator("#portfolio-info .portfolio-collections a").count(), 5);
       const widths = () => page.locator("#portfolio-info").evaluate(node => [".portfolio-bio", ".portfolio-collections"].map(selector => node.querySelector(selector).getBoundingClientRect().width));
       assert.deepEqual(await widths(), [width === 1440 ? 480 : width - 24, width === 1440 ? 480 : width - 24]);
       if (width === 1440) {
@@ -92,10 +80,10 @@ for (const engine of [chromium, webkit]) {
         await page.waitForURL(`${origin}/`);
         await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
       }
-      await page.locator("#portfolio-work .portfolio-agent-entry").click();
+      await nav.getByRole("link", { name: "Agents", exact: true }).click();
       await page.waitForURL(`${origin}/agents`);
       await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
-      assert.equal(await nav.locator('[aria-current="page"]').count(), 0);
+      assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
       assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
       await page.keyboard.press("ArrowRight");
       await page.waitForURL(`${origin}/`);
@@ -104,20 +92,17 @@ for (const engine of [chromium, webkit]) {
       await page.waitForURL(`${origin}/info`);
       await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
       assert.equal(await page.locator("#portfolio-info").evaluate(node => getComputedStyle(node).animationDuration), "0s");
+      assert.equal(await page.evaluate(() => window.__media.every((node, index) => node === document.querySelectorAll(".homepage-project-media")[index])), true);
       assert.deepEqual(errors, []);
       await page.screenshot({ path: `/tmp/navigation-${engine.name()}-${width}.png` });
-      console.log(JSON.stringify({ browser: engine.name(), width, geometry, accordionAnchoring: true, retainedMedia: true, infoWidths: true, mobileSwipe: width === 393, agentEntry: true }));
+      console.log(JSON.stringify({ browser: engine.name(), width, geometry, retainedMedia: true, infoWidths: true, mobileSwipe: width === 393, botTab: true }));
       await page.close();
     }
     const noJs = await browser.newContext({ javaScriptEnabled: false });
     const page = await noJs.newPage();
     await page.goto(origin);
-    await page.locator(".feed-project-heading").first().click();
-    assert.equal(await page.locator(".feed-project-details[open]").count(), 1);
-    assert.equal(await page.locator(".feed-project-details[open] .project-focus-summary").isVisible(), true);
-    await page.locator(".feed-project-heading").nth(1).click();
-    assert.equal(await page.locator(".feed-project-details[open]").count(), 1);
-    await page.locator(".portfolio-agent-entry").first().click();
+    assert.equal(await page.locator("#portfolio-work .portfolio-bio").isVisible(), true);
+    await page.getByRole("link", { name: "Agents", exact: true }).click();
     await page.waitForURL(`${origin}/agents`);
     assert.equal(await page.locator("#portfolio-md").isVisible(), true);
     await noJs.close();
