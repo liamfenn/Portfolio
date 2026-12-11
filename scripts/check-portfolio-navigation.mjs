@@ -23,11 +23,11 @@ for (const engine of [chromium, webkit]) {
         const bio = document.querySelector("#portfolio-work .portfolio-bio").getBoundingClientRect();
         const feed = document.querySelector(".feed-projects").getBoundingClientRect();
         const cards = document.querySelectorAll(".homepage-card");
-        return { width: feed.width, bio: bio.width, introGap: bio.top - header.bottom, feedGap: feed.top - bio.bottom,
+        return { width: feed.width, bio: bio.width, identity: document.querySelector(".header-fill").getBoundingClientRect().right - header.left, introGap: bio.top - header.bottom, feedGap: feed.top - bio.bottom,
           tileGap: cards[1].getBoundingClientRect().top - cards[0].getBoundingClientRect().bottom, overflow: document.documentElement.scrollWidth > innerWidth };
       });
-      assert.equal(geometry.width, width === 1440 ? 700 : width);
-      assert.equal(geometry.bio, width === 1440 ? 480 : width - 24);
+      assert.equal(geometry.width, width === 1440 ? 640 : width);
+      assert.ok(Math.abs(geometry.bio - (width === 1440 ? geometry.identity : width - 24)) < 1);
       assert.equal(geometry.introGap, width === 1440 ? 44 : 32);
       assert.equal(geometry.feedGap, width === 1440 ? 44 : 32);
       assert.equal(geometry.tileGap, width === 1440 ? 8 : 4);
@@ -48,41 +48,61 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await page.locator("#portfolio-info").isVisible(), true);
       assert.equal(await page.locator("#portfolio-info .portfolio-bio p").count(), 4);
       assert.equal(await page.locator("#portfolio-info .portfolio-collections a").count(), 5);
+      const listening = await page.locator("#portfolio-info").evaluate(node => {
+        const collection = node.querySelector(".portfolio-collections"), player = node.querySelector(".portfolio-player");
+        const cover = collection.querySelector(".portfolio-collection-image").getBoundingClientRect(), album = player.querySelector(".homepage-album").getBoundingClientRect();
+        const list = collection.getBoundingClientRect(), row = player.getBoundingClientRect();
+        const blurb = node.querySelector(".portfolio-listening p").getBoundingClientRect();
+        return { cover: cover.width, album: album.width, left: row.left - list.left, width: row.width - list.width,
+          copyGap: player.querySelector(".player-track-copy").getBoundingClientRect().left - album.right,
+          collectionGap: collection.querySelector(".portfolio-collection-title").getBoundingClientRect().left - cover.right,
+          afterCollections: blurb.top > list.bottom && row.top > blurb.bottom };
+      });
+      assert.equal(listening.cover, width === 1440 ? 32 : 28);
+      assert.equal(listening.album, listening.cover);
+      assert.equal(listening.left, 0);
+      assert.equal(listening.width, 0);
+      assert.equal(listening.copyGap, listening.collectionGap);
+      assert.equal(listening.afterCollections, true);
       const widths = () => page.locator("#portfolio-info").evaluate(node => [".portfolio-bio", ".portfolio-collections"].map(selector => node.querySelector(selector).getBoundingClientRect().width));
-      assert.deepEqual(await widths(), [width === 1440 ? 480 : width - 24, width === 1440 ? 480 : width - 24]);
+      assert.ok((await widths()).every(value => Math.abs(value - (width === 1440 ? geometry.bio : width - 24)) < 1));
+      assert.equal(await page.locator("#portfolio-work footer, #portfolio-info footer").count(), 0);
+      assert.equal(await page.locator(".portfolio-player.is-collection").count(), 2);
+      assert.equal(await page.locator(".portfolio-player .player-brand").count(), 0);
       if (width === 1440) {
         await page.getByRole("button", { name: "Open design controls", exact: true }).click();
-        const toggle = page.getByRole("button", { name: "Use full-width Info content on desktop" });
+        const toggle = page.getByRole("button", { name: "Use full-width page content", exact: true });
+        assert.equal(await page.getByRole("button", { name: /600px|full-width Info/ }).count(), 0);
         await toggle.click();
-        assert.deepEqual(await widths(), [700, 700]);
+        assert.deepEqual(await widths(), [640, 640]);
         await toggle.click();
-        assert.deepEqual(await widths(), [480, 480]);
-        const layout = page.getByRole("button", { name: "Use 600px full-width desktop layout" });
-        await layout.click();
-        assert.equal(await layout.getAttribute("aria-pressed"), "true");
-        assert.deepEqual(await widths(), [600, 600]);
-        assert.equal(await toggle.isDisabled(), true, "The 600px preset supplies full-width content");
-        await nav.getByRole("link", { name: "Work", exact: true }).click();
-        await page.waitForURL(`${origin}/`);
-        await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
-        assert.deepEqual(await page.evaluate(() => [".feed-projects", "#portfolio-work .portfolio-bio", "#portfolio-work .portfolio-player", "#portfolio-work .portfolio-footer"].map(selector => document.querySelector(selector).getBoundingClientRect().width)), [600, 600, 600, 600]);
+        assert.ok((await widths()).every(value => Math.abs(value - geometry.bio) < 1));
+        const lines = page.getByRole("button", { name: "Show hairlines on all pages", exact: true });
+        assert.equal(await page.locator(".portfolio-v4").evaluate(node => getComputedStyle(node, "::before").content), "none");
+        await lines.click();
+        assert.equal(await page.locator(".portfolio-v4").evaluate(node => getComputedStyle(node, "::before").width), "0.5px");
+        await lines.click();
         await nav.getByRole("link", { name: "Agents", exact: true }).click();
         await page.waitForURL(`${origin}/agents`);
         await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
-        assert.equal(await page.locator(".agent-document").evaluate(node => node.getBoundingClientRect().width), 600);
+        assert.equal(await page.locator(".agent-document").evaluate(node => node.getBoundingClientRect().width), 700);
+        const agents = page.getByRole("button", { name: "Match Agents width to other pages", exact: true });
+        await agents.click();
+        await page.waitForFunction(() => document.querySelector('.portfolio-header').getBoundingClientRect().width === 640);
+        assert.ok(Math.abs(await page.locator(".agent-document").evaluate(node => node.getBoundingClientRect().width) - geometry.bio) < 1);
+        await toggle.click();
+        assert.equal(await page.locator(".agent-document").evaluate(node => node.getBoundingClientRect().width), 640);
+        await toggle.click();
+        await agents.click();
+        assert.equal(await page.locator(".agent-document").evaluate(node => node.getBoundingClientRect().width), 700);
         await nav.getByRole("link", { name: "Info", exact: true }).click();
         await page.waitForURL(`${origin}/info`);
         await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
-        await page.waitForFunction(() => document.querySelector('.portfolio-header').getBoundingClientRect().width === 600);
         await page.setViewportSize({ width: 393, height: 852 });
         assert.deepEqual(await widths(), [369, 369]);
-        assert.equal(await layout.isVisible(), false, "The preset does not affect mobile");
+        assert.equal(await toggle.isVisible(), false);
         await page.setViewportSize({ width: 1440, height: 852 });
-        assert.deepEqual(await widths(), [600, 600]);
-        await layout.click();
-        assert.deepEqual(await widths(), [480, 480]);
-        assert.equal(await toggle.isDisabled(), false);
-        await page.waitForFunction(() => document.querySelector('.portfolio-header').getBoundingClientRect().width === 700);
+        await page.waitForFunction(() => document.querySelector('.portfolio-header').getBoundingClientRect().width === 640);
       }
       await nav.getByRole("link", { name: "Info", exact: true }).press("ArrowLeft");
       await page.waitForURL(`${origin}/`);

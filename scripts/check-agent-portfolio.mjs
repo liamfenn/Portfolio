@@ -75,11 +75,13 @@ for (const engine of [chromium, webkit]) {
         const summaries = [...node.querySelectorAll(".agent-project summary")];
         return { leading: parseFloat(getComputedStyle(node.querySelector(".agent-document")).lineHeight),
           numbers: getComputedStyle(node.querySelector(".agent-row-number")).display,
+          numberColor: getComputedStyle(node.querySelector(".agent-row-number")).color,
           numberGap: parseFloat(getComputedStyle(node.querySelector(".agent-row-number")).paddingInlineEnd),
           heights: summaries.map(summary => summary.getBoundingClientRect().height),
           gaps: summaries.slice(1).filter(summary => summary.parentElement.previousElementSibling?.matches(".agent-project")).map(summary => summary.getBoundingClientRect().top - summary.parentElement.previousElementSibling.getBoundingClientRect().bottom) };
       });
       assert.equal(rows.numbers, "block");
+      assert.equal(rows.numberColor, "rgb(119, 119, 119)", "Line numbers use the tertiary text color");
       assert.equal(rows.numberGap, width === 1440 ? 12 : 6);
       assert.ok(rows.heights.every(height => Math.abs(height - rows.leading) < .5), JSON.stringify(rows));
       assert.ok(rows.gaps.every(gap => Math.abs(gap) < .5), "Projects keep the same one-line rhythm on desktop and mobile");

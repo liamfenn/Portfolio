@@ -71,16 +71,16 @@ for (const engine of [chromium, webkit]) {
         await page.waitForURL(`${origin}/`);
       }
       await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
-      await page.waitForFunction(() => document.querySelector("#glyph-globe-slot .glyph-globe"));
+      await page.waitForFunction(() => !document.querySelector(".glyph-globe"));
       assert.equal(await page.locator("#agent-glyph-globe-slot .glyph-globe").count(), 0);
       assert.ok((await page.locator("#portfolio-work .portfolio-player").innerText()).includes(fixture.title));
       await nav.getByRole("link", { name: "Info", exact: true }).click();
       await page.waitForURL(`${origin}/info`);
       await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
-      await page.waitForFunction(() => document.querySelector("#info-glyph-globe-slot .glyph-globe"));
+      await page.waitForFunction(() => !document.querySelector(".glyph-globe"));
       assert.ok((await page.locator("#portfolio-info .portfolio-player").innerText()).includes(fixture.title));
-      assert.ok((await page.locator("#portfolio-info .portfolio-footer").innerText()).includes("Clear at 48°F"));
-      assert.equal(await page.locator(".glyph-globe").count(), 1, "Info reuses the same globe controller");
+      assert.equal(await page.locator("#portfolio-work footer, #portfolio-info footer").count(), 0);
+      assert.equal(await page.locator(".glyph-globe").count(), 0, "The globe remains exclusive to the retained agent footer");
       await nav.getByRole("link", { name: "Agents", exact: true }).click();
       await page.waitForURL(`${origin}/agents`);
       await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");

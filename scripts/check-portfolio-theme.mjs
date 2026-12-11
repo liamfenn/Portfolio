@@ -53,6 +53,7 @@ for (const engine of [chromium, webkit]) {
       assert.equal(portrait.left, 0);
       assert.equal(portrait.gap, portrait.expectedGap);
       assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
+      assert.equal(await page.locator(".agent-row-number").first().evaluate(node => getComputedStyle(node).color), await nav.getByRole("link", { name: "Work", exact: true }).evaluate(node => getComputedStyle(node).color), "Line numbers retain the tertiary color in dark mode");
       assert.equal(await bot.getAttribute("aria-current"), "page");
       assert.equal(await bot.locator(".portfolio-avatar-artwork").getAttribute("data-page-surface"), null);
       const align = await bot.evaluate(node => {

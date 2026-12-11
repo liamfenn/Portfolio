@@ -76,7 +76,7 @@
   --project-focus-blur: 10px;
   --project-focus-top: calc(var(--content-padding) + var(--page-frame));
   --project-focus-section-gap: 32px;
-  --project-focus-description-width: var(--portfolio-bio-width);
+  --project-focus-description-width: 480px;
   --project-focus-description-width-mobile: 361px;
   --project-focus-controls-gap: calc(var(--project-info-gap) * 2);
   --project-focus-close-bottom: 44px;
@@ -161,9 +161,10 @@ body {
 
 /* Centered homepage: the compact feed and expanding identity/music controls. */
 :root {
-  --portfolio-column-width: 700px;
-  --portfolio-compact-column-width: 600px;
-  --portfolio-bio-width: 480px;
+  --portfolio-column-width: 640px;
+  --portfolio-agents-column-width: 700px;
+  --header-tabs-width: calc(8ch + var(--portfolio-control-size) + var(--page-frame) * 4 + var(--portfolio-mobile-feed-gap) * 2);
+  --portfolio-navigation-space: calc(var(--header-tabs-width) + var(--portfolio-mobile-feed-gap));
   --type-mono-optical-scale: .94;
   --portfolio-section-gap: 44px;
   --portfolio-header-gap: var(--portfolio-section-gap);
@@ -193,7 +194,7 @@ body {
   --portfolio-markdown-tab-padding: var(--page-frame);
   --portfolio-tabs-inner-gap: 0px;
   --agent-hairline-width: .5px;
-  --agent-hairline-color: color-mix(in srgb, var(--bg-secondary-fill) 80%, var(--text-muted));
+  --agent-hairline-color: color-mix(in srgb, var(--bg-secondary-fill) 85%, var(--text-muted));
   --agent-row-gutter: calc(3ch + var(--agent-row-number-gap));
   --agent-row-mobile-gutter: calc(3ch + var(--agent-row-mobile-number-gap));
   --agent-row-number-gap: var(--content-padding-mobile);

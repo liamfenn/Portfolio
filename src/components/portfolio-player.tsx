@@ -20,12 +20,12 @@ export function PortfolioPlayer() {
   return <PlayerContent spotify={spotify} />;
 }
 
-export function SharedPortfolioPlayer() {
+export function SharedPortfolioPlayer({ collection = false }: { collection?: boolean }) {
   const { spotify } = usePortfolioLiveData();
-  return <PlayerContent spotify={spotify} />;
+  return <PlayerContent spotify={spotify} collection={collection} />;
 }
 
-function PlayerContent({ spotify: { data, cachedAt } }: { spotify: ReturnType<typeof useSpotify> }) {
+function PlayerContent({ spotify: { data, cachedAt }, collection = false }: { spotify: ReturnType<typeof useSpotify>; collection?: boolean }) {
   const [now, setNow] = useState(0);
   const reducedMotion = useReducedMotion();
   const trackLine = useRef<HTMLSpanElement>(null);
@@ -58,11 +58,11 @@ function PlayerContent({ spotify: { data, cachedAt } }: { spotify: ReturnType<ty
   const clock = data?.isPlaying && position !== null ? trackClockParts(position) : null;
   const label = data?.isPlaying ? "Now" : formatAgo(data?.playedAt ?? cachedAt, now);
 
-  return <a className={`portfolio-player hover-surface${data?.isPlaying ? " is-playing" : ""}`} href={data?.songUrl ?? "https://open.spotify.com"}
+  return <a className={`portfolio-player hover-surface${data?.isPlaying ? " is-playing" : ""}${collection ? " is-collection" : ""}`} href={data?.songUrl ?? "https://open.spotify.com"}
     target="_blank" rel="noreferrer" aria-label={data ? `${data.isPlaying ? "Listening now" : "Last listened to"}: ${data.title} by ${data.artist} on Spotify` : "Open Spotify"}>
     <AlbumArtwork src={data?.albumImageUrl} />
     {/* The flash lands on whichever part has no color of its own. The key drops any flash still on the old part when playback changes. */}
-    <span key={data?.isPlaying ? "playing" : "idle"} className="player-brand" data-hover-glitch-mark={data?.isPlaying ? "" : undefined}><span className="player-logo" data-hover-glitch-mark={data?.isPlaying ? undefined : ""} /></span>
+    {!collection && <span key={data?.isPlaying ? "playing" : "idle"} className="player-brand" data-hover-glitch-mark={data?.isPlaying ? "" : undefined}><span className="player-logo" data-hover-glitch-mark={data?.isPlaying ? undefined : ""} /></span>}
     <span className="player-track text-bodySans">
       <span ref={trackLine} className={`player-track-copy${overflow > 1 ? " is-overflowing" : ""}`} style={{ "--identity-song-marquee-offset": `-${overflow}px` } as CSSProperties}>
         <span ref={trackContent} className="player-track-marquee" key={`${title}-${artist}`}>
@@ -71,7 +71,7 @@ function PlayerContent({ spotify: { data, cachedAt } }: { spotify: ReturnType<ty
         </span>
         <span className="player-track-fade player-track-fade-left" aria-hidden="true" /><span className="player-track-fade player-track-fade-right" aria-hidden="true" />
       </span>
-      {data && <span className={`player-track-time text-captionSans${data.isPlaying ? " is-playing" : ""}`} data-hover-glitch-skip>
+      {data && <span className={`player-track-time ${collection ? "text-bodySans" : "text-captionSans"}${data.isPlaying ? " is-playing" : ""}`} data-hover-glitch-skip>
         <span className="player-track-time-reserve" aria-hidden="true">{clock ? <TrackClock minutes={clock.minutes && widestDigits(clock.minutes)} seconds={widestDigits(clock.seconds)} /> : widestDigits(label)}</span>
         <span><InspectableText>{clock ? <TrackClock {...clock} /> : label}</InspectableText></span>
       </span>}

@@ -69,7 +69,10 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
     const selected = group?.querySelector<HTMLElement>(`[data-tab="${tab}"]`);
     if (!group) return;
     const update = () => {
-      header.current?.style.setProperty("--header-tabs-width", `${group.offsetWidth}px`);
+      const bar = header.current, width = parseFloat(getComputedStyle(group).width);
+      const frame = bar?.closest<HTMLElement>(".portfolio-v4");
+      frame?.style.setProperty("--header-tabs-width", `${width}px`);
+      if (bar) frame?.style.setProperty("--portfolio-navigation-space", `${width + parseFloat(getComputedStyle(bar).columnGap)}px`);
       group.style.setProperty("--tab-left", `${selected?.offsetLeft ?? 0}px`);
       group.style.setProperty("--tab-width", `${selected?.offsetWidth ?? 0}px`);
       group.dataset.tabsReady = "";

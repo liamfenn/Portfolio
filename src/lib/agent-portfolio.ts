@@ -85,6 +85,7 @@ export function portfolioMarkdown(origin: string, full = false) {
     `${profile.name.split(" ")[0]} also runs ${link(profile.practice.name, profile.practice.url)}, ${profile.practice.description.charAt(0).toLowerCase()}${profile.practice.description.slice(1)} ${profile.practice.availability}`, "",
     "## Approach", "", ...profile.approach.flatMap(paragraph => [paragraph, ""]),
     "## Collections", "", profile.references, "", ...profile.collections.map(collection => `- ${link(collection.title, collection.url)} · ${collection.count}`), "",
+    "## Listening", "", profile.listening, "", link("Spotify", "https://open.spotify.com"), "",
     "## Contact", "", `- Email: ${link(profile.email, `mailto:${profile.email}`)}`, `- Website: ${profile.website}`,
     ...profile.links.map(item => `- ${link(item.label, item.href)}`), "",
     "## Files", "", `- ${link("Agent reading view", absoluteUrl("/agents", origin))}`,

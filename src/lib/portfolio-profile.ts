@@ -14,6 +14,7 @@ export const PORTFOLIO_PROFILE = {
     "My approach to design is rooted in minimalism. A lot can be done with very little. I’m especially drawn to mobile, where constraints force simplicity and leave room for novel interaction patterns.",
     "I thrive on working in tight, simple systems that make ideas easier to explore. Often, a useful pattern emerges while I’m working on a feature, and I look for ways to carry it into the rest of the product. Each addition should make the system clearer and the next idea easier to try.",
   ],
+  listening: "A little of what’s been in rotation lately.",
   references: "I believe good work starts with good references. I’m a serial collector of things that inspire me. Below are a few collections I return to often.",
   previous: { company: "OpenPurpose", url: "https://s.engineering", projects: [{ name: "Bird", url: "https://bird.com/" }, { name: "Plasticity", url: "https://plasticity.xyz/" }] },
   practice: { name: "Milk Tooth", url: "https://milktooth.studio", description: "A small creative practice and idea incubator.", availability: "Not open for new business." },

@@ -5,6 +5,14 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**640px frame, identity-aligned content and listening rows (2026-12-11)**
+- Made the 640px desktop media frame the default. Work/Info reading content, collections, contacts and Spotify rows use the exact width of the resting portrait/name field, measured from the unscaled tab layout with fractional precision. Mobile media stays full-bleed with its existing reading gutters.
+- Replaced the old Info-width and 600px controls with one Content width toggle (Header / Full). Agents retains its original 700px frame and reading width by default; an independent Agents width toggle opts into the shared frame/content rule.
+- Restyled shared Work/Info Spotify players as collection rows: one 32px/28px album cover, matching copy inset, page-colored background/fades and a trailing clock. Retained marquee, links, artwork swaps and Spotify green. Info places a short shared blurb and listening row below Cosmos collections; Work uses the same listening section after contacts. The blurb is shared with agent content/exports for future edits.
+- Removed Work/Info footers on desktop and mobile. Moved the one palette/globe controller into the retained layout so the Agents Markdown footer and debug palette remain available; no globe is shown on Work/Info.
+- Softened desktop hairlines from a 20% to 15% muted-ink contribution. They default to Agents, with a separate debug option for all pages. Confirmed line numbers use the tertiary token in both themes; kept the balanced 12px/6px gaps.
+- Validation: 131 unit tests, TypeScript, touched-file lint and production builds pass. Chrome/WebKit at 1440px/393px verify exact identity/content alignment, 640px media, 700px default Agents content, both width controls, hairline scope, collection/Spotify geometry, no Work/Info footers, tertiary line colors, shared live data, retained agent footer and no-JavaScript navigation. Reviewed light/dark desktop/mobile screenshots; marquee fades match page fills and Spotify green is unchanged. Transparent-media/header checks pass at the revised width, including mobile alpha, theme changes and decoder fallbacks.
+
 **Balanced agent number spacing (2026-12-11)**
 - Set the number-to-content gap halfway between the previous versions: 12px on desktop and 6px on mobile. Gutters retain three-digit capacity and expand with the gap, keeping wrapped content aligned.
 - Validation: 131 unit tests, TypeScript, touched-script lint and production build pass. Chrome/WebKit at 1440px/393px confirm the exact gaps and existing reader layout, navigation and document actions.

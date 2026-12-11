@@ -47,6 +47,7 @@ export function AgentFooter() {
     <AgentRow blank />
     <section aria-label="Spotify listening status" className={track?.isPlaying ? "agent-listening is-playing" : "agent-listening"}>
       <AgentRow><div className="agent-footer-heading"><AgentHeading>{track ? track.isPlaying ? "Now playing" : "Last played" : "Listening"}</AgentHeading><span><AgentLink href={songUrl} external>Spotify ↗</AgentLink></span></div></AgentRow>
+      <AgentRow><InspectableText>{PORTFOLIO_PROFILE.listening}</InspectableText></AgentRow>
       <QuoteRow><SkeletonText loading={!track} label="Loading Spotify track"><AgentLink href={songUrl} external>{track?.title ?? "Open Spotify"}</AgentLink></SkeletonText></QuoteRow>
       <QuoteRow><SkeletonText loading={!track} label="Loading artist"><InspectableText>{track ? `${track.artist}${track.album ? ` — ${track.album}` : ""}` : "Track details on Spotify"}</InspectableText></SkeletonText></QuoteRow>
       <QuoteRow>{showProgress ? <div className="agent-track-progress" role="progressbar" aria-label="Track progress" aria-valuemin={0} aria-valuemax={duration} aria-valuenow={Math.floor(position!)} aria-valuetext={`${formatDuration(position!)} of ${formatDuration(duration!)}`} data-hover-glitch-skip>
