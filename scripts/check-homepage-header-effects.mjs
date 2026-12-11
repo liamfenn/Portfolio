@@ -156,12 +156,43 @@ for (const engine of [chromium, webkit]) {
       await mobile.close();
       console.log(JSON.stringify({ browser: engine.name(), mobileTheme: colorScheme, alpha: true, themedBacking: true, liveThemeChange: true }));
     }
+    const estimate = await browser.newPage({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    await estimate.addInitScript(() => Object.defineProperty(navigator, "mediaCapabilities", { value: { decodingInfo: async () => ({ supported: true, smooth: false, powerEfficient: false }) } }));
+    await estimate.goto(`${origin}/?inspect=off`);
+    await estimate.bringToFront();
+    await checkAlphaCards(estimate, engine.name(), "mobile-pessimistic-estimate", true);
+    await estimate.close();
+    console.log(JSON.stringify({ browser: engine.name(), mobileVerifiedAlphaOverridesEstimate: true }));
+
+    const struggling = await browser.newPage({ viewport: { width: 393, height: 852 }, hasTouch: true });
+    await struggling.addInitScript(() => {
+      const samples = new WeakMap();
+      HTMLVideoElement.prototype.getVideoPlaybackQuality = function () {
+        const first = !samples.has(this); samples.set(this, true);
+        return { totalVideoFrames: first ? 0 : 180, droppedVideoFrames: first ? 0 : 80 };
+      };
+    });
+    await struggling.goto(`${origin}/?inspect=off`);
+    await struggling.bringToFront();
+    await struggling.locator(".homepage-card:has([data-media-alpha])").first().scrollIntoViewIfNeeded();
+    await struggling.waitForFunction(() => {
+      const video = document.querySelector(".homepage-card:has([data-media-alpha]) video");
+      return video.dataset.frameReady === "true" && video.dataset.alphaFormat !== "h264";
+    });
+    await struggling.waitForFunction(() => {
+      const video = document.querySelector(".homepage-card:has([data-media-alpha]) video");
+      return video.dataset.frameReady === "true" && video.dataset.alphaFormat === "h264";
+    }, undefined, { timeout: 15000 });
+    assert.equal(await struggling.locator(".homepage-card:has([data-media-alpha]) .project-preview-media").first().evaluate(node => getComputedStyle(node).zIndex), "auto");
+    await struggling.close();
+    console.log(JSON.stringify({ browser: engine.name(), mobileMeasuredDropFallback: true }));
+
     const fallback = await browser.newPage({ viewport: { width: 393, height: 852 }, hasTouch: true });
-    await fallback.addInitScript(() => Object.defineProperty(navigator, "mediaCapabilities", { value: undefined }));
+    await fallback.route("**/videos/support/*", route => route.abort());
     await fallback.goto(`${origin}/?inspect=off`);
     await fallback.bringToFront();
     const matte = await checkAlphaCards(fallback, engine.name(), "mobile-fallback");
-    assert.ok(matte.every(result => result.format === "h264"), "An unavailable decode capability keeps the matte below the header");
+    assert.ok(matte.every(result => result.format === "h264"), "A failed alpha probe keeps the matte below the header");
     await fallback.emulateMedia({ reducedMotion: "reduce" });
     await fallback.waitForFunction(() => [...document.querySelectorAll(".homepage-card video")].every(video => !video.hasAttribute("src")));
     await fallback.close();

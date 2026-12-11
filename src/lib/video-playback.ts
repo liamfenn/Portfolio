@@ -43,6 +43,7 @@ type Connection = EventTarget & { saveData?: boolean; effectiveType?: string };
 class VideoPlayback {
   private entries = new Map<Element, Entry>();
   private motion = matchMedia("(prefers-reduced-motion: reduce)");
+  private mobile = matchMedia("(max-width: 767px)");
   private connection = (navigator as Navigator & { connection?: Connection }).connection;
   private frame = 0;
   private active = true;
@@ -50,6 +51,7 @@ class VideoPlayback {
   private alphaFormat?: AlphaVideoFormat | null;
   /** Whether the grid plays real alpha; undefined until the probe and decode check finish. */
   private alphaGrid?: boolean;
+  private alphaStruggles = false;
   private probingAlpha = false;
   private focusSession = focusSessionActive;
   private observer = new IntersectionObserver(changes => {
@@ -76,6 +78,7 @@ class VideoPlayback {
     window.addEventListener("pagehide", this.onPageHide);
     window.addEventListener("pageshow", this.onPolicy);
     this.motion.addEventListener("change", this.onPolicy);
+    this.mobile.addEventListener("change", this.onPolicy);
     this.connection?.addEventListener("change", this.onPolicy);
   }
 
@@ -261,12 +264,12 @@ class VideoPlayback {
   }
 
   /**
-   * Play real alpha at every viewport size where it decodes smoothly. Slower machines keep the matte in the
-   * grid and switch to alpha only in focus; the header only sits behind verified transparent frames.
+   * iPhone codec estimates can reject working HEVC alpha, so mobile tries the verified decoder and measures
+   * actual frame drops. Desktop retains its estimate gate; measured struggles take precedence at every width.
    */
   private transparent(entry: Entry) {
     if (!entry.asset.alpha) return false;
-    return this.alphaGrid !== false || entry.focusWidth !== undefined || entry.warmWidth !== undefined;
+    return (!this.alphaStruggles && (this.mobile.matches || this.alphaGrid !== false)) || entry.focusWidth !== undefined || entry.warmWidth !== undefined;
   }
 
   private probeAlpha() {
@@ -283,7 +286,7 @@ class VideoPlayback {
 
   /** A grid alpha clip that drops too many frames moves the grid to the matte for the rest of the visit. */
   private watchAlpha(entry: Entry) {
-    if (!this.alphaGrid || entry.alphaWatch !== undefined || !entry.alphaFormat || entry.alphaFormat === "h264"
+    if (this.alphaStruggles || entry.alphaWatch !== undefined || !entry.alphaFormat || entry.alphaFormat === "h264"
       || entry.focusWidth !== undefined || entry.warmWidth !== undefined) return;
     const start = entry.video.getVideoPlaybackQuality(), generation = entry.generation;
     const check = () => {
@@ -293,7 +296,7 @@ class VideoPlayback {
       const end = entry.video.getVideoPlaybackQuality();
       const struggles = decodeStruggles(end.totalVideoFrames - start.totalVideoFrames, end.droppedVideoFrames - start.droppedVideoFrames);
       if (struggles === undefined) entry.alphaWatch = setTimeout(check, VIDEO_POLICY.alphaWatchDelay);
-      else if (struggles) { this.alphaGrid = false; this.schedule(); }
+      else if (struggles) { this.alphaStruggles = true; this.schedule(); }
     };
     entry.alphaWatch = setTimeout(check, VIDEO_POLICY.alphaWatchDelay);
   }
@@ -410,6 +413,7 @@ class VideoPlayback {
     window.removeEventListener("pagehide", this.onPageHide);
     window.removeEventListener("pageshow", this.onPolicy);
     this.motion.removeEventListener("change", this.onPolicy);
+    this.mobile.removeEventListener("change", this.onPolicy);
     this.connection?.removeEventListener("change", this.onPolicy);
     coordinator = undefined;
   }

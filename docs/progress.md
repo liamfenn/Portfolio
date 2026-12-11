@@ -1,9 +1,14 @@
 # Progress and goals
 
-Last updated 2026-12-10. Branch: `portfolio-v5-navigation`. Update this file when something ships, gets
+Last updated 2026-12-11. Branch: `portfolio-v5-navigation`. Update this file when something ships, gets
 decided, or gets dropped.
 
 ## Where things stand
+
+**Native iPhone Safari alpha correction (2026-12-11)**
+- Reproduced a discrepancy in native iPhone Simulator Safari: the tiny HEVC probe and the actual 800px clip decoded transparent corners and opaque subjects, while Media Capabilities reported supported but neither smooth nor power efficient. The grid consequently selected the light H.264 matte despite a working decoder.
+- Mobile now tries a verified alpha decoder independently of the estimate. Desktop retains its estimate gate. Measured sustained frame drops remain a separate visit-wide fallback and take precedence at every width; unsupported codecs still use H.264.
+- Validation: 131 unit tests, TypeScript, touched-file lint and production build pass. Expanded Chrome/WebKit checks cover pessimistic estimates, actual dropped-frame fallback, failed probes, both themes, resizing and reduced motion. Native iPhone 18 Pro Simulator Safari at 402px verifies all four HEVC clips playing with transparent corners above the header and a separate themed backing below it, in system light and dark mode. A physical iPhone remains distinct from Simulator validation.
 
 **Mobile transparent media over the header (2026-12-10)**
 - Removed the mobile-only H.264 restriction. Phones now use the same decoded-alpha probe, smoothness budget and dropped-frame fallback as desktop, with the existing responsive rendition ladder.
