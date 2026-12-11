@@ -162,6 +162,7 @@ body {
 /* Centered homepage: the compact feed and expanding identity/music controls. */
 :root {
   --portfolio-column-width: 700px;
+  --portfolio-compact-column-width: 600px;
   --portfolio-bio-width: 480px;
   --type-mono-optical-scale: .94;
   --portfolio-section-gap: 44px;

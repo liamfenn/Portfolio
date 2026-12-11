@@ -19,7 +19,7 @@ function PortfolioPanel({ tab, active, children }: { tab: PortfolioTab; active: 
 }
 
 export function PortfolioContent({ work, info, markdown }: { work: ReactNode; info: ReactNode; markdown: ReactNode }) {
-  const { pageTransitionMode, infoFullWidth } = usePortfolioExperiments();
+  const { pageTransitionMode, infoFullWidth, compactDesktopColumn } = usePortfolioExperiments();
   const tab = tabForPath(usePathname());
   const router = useRouter();
   const reducedMotion = useReducedMotionPreference();
@@ -69,7 +69,7 @@ export function PortfolioContent({ work, info, markdown }: { work: ReactNode; in
   }, [changeTab]);
   return <>
     <PortfolioHeader tab={tab} onTabChange={changeTab} />
-    <div ref={panels} className="portfolio-panels" data-info-full-width={infoFullWidth || undefined} inert={transition.phase === "exit"} data-active-tab={tab} data-direction={transition.direction} data-phase={transition.phase} data-transition-mode={pageTransitionMode}
+    <div ref={panels} className="portfolio-panels" data-info-full-width={infoFullWidth || undefined} data-compact-desktop-column={compactDesktopColumn || undefined} inert={transition.phase === "exit"} data-active-tab={tab} data-direction={transition.direction} data-phase={transition.phase} data-transition-mode={pageTransitionMode}
       onTouchStart={event => {
         touch.current = null;
         if (!matchMedia("(max-width: 767px)").matches || event.touches.length !== 1 || transition.phase !== "idle") return;

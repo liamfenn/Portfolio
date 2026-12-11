@@ -167,6 +167,7 @@
 }
 
 @media (min-width: 768px) {
+  .portfolio-v4:has(.portfolio-panels[data-compact-desktop-column]) { --portfolio-column-width: var(--portfolio-compact-column-width); --portfolio-bio-width: var(--portfolio-column-width); }
   .portfolio-panels[data-info-full-width] .portfolio-info-main :is(.portfolio-bio, .portfolio-collections) { max-width: none; }
 }
 @media (max-width: 767px) { .portfolio-panels { touch-action: pan-y pinch-zoom; } }

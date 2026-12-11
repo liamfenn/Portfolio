@@ -16,6 +16,8 @@ type Experiments = {
   setCompactTabSpacing: Dispatch<SetStateAction<boolean>>;
   infoFullWidth: boolean;
   setInfoFullWidth: Dispatch<SetStateAction<boolean>>;
+  compactDesktopColumn: boolean;
+  setCompactDesktopColumn: Dispatch<SetStateAction<boolean>>;
   paletteLabOpen: boolean;
   setPaletteLabOpen: Dispatch<SetStateAction<boolean>>;
   skeletonPreviewEnabled: boolean;
@@ -28,6 +30,7 @@ const ExperimentsContext = createContext<Experiments>({
   botColorMode: "inverted", setBotColorMode: () => {},
   compactTabSpacing: true, setCompactTabSpacing: () => {},
   infoFullWidth: false, setInfoFullWidth: () => {},
+  compactDesktopColumn: false, setCompactDesktopColumn: () => {},
   paletteLabOpen: false, setPaletteLabOpen: () => {},
   skeletonPreviewEnabled: false, setSkeletonPreviewEnabled: () => {},
   safariEdgeTestEnabled: false, setSafariEdgeTestEnabled: () => {},
@@ -39,10 +42,11 @@ export function PortfolioExperiments({ children }: { children: ReactNode }) {
   const [botColorMode, setBotColorMode] = useState<BotColorMode>("inverted");
   const [compactTabSpacing, setCompactTabSpacing] = useState(true);
   const [infoFullWidth, setInfoFullWidth] = useState(false);
+  const [compactDesktopColumn, setCompactDesktopColumn] = useState(false);
   const [paletteLabOpen, setPaletteLabOpen] = useState(false);
   const [skeletonPreviewEnabled, setSkeletonPreviewEnabled] = useState(false);
   const [safariEdgeTestEnabled, setSafariEdgeTestEnabled] = useState(false);
-  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, compactTabSpacing, setCompactTabSpacing, infoFullWidth, setInfoFullWidth, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
+  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, compactTabSpacing, setCompactTabSpacing, infoFullWidth, setInfoFullWidth, compactDesktopColumn, setCompactDesktopColumn, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
     {children}
   </ExperimentsContext.Provider>;
 }

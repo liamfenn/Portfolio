@@ -5,6 +5,11 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**600px desktop layout preview (2026-12-11)**
+- Added a desktop-only debug toggle, Desktop layout: Current / 600px / full. The preset narrows the shared column to 600px and lets Work/Info text and collections fill it; the header, feed, agent document, player and footer inherit the same measure.
+- Added the semantic `--portfolio-compact-column-width` token. The preset stays active across tabs, leaves mobile layout unchanged and resets on reload. It temporarily supplies full-width Info content; disabling it restores the existing Info-width setting.
+- Validation: 131 unit tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit at 1440px/393px verify exact 600px widths across all three views, full-width biography/collections, header alignment, responsive resizing, preserved mobile widths, restored defaults and existing navigation/media retention.
+
 **Native iPhone Safari alpha correction (2026-12-11)**
 - Reproduced a discrepancy in native iPhone Simulator Safari: the tiny HEVC probe and the actual 800px clip decoded transparent corners and opaque subjects, while Media Capabilities reported supported but neither smooth nor power efficient. The grid consequently selected the light H.264 matte despite a working decoder.
 - Mobile now tries a verified alpha decoder independently of the estimate. Desktop retains its estimate gate. Measured sustained frame drops remain a separate visit-wide fallback and take precedence at every width; unsupported codecs still use H.264.
