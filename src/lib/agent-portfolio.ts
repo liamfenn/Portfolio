@@ -1,6 +1,8 @@
 import { PROJECTS } from "./portfolio-projects";
-import { CONTACT_LINKS, COSMOS_COLLECTIONS, PORTFOLIO_PROFILE } from "./portfolio-profile";
+import { CONTACT_LINKS, COSMOS_COLLECTIONS, PORTFOLIO_PROFILE, portfolioBioParts } from "./portfolio-profile";
 import type { PortfolioMediaAsset } from "./media-assets";
+
+export const AGENT_READING_INTRO = "An agent-readable version of my portfolio: the same background, design approach and work, with full project descriptions, credits and downloadable media.";
 
 export type AgentFile = { label: string; url: string; downloadUrl: string; format: string; width: number; height: number; alpha?: boolean };
 export const absoluteUrl = (path: string, origin: string) => new URL(path, origin).href;
@@ -47,8 +49,8 @@ export type AgentProject = ReturnType<typeof agentProjects>[number];
 
 export function agentProfile(origin: string) {
   return {
-    ...PORTFOLIO_PROFILE, links: CONTACT_LINKS,
-    collections: COSMOS_COLLECTIONS.map(collection => ({ title: collection.title, url: collection.href, coverUrl: absoluteUrl(collection.image, origin) })),
+    ...PORTFOLIO_PROFILE, summary: portfolioBioParts().map(part => part.text).join(""), links: CONTACT_LINKS,
+    collections: COSMOS_COLLECTIONS.map(collection => ({ title: collection.title, count: collection.count, url: collection.href, coverUrl: absoluteUrl(collection.image, origin) })),
     files: { index: absoluteUrl("/llms.txt", origin), full: absoluteUrl("/llms-full.txt", origin), json: absoluteUrl("/profile.json", origin) },
     projects: agentProjects(origin),
   };
@@ -77,12 +79,12 @@ export function projectMarkdown(project: AgentProject) {
 export function portfolioMarkdown(origin: string, full = false) {
   const profile = agentProfile(origin);
   const intro = [
-    `# ${profile.name}`, "", `> ${profile.title} at ${profile.employer}, working on ${profile.product}. Based in Atlanta, Georgia.`, "",
-    profile.summary, "",
-    `Previously: ${link(profile.previous.company, profile.previous.url)}, designing interfaces for ${profile.previous.projects.map(project => link(project.name, project.url)).join(", ")}, and others.`, "",
-    `Liam also runs ${link(profile.practice.name, profile.practice.url)}, ${profile.practice.description.charAt(0).toLowerCase()}${profile.practice.description.slice(1)} ${profile.practice.availability}`, "",
+    `# ${profile.name}`, "", `> ${profile.title} at ${profile.employer}, working on ${profile.product}. Based in ${profile.location}.`, "",
+    AGENT_READING_INTRO, "",
+    portfolioBioParts().map(part => part.href ? link(part.text, part.href) : part.text).join(""), "",
+    `${profile.name.split(" ")[0]} also runs ${link(profile.practice.name, profile.practice.url)}, ${profile.practice.description.charAt(0).toLowerCase()}${profile.practice.description.slice(1)} ${profile.practice.availability}`, "",
     "## Approach", "", ...profile.approach.flatMap(paragraph => [paragraph, ""]),
-    "## Collections", "", profile.references, "", ...profile.collections.map(collection => `- ${link(collection.title, collection.url)}`), "",
+    "## Collections", "", profile.references, "", ...profile.collections.map(collection => `- ${link(collection.title, collection.url)} · ${collection.count}`), "",
     "## Contact", "", `- Email: ${link(profile.email, `mailto:${profile.email}`)}`, `- Website: ${profile.website}`,
     ...profile.links.map(item => `- ${link(item.label, item.href)}`), "",
     "## Files", "", `- ${link("Agent reading view", absoluteUrl("/agents", origin))}`,

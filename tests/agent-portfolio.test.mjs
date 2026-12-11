@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { agentProjects, agentProfile, portfolioMarkdown, projectMarkdown } from "../src/lib/agent-portfolio.ts";
 import { PROJECTS } from "../src/lib/portfolio-projects.ts";
 import { agentDestination, isAgentUserAgent, prefersMarkdown } from "../src/lib/agent-discovery.ts";
+import { PORTFOLIO_PROFILE, COSMOS_COLLECTIONS, portfolioBioParts } from "../src/lib/portfolio-profile.ts";
 import { markdownResponse } from "../src/lib/agent-response.ts";
 
 const origin = "https://preview.example.com";
@@ -87,4 +88,28 @@ test("Markdown is UTF-8, discoverable and downloadable without changing its cont
   assert.equal(response.headers.get("content-disposition"), 'attachment; filename="liam-fennell.md"');
   assert.ok(response.headers.get("link").includes("/profile.json"));
   assert.equal(await response.text(), "# Liam Fennell\n\n1600 × 1600\n");
+});
+
+
+test("agent profile and Markdown stay aligned with the complete shared Info content", () => {
+  const profile = agentProfile(origin), markdown = portfolioMarkdown(origin, true);
+  assert.equal(profile.summary, portfolioBioParts().map(part => part.text).join(""));
+  for (const part of portfolioBioParts()) if (part.href) assert.ok(markdown.includes(part.href));
+  for (const paragraph of PORTFOLIO_PROFILE.approach) assert.ok(markdown.includes(paragraph));
+  assert.ok(markdown.includes(PORTFOLIO_PROFILE.references));
+  for (const collection of COSMOS_COLLECTIONS) {
+    const exported = profile.collections.find(item => item.title === collection.title);
+    assert.equal(exported.url, collection.href);
+    assert.equal(exported.count, collection.count);
+    assert.ok(markdown.includes(collection.href));
+  }
+  assert.equal(profile.collections.find(item => item.title === "interiors").url, "https://www.cosmos.so/notliam/interiors1");
+});
+
+test("the common biography responds to changed profile fields instead of keeping copied names", () => {
+  const changed = { ...PORTFOLIO_PROFILE, title: "Design Engineer", employer: "Example", employerUrl: "https://example.com", product: "Prototype", productUrl: "https://example.com/product" };
+  const parts = portfolioBioParts(changed), text = parts.map(part => part.text).join("");
+  assert.ok(text.startsWith("I’m a Design Engineer at Example, working somewhere between pixels and code on Prototype."));
+  assert.ok(parts.some(part => part.text === "Example" && part.href === changed.employerUrl));
+  assert.ok(parts.some(part => part.text === "Prototype" && part.href === changed.productUrl));
 });

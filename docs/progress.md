@@ -5,6 +5,14 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Agent reader as a shared portfolio adaptation (2026-12-10)**
+- Removed the visible filename/encoding toolbar. Raw Markdown, download and copy remain in an accessible sr-only navigation group that reveals on keyboard focus; existing direct endpoints, metadata alternates and HTTP Link discovery remain available.
+- The reader now starts with a short purpose description, then includes the full shared Info role paragraph, design approach, references introduction and individual collection links/counts alongside the existing profile facts, projects and live footer.
+- Introduced `portfolioBioParts()` as the linked biography source for Work, Info, the reader and Markdown. Agent JSON derives its summary from the same parts, and collections carry shared URLs/counts. Future edits to those sources and the curated project registry flow through every representation instead of requiring copied prose updates.
+- Enabled mobile line numbers with a compact gutter that fits three digits. Removed the extra 44px mobile summary minimum so project rows use the same logical-line rhythm as desktop (18px / 20px). Desktop-only side lines and hover strips remain.
+- Corrected Interiors everywhere to the supplied `https://www.cosmos.so/notliam/interiors1` URL.
+- Validation: 131 unit tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit at 1440px/393px verify the hidden toolbar, keyboard/pointer action access, clipboard/download payloads, shared Info/reader content, the corrected URL, visible number gutters and single-line project rhythm without extra gaps. Native disclosures, no-JavaScript routes, file discovery, retained media, navigation and the shared live footer also pass. Desktop/mobile screenshots were reviewed.
+
 **Portrait, marquee, bot interactions and text hierarchy (2026-12-10)**
 - Added the supplied `dark-profile.jpg` as a 384px WebP, matching the existing light portrait’s source dimensions. The user’s original file is unchanged.
 - Corrected the player strip and marquee fade overlays to share an opaque equivalent of the secondary surface. This removes the lighter rectangle from painting translucent white twice in dark mode while preserving existing timing and width. Added the derived `bg-secondary-solid-fill` role for these overlays.

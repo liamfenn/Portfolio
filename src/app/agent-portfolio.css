@@ -1,14 +1,14 @@
 .agent-document { --agent-row-depth: 0; --agent-indent: var(--agent-row-mobile-indent); color: var(--text-secondary); --inspect-color-token: text-secondary; }
-.agent-document-toolbar { padding-bottom: var(--portfolio-paragraph-gap); }
 .agent-lines { counter-reset: agent-line; }
-.agent-row { counter-increment: agent-line; display: grid; grid-template-columns: minmax(0, 1fr); min-height: var(--type-body-leading); }
-.agent-row-number { display: none; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.agent-row { counter-increment: agent-line; display: grid; grid-template-columns: var(--agent-row-gutter) minmax(0, 1fr); min-height: var(--type-body-leading); }
+.agent-row-number { display: block; text-align: right; padding-inline-end: var(--agent-row-number-gap); color: var(--text-muted); --inspect-color-token: text-muted; font-variant-numeric: tabular-nums; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.agent-row-number::before { content: counter(agent-line); }
 .agent-row-content { min-width: 0; padding-inline-start: calc(var(--agent-row-depth) * var(--agent-indent)); overflow-wrap: anywhere; }
 .agent-document h1, .agent-document h2, .agent-document h3 { font: inherit; color: var(--text-primary); --inspect-color-token: text-primary; }
 .agent-document a { color: var(--text-primary); --inspect-color-token: text-primary; overflow-wrap: anywhere; }
-.agent-document-file { display: flex; justify-content: space-between; gap: var(--content-padding-mobile); color: var(--text-primary); --inspect-color-token: text-primary; }
 .agent-muted, .agent-md-mark { color: var(--text-muted); --inspect-color-token: text-muted; }
-.agent-document-actions { display: flex; flex-wrap: wrap; gap: var(--page-frame) var(--content-padding); margin-top: var(--content-padding-mobile); }
+.agent-document-actions { display: flex; flex-wrap: wrap; gap: var(--page-frame) var(--content-padding); margin: 0; }
+.agent-document-actions:focus-within, .agent-document-actions:hover { position: relative; width: auto; height: auto; margin: 0 0 var(--portfolio-paragraph-gap); overflow: visible; clip: auto; clip-path: none; white-space: normal; }
 .agent-document-actions button { padding: 0; border: 0; background: none; color: var(--text-primary); --inspect-color-token: text-primary; font: inherit; }
 .agent-document-actions [role="status"] { color: var(--text-muted); --inspect-color-token: text-muted; }
 .agent-project { scroll-margin-top: calc(var(--portfolio-top) + var(--portfolio-control-size) + var(--portfolio-section-gap)); }
@@ -40,18 +40,13 @@
   .portfolio-v4:has(#portfolio-md[data-active="true"])::before, .portfolio-v4:has(#portfolio-md[data-active="true"])::after { content: ""; position: absolute; inset-block: 0; width: var(--agent-hairline-width); background: var(--agent-hairline-color); pointer-events: none; }
   .portfolio-v4:has(#portfolio-md[data-active="true"])::before { inset-inline-start: var(--content-padding-mobile); }
   .portfolio-v4:has(#portfolio-md[data-active="true"])::after { inset-inline-end: var(--content-padding-mobile); }
-  .agent-document-toolbar { padding-inline: var(--content-padding); }
   .agent-row { grid-template-columns: var(--agent-row-gutter) minmax(0, 1fr); padding-inline: var(--content-padding); }
-  .agent-row-number { display: block; text-align: right; padding-inline-end: var(--content-padding); color: var(--text-muted); --inspect-color-token: text-muted; font-variant-numeric: tabular-nums; }
-  .agent-row-number::before { content: counter(agent-line); }
   .agent-row:focus-within { background: var(--bg-secondary-fill); }
 }
 @media (min-width: 768px) and (hover: hover) {
   .agent-row:hover { background: var(--bg-secondary-fill); }
 }
 @media (max-width: 767px) {
-  .agent-document { padding-inline: var(--content-padding-mobile); }
-  .agent-document-file { flex-wrap: wrap; }
+  .agent-document { --agent-row-gutter: var(--agent-row-mobile-gutter); --agent-row-number-gap: var(--page-frame); padding-inline: var(--content-padding-mobile); }
   .agent-project { scroll-margin-top: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)); }
-  .agent-project > summary { min-height: var(--portfolio-hit-size); align-items: center; }
 }

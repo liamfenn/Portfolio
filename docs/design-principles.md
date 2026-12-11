@@ -40,6 +40,8 @@ The December redesign on `portfolio-v5-navigation` uses a centered 700px column,
 - **Alignment is deliberate.** Menus line up with what they extend: the sort options with the current sort
   text, the grid options with the label's right edge. Measure alignment; don't eyeball it.
 
+The agent reader is a textual adaptation of the current portfolio. Keep its biography, approach, collections and project facts sourced from the same data as Work/Info and the machine exports. Its numbered rows use the same logical-line rhythm at every breakpoint; mobile tightens the gutter rather than dropping numbers or adding project-only vertical spacing.
+
 ## Interaction
 
 - **Three hover patterns, one focus ring:**

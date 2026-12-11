@@ -63,7 +63,26 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await page.locator("#portfolio-work").isVisible(), false);
       assert.equal(await page.locator(".agent-project").count(), 11);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      const reader = page.locator("#portfolio-md");
+      assert.equal(await reader.locator(".agent-document-toolbar, .agent-document-file").count(), 0);
+      const actionBox = await reader.locator(".agent-document-actions").boundingBox();
+      assert.ok(actionBox.width <= 1 && actionBox.height <= 1, "Document actions stay visually hidden until keyboard focus");
+      assert.equal(await reader.getByRole("heading", { name: "Approach", exact: true }).count(), 1);
+      for (const paragraph of manifest.approach) assert.equal(await reader.getByText(paragraph, { exact: true }).isVisible(), true);
+      assert.equal(await reader.getByText(manifest.references, { exact: true }).isVisible(), true);
+      assert.equal(await reader.getByRole("link", { name: "interiors", exact: true }).getAttribute("href"), "https://www.cosmos.so/notliam/interiors1");
+      const rows = await reader.evaluate(node => {
+        const summaries = [...node.querySelectorAll(".agent-project summary")];
+        return { leading: parseFloat(getComputedStyle(node.querySelector(".agent-document")).lineHeight),
+          numbers: getComputedStyle(node.querySelector(".agent-row-number")).display,
+          heights: summaries.map(summary => summary.getBoundingClientRect().height),
+          gaps: summaries.slice(1).filter(summary => summary.parentElement.previousElementSibling?.matches(".agent-project")).map(summary => summary.getBoundingClientRect().top - summary.parentElement.previousElementSibling.getBoundingClientRect().bottom) };
+      });
+      assert.equal(rows.numbers, "block");
+      assert.ok(rows.heights.every(height => Math.abs(height - rows.leading) < .5), JSON.stringify(rows));
+      assert.ok(rows.gaps.every(gap => Math.abs(gap) < .5), "Projects keep the same one-line rhythm on desktop and mobile");
       await page.screenshot({ path: `/tmp/agent-portfolio-${engine.name()}-${width}.png` });
+      await page.getByRole("button", { name: "Copy .md", exact: true }).focus();
       await page.getByRole("button", { name: "Copy .md", exact: true }).click();
       await page.waitForFunction(() => window.__copiedMarkdown);
       assert.equal(await page.evaluate(() => window.__copiedMarkdown), markdown);
@@ -89,6 +108,8 @@ for (const engine of [chromium, webkit]) {
       await page.waitForURL(`${origin}/info`);
       await page.waitForTimeout(250);
       assert.equal(await page.locator("#portfolio-info").isVisible(), true);
+      assert.equal(await page.locator("#portfolio-info .portfolio-bio p").first().innerText(), manifest.summary);
+      for (const paragraph of manifest.approach) assert.equal(await page.locator("#portfolio-info").getByText(paragraph, { exact: true }).isVisible(), true);
       const frames = await page.evaluate(() => { cancelAnimationFrame(window.__panelFrame); return window.__panelFrames; });
       assert.ok(frames.some(frame => frame.opacity > 0 && frame.opacity < 1 && frame.scale < 1 && frame.filter !== "none"), "Content fades, shrinks and unblurs in the default mode");
       await nav.getByRole("link", { name: "Work", exact: true }).click();

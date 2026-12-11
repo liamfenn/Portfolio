@@ -3,7 +3,7 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { InspectableText } from "@/components/design-inspector";
-import { PORTFOLIO_PROFILE } from "@/lib/portfolio-profile";
+import { PORTFOLIO_PROFILE, portfolioBioParts } from "@/lib/portfolio-profile";
 
 export function InlineBioExpansion({ word, children }: { word: string; children?: string }) {
   const [expanded, setExpanded] = useState(false);
@@ -42,9 +42,8 @@ function BioLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 function BioRoleParagraph() {
-  return <p><InspectableText>
-    I’m a Staff Product Designer at <BioLink href={PORTFOLIO_PROFILE.employerUrl}>Shopify</BioLink>, working somewhere between pixels and code on <BioLink href={PORTFOLIO_PROFILE.productUrl}>Shop</BioLink>. Previously, I spent time at <BioLink href={PORTFOLIO_PROFILE.previous.url}>OpenPurpose</BioLink> where I designed interfaces for <BioLink href={PORTFOLIO_PROFILE.previous.projects[0].url}>Bird</BioLink>, <BioLink href={PORTFOLIO_PROFILE.previous.projects[1].url}>Plasticity</BioLink>, and others.
-  </InspectableText></p>;
+  return <p><InspectableText>{portfolioBioParts().map((part, index) => part.href
+    ? <BioLink key={index} href={part.href}>{part.text}</BioLink> : part.text)}</InspectableText></p>;
 }
 
 export function HomepageBio() {

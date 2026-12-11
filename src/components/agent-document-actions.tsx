@@ -13,10 +13,10 @@ export function AgentDocumentActions() {
       setStatus("Copied");
     } catch { setStatus("Use the raw file to copy"); }
   };
-  return <div className="agent-document-actions">
-    <a href="/llms-full.txt"><InspectableText>Raw Markdown</InspectableText></a>
+  return <nav className="agent-document-actions sr-only" aria-label="Document actions">
+    <a href="/llms-full.txt" type="text/markdown" rel="alternate"><InspectableText>Raw Markdown</InspectableText></a>
     <a href="/llms-full.txt?download=1" download="liam-fennell.md"><InspectableText>Download .md</InspectableText></a>
     <button type="button" data-hover-glitch onClick={copy}><InspectableText>Copy .md</InspectableText></button>
     <span role="status" aria-live="polite"><InspectableText>{status}</InspectableText></span>
-  </div>;
+  </nav>;
 }

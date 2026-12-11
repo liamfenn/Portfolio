@@ -41,7 +41,7 @@ for (const engine of [chromium, webkit]) {
         if (innerWidth >= 768 && (Math.abs(parseFloat(edge.height) - frame.getBoundingClientRect().height) > 1 || edge.top !== "0px")) throw Error("Hairlines must extend from the page top to its bottom");
         return { border: edge.content === "none" ? "0px" : edge.width, borderColor: edge.backgroundColor, hover: getComputedStyle(row).backgroundColor, gutter: getComputedStyle(node.querySelector(".agent-row-number")).display };
       });
-      assert.equal(appearance.gutter, width === 1440 ? "block" : "none");
+      assert.equal(appearance.gutter, "block");
       if (width === 1440) { assert.equal(appearance.border, "0.5px"); assert.notEqual(appearance.borderColor, "rgb(246, 248, 250)"); assert.equal(appearance.hover, "rgb(246, 248, 250)"); }
       else { assert.equal(appearance.border, "0px"); assert.equal(appearance.hover, "rgba(0, 0, 0, 0)"); }
       assert.equal(await page.locator("details.agent-project").count(), 11);

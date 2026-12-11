@@ -10,7 +10,6 @@ export const PORTFOLIO_PROFILE = {
   timezone: "America/New_York",
   website: "https://www.fennell.cv",
   email: "info@fennell.cv",
-  summary: "Liam Fennell is a Staff Product Designer at Shopify, working somewhere between pixels and code on Shop. Previously, he designed interfaces for Bird, Plasticity, and others at OpenPurpose.",
   approach: [
     "My approach to design is rooted in minimalism. A lot can be done with very little. I’m especially drawn to mobile, where constraints force simplicity and leave room for novel interaction patterns.",
     "I thrive on working in tight, simple systems that make ideas easier to explore. Often, a useful pattern emerges while I’m working on a feature, and I look for ways to carry it into the rest of the product. Each addition should make the system clearer and the next idea easier to try.",
@@ -19,6 +18,22 @@ export const PORTFOLIO_PROFILE = {
   previous: { company: "OpenPurpose", url: "https://s.engineering", projects: [{ name: "Bird", url: "https://bird.com/" }, { name: "Plasticity", url: "https://plasticity.xyz/" }] },
   practice: { name: "Milk Tooth", url: "https://milktooth.studio", description: "A small creative practice and idea incubator.", availability: "Not open for new business." },
 };
+
+export type PortfolioBioPart = { text: string; href?: string };
+
+/** One linked paragraph feeds Work, Info, the agent reader and machine exports. */
+export function portfolioBioParts(profile = PORTFOLIO_PROFILE): PortfolioBioPart[] {
+  return [
+    { text: `I’m a ${profile.title} at ` }, { text: profile.employer, href: profile.employerUrl },
+    { text: ", working somewhere between pixels and code on " }, { text: profile.product, href: profile.productUrl },
+    { text: ". Previously, I spent time at " }, { text: profile.previous.company, href: profile.previous.url },
+    { text: " where I designed interfaces for " },
+    ...profile.previous.projects.flatMap((project, index) => [
+      ...(index ? [{ text: ", " }] : []), { text: project.name, href: project.url },
+    ]),
+    { text: ", and others." },
+  ];
+}
 
 export const CONTACT_LINKS = [
   { label: "Twitter", href: "https://x.com/liammm" },
@@ -31,6 +46,6 @@ export const COSMOS_COLLECTIONS = [
   { title: "gfx", count: "252", image: "/images/cosmos/gfx.png" },
   { title: "attire", count: "235", image: "/images/cosmos/attire.png" },
   { title: "objects", count: "167", image: "/images/cosmos/objects.png" },
-  { title: "interiors", count: "1.1k", image: "/images/cosmos/interiors.png" },
+  { title: "interiors", count: "1.1k", image: "/images/cosmos/interiors.png", href: "https://www.cosmos.so/notliam/interiors1" },
   { title: "interface", count: "409", image: "/images/cosmos/interface.png" },
-].map(collection => ({ ...collection, href: `https://cosmos.so/notliam/${collection.title}` }));
+].map(collection => ({ ...collection, href: collection.href ?? `https://cosmos.so/notliam/${collection.title}` }));

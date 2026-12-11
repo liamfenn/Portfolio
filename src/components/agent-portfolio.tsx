@@ -1,7 +1,7 @@
 import { InspectableText } from "@/components/design-inspector";
 import { AgentDocumentActions } from "@/components/agent-document-actions";
-import { agentProjects, type AgentFile } from "@/lib/agent-portfolio";
-import { CONTACT_LINKS, COSMOS_COLLECTIONS, PORTFOLIO_PROFILE as profile } from "@/lib/portfolio-profile";
+import { AGENT_READING_INTRO, agentProjects, type AgentFile } from "@/lib/agent-portfolio";
+import { CONTACT_LINKS, COSMOS_COLLECTIONS, PORTFOLIO_PROFILE as profile, portfolioBioParts } from "@/lib/portfolio-profile";
 import { geistMono } from "@/lib/portfolio-fonts";
 import type { CSSProperties } from "react";
 import { AgentRow as Row, AgentHeading as Heading, AgentLink as MarkdownLink, AgentNumberGutter as NumberGutter } from "@/components/agent-document-parts";
@@ -19,22 +19,25 @@ function primaryFiles(files: AgentFile[]) {
 
 export function AgentPortfolio() {
   return <article className={`agent-document text-bodyMono ${geistMono.variable}`} aria-label="Liam Fennell in Markdown">
-    <header className="agent-document-toolbar">
-      <div className="agent-document-file"><InspectableText>liam.md</InspectableText><span className="agent-muted"><InspectableText>Markdown · UTF-8</InspectableText></span></div>
-      <AgentDocumentActions />
-    </header>
+    <AgentDocumentActions />
     <div className="agent-lines">
-      <Row><Heading level={1}>Liam Fennell</Heading></Row>
+      <Row><Heading level={1}>{profile.name}</Heading></Row>
       <Row blank />
-      <Row><InspectableText>Staff Product Designer at Shopify, working between pixels and code on Shop. Based in Atlanta, Georgia.</InspectableText></Row>
-      <Row blank />
-      <Row><InspectableText>A text-first version of my portfolio. Expand a project for its description, credits and files, or read everything in one Markdown file.</InspectableText></Row>
+      <Row><InspectableText>{AGENT_READING_INTRO}</InspectableText></Row>
       <Row blank />
       <Row><Heading>Profile</Heading></Row>
-      <Row depth={1}><InspectableText>Currently: </InspectableText><MarkdownLink href={profile.employerUrl}>Shopify</MarkdownLink><InspectableText> / </InspectableText><MarkdownLink href={profile.productUrl}>Shop</MarkdownLink><InspectableText> · since July 2025</InspectableText></Row>
-      <Row depth={1}><InspectableText>Previously: </InspectableText><MarkdownLink href={profile.previous.url}>OpenPurpose</MarkdownLink><InspectableText>, designing for </InspectableText><MarkdownLink href="https://bird.com/">Bird</MarkdownLink><InspectableText>, </InspectableText><MarkdownLink href="https://plasticity.xyz/">Plasticity</MarkdownLink><InspectableText>, and others.</InspectableText></Row>
-      <Row depth={1}><InspectableText>Practice: </InspectableText><MarkdownLink href={profile.practice.url}>Milk Tooth</MarkdownLink><InspectableText> — a small creative practice and idea incubator. Not open for new business.</InspectableText></Row>
-      <Row depth={1}><InspectableText>Collections: </InspectableText>{COSMOS_COLLECTIONS.map((collection, index) => <span key={collection.title}>{index > 0 && <InspectableText> </InspectableText>}<MarkdownLink href={collection.href}>{collection.title}</MarkdownLink></span>)}</Row>
+      <Row>{portfolioBioParts().map((part, index) => part.href ? <MarkdownLink key={index} href={part.href}>{part.text}</MarkdownLink> : <InspectableText key={index}>{part.text}</InspectableText>)}</Row>
+      <Row blank />
+      <Row depth={1}><InspectableText>{profile.employer} since {new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${profile.startedAt}-01T12:00:00Z`))}.</InspectableText></Row>
+      <Row depth={1}><InspectableText>Based in {profile.location} · {profile.timezone}</InspectableText></Row>
+      <Row depth={1}><InspectableText>Practice: </InspectableText><MarkdownLink href={profile.practice.url}>{profile.practice.name}</MarkdownLink><InspectableText> — {profile.practice.description} {profile.practice.availability}</InspectableText></Row>
+      <Row blank />
+      <Row><Heading>Approach</Heading></Row>
+      {profile.approach.map(paragraph => <div key={paragraph}><Row><InspectableText>{paragraph}</InspectableText></Row><Row blank /></div>)}
+      <Row><Heading>References</Heading></Row>
+      <Row><InspectableText>{profile.references}</InspectableText></Row>
+      <Row blank />
+      {COSMOS_COLLECTIONS.map(collection => <Row depth={1} key={collection.title}><span className="agent-md-mark" aria-hidden="true">- </span><MarkdownLink href={collection.href}>{collection.title}</MarkdownLink><span className="agent-muted"><InspectableText> · {collection.count}</InspectableText></span></Row>)}
       <Row blank />
       <Row><Heading>Files</Heading></Row>
       <Row depth={1}><MarkdownLink href="/llms.txt">/llms.txt</MarkdownLink><InspectableText> — profile and project index</InspectableText></Row>

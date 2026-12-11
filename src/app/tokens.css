@@ -193,7 +193,9 @@ body {
   --portfolio-tabs-inner-gap: 0px;
   --agent-hairline-width: .5px;
   --agent-hairline-color: color-mix(in srgb, var(--bg-secondary-fill) 80%, var(--text-muted));
-  --agent-row-gutter: 4ch;
+  --agent-row-gutter: calc(3ch + var(--content-padding));
+  --agent-row-mobile-gutter: calc(3ch + var(--page-frame));
+  --agent-row-number-gap: var(--content-padding);
   --agent-row-indent: 2ch;
   --agent-row-mobile-indent: 1ch;
   --agent-bot-look-duration: 9s;
