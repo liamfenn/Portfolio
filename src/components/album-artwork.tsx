@@ -11,7 +11,9 @@ const GRID_SIZE = 8;
 const CELLS = Array.from({ length: GRID_SIZE ** 2 }, (_, index) => ({ x: index % GRID_SIZE, y: Math.floor(index / GRID_SIZE) }));
 const milliseconds = (value: string) => parseFloat(value) * (value.trim().endsWith("ms") ? 1 : 1000);
 
-export function AlbumArtwork({ src, priority = false, unoptimized = false, sizes = "28px" }: { src?: string; priority?: boolean; unoptimized?: boolean; sizes?: string }) {
+export function AlbumArtwork({ src, darkSrc, darkMedia = "(prefers-color-scheme: dark)", animateChanges = true, priority = false, unoptimized = false, sizes = "28px" }: {
+  src?: string; darkSrc?: string; darkMedia?: string; animateChanges?: boolean; priority?: boolean; unoptimized?: boolean; sizes?: string;
+}) {
   const reducedMotion = useReducedMotion();
   const [shown, setShown] = useState(src);
   // Retain the completed URL so a later render cannot lose the source for the swap.
@@ -22,7 +24,7 @@ export function AlbumArtwork({ src, priority = false, unoptimized = false, sizes
   const incoming = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (!src || src === shown || loaded?.src !== src) return;
+    if (!animateChanges || !src || src === shown || loaded?.src !== src) return;
     if (!shown || reducedMotion || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const frame = requestAnimationFrame(() => setShown(src));
       return () => cancelAnimationFrame(frame);
@@ -57,13 +59,16 @@ export function AlbumArtwork({ src, priority = false, unoptimized = false, sizes
       if (!cancelled) setShown(src);
     }).catch(() => {});
     return () => { cancelled = true; animations.forEach(animation => animation.cancel()); };
-  }, [src, shown, loaded, reducedMotion]);
+  }, [src, shown, loaded, reducedMotion, animateChanges]);
 
+  const displayed = animateChanges ? shown : src;
+  const artwork = displayed && <Image onLoad={() => setHasArtwork(true)} onError={() => setFailedIncoming(displayed)}
+    className={displayed === failedIncoming ? "loading-image-error" : undefined} src={displayed} alt="" fill sizes={sizes}
+    priority={priority && displayed.startsWith("/") && !darkSrc} loading={darkSrc && priority ? "eager" : undefined} unoptimized={unoptimized} />;
   return <span className="homepage-album" aria-hidden="true">
     <Skeleton active={pending} />
-    <span className="album-artwork-layer">{shown && <Image onLoad={() => setHasArtwork(true)} onError={() => setFailedIncoming(shown)}
-      className={shown === failedIncoming ? "loading-image-error" : undefined} src={shown} alt="" fill sizes={sizes} priority={priority && shown.startsWith("/")} unoptimized={unoptimized} />}</span>
-    {src && src !== shown && <span key={src}>
+    <span className="album-artwork-layer">{darkSrc ? <picture><source media={darkMedia} srcSet={darkSrc} />{artwork}</picture> : artwork}</span>
+    {animateChanges && src && src !== shown && <span key={src}>
       <span className="album-artwork-preload"><Image src={src} alt="" fill sizes={sizes} unoptimized={unoptimized} onLoad={event => setLoaded({ src, url: event.currentTarget.currentSrc })} onError={() => setFailedIncoming(src)} /></span>
       <span ref={incoming} className="album-artwork-grid" style={{ "--album-grid-size": GRID_SIZE } as CSSProperties}>
         {CELLS.map(({ x, y }, index) => <span className="album-artwork-cell" key={index} style={{ backgroundPosition: `${x / (GRID_SIZE - 1) * 100}% ${y / (GRID_SIZE - 1) * 100}%` }}><span className="album-artwork-flash" /></span>)}

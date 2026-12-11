@@ -106,11 +106,13 @@
 /* Semantic color roles live outside Tailwind's font-size token namespace. */
 :root {
   --text-primary: #000000;
-  --text-secondary: #555555;
-  --text-muted: #999999;
+  --text-secondary: #4d4d4d;
+  --text-muted: #777777;
   --text-green: #1ed760;
   --bg-fill: #ffffff;
   --bg-secondary-fill: #f6f8fa;
+  /* Opaque equivalent for gradient overlays, so translucent surfaces are not painted twice. */
+  --bg-secondary-solid-fill: var(--bg-secondary-fill);
   --bg-green-fill: #1ed760;
   --bg-purple-fill: #5343eb;
   /* Accent logos stay white in both themes. */
@@ -124,19 +126,21 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --text-primary: rgb(255 255 255 / .92);
-    --text-secondary: rgb(255 255 255 / .64);
-    --text-muted: rgb(255 255 255 / .4);
+    --text-secondary: rgb(255 255 255 / .70);
+    --text-muted: rgb(255 255 255 / .53);
     --bg-fill: #181620;
     --bg-secondary-fill: rgb(255 255 255 / .045);
+    --bg-secondary-solid-fill: color-mix(in srgb, var(--text-on-accent) 4.5%, var(--bg-fill));
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --text-primary: rgb(255 255 255 / .92);
-  --text-secondary: rgb(255 255 255 / .64);
-  --text-muted: rgb(255 255 255 / .4);
+  --text-secondary: rgb(255 255 255 / .70);
+  --text-muted: rgb(255 255 255 / .53);
   --bg-fill: #181620;
   --bg-secondary-fill: rgb(255 255 255 / .045);
+  --bg-secondary-solid-fill: color-mix(in srgb, var(--text-on-accent) 4.5%, var(--bg-fill));
   color-scheme: dark;
 }
 
@@ -194,6 +198,8 @@ body {
   --agent-row-mobile-indent: 1ch;
   --agent-bot-look-duration: 9s;
   --agent-bot-blink-duration: 5s;
+  --agent-bot-hover-step: var(--link-glitch-flash-duration);
+  --agent-bot-selected-opacity: .12;
   --portfolio-panel-padding: 10px;
   --portfolio-sort-gap: 6px;
   --portfolio-sort-inset: 4px;

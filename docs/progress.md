@@ -5,6 +5,15 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Portrait, marquee, bot interactions and text hierarchy (2026-12-10)**
+- Added the supplied `dark-profile.jpg` as a 384px WebP, matching the existing light portrait’s source dimensions. The user’s original file is unchanged.
+- Corrected the player strip and marquee fade overlays to share an opaque equivalent of the secondary surface. This removes the lighter rectangle from painting translucent white twice in dark mode while preserving existing timing and width. Added the derived `bg-secondary-solid-fill` role for these overlays.
+- Swapped the displayed Cosmos counts: attire is 235 and interiors is 1.1k.
+- Bot tab changes bypass the pixel grid. Mouse hover holds the eyes open and cycles palette colors in 90ms steps; the default selected bot uses a 12% eye-color tint. Eye and tint colors share one SVG clock for blink and hover changes in both themes. Touch does not activate hover, and reduced motion remains static.
+- Light secondary/tertiary now use #4D4D4D / #777777. Dark equivalents use 70% / 53% white, retaining the existing primary text and page/surface roles.
+- Validation: all 129 unit tests, TypeScript, touched-file lint and the production build pass. Chrome/WebKit at desktop/mobile widths verify the supplied portrait across system/debug themes and no-JavaScript rendering, count swaps, the exact light text colors, and unchanged Spotify green. Pixel checks confirm fade edges match the player background within one RGB level in both themes. Bot checks verify no pixel grid, 26 hover colors with eyes held open, matching blink/hover tints in light/dark, touch behavior and reduced motion; the existing agent/editor checks also pass.
+- The header portrait selects light/dark imagery through a native picture source. System preference works before hydration and without JavaScript; debug Light/Dark forces the matching source. The light portrait is not unconditionally preloaded in dark mode. Existing sizing, agent-page portrait hiding and Spotify album swaps remain intact.
+
 **Restore palette vibrancy and align collection sizes (2026-12-10)**
 - Removed dark-only opacity reductions from colorful accents, bot eyes, color glitches, the globe and swarm. Palette ink now uses the original colors at 100%, and green/purple UI accents inherit the shared solid roles.
 - Retained the purple page base and translucent neutral text/surface hierarchy. The earlier 72% palette / 18% accent treatment felt too muted against dark mode and is superseded by this change.

@@ -17,7 +17,7 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
 ## Tokens over one-offs
 
 - Every color, text style, spacing, and motion value maps to a token. When a Figma value is near a token
-  (for example `rgba(0,0,0,.6)` against `--text-secondary` #555), use the token and flag the mismatch so
+  (for example `rgba(0,0,0,.7)` against `--text-secondary` #4D4D4D), use the token and flag the mismatch so
   Figma can be corrected.
 - **Color roles:** `--text-primary`, `--text-secondary`, `--text-muted`, `--text-green`; fills `--bg-fill`,
   `--bg-secondary-fill`, `--bg-green-fill`, `--bg-purple-fill`. Borders and overlays derive from these with

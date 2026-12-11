@@ -10,10 +10,11 @@ import { usePortfolioExperiments } from "@/components/portfolio-experiments";
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion-preference";
 
 export function PortfolioAvatar({ agent, active = agent, pageSurface = false }: { agent: boolean; active?: boolean; pageSurface?: boolean }) {
-  const { isDark } = usePortfolioTheme();
+  const { isDark, preference } = usePortfolioTheme();
   const { botColorMode } = usePortfolioExperiments();
   const reducedMotion = useReducedMotionPreference();
   const wasAgent = useRef(false);
+  const [hot, setHot] = useState(false);
   const [bot, setBot] = useState({ color: "", source: "" });
   useEffect(() => {
     const entering = active && !wasAgent.current;
@@ -32,12 +33,14 @@ export function PortfolioAvatar({ agent, active = agent, pageSurface = false }: 
           [blinkColors[index], blinkColors[other]] = [blinkColors[other], blinkColors[index]];
         }
         const ink = (color: string) => withColorAlpha(color, parseFloat(tokens.getPropertyValue("--palette-ink-opacity")));
-        return { color, source: agentAvatarSource(invertedBot ? "none" : ink(color), invertedBot ? ink(color) : tokens.getPropertyValue("--text-on-accent").trim(), tokens.getPropertyValue("--agent-bot-look-duration").trim(), tokens.getPropertyValue("--agent-bot-blink-duration").trim(), Boolean(reducedMotion), botColorMode !== "original" ? blinkColors.map(ink) : [], botColorMode === "background" ? "background" : "eyes") };
+        return { color, source: agentAvatarSource(invertedBot || hot ? "none" : ink(color), invertedBot || hot ? ink(color) : tokens.getPropertyValue("--text-on-accent").trim(), tokens.getPropertyValue("--agent-bot-look-duration").trim(), tokens.getPropertyValue("--agent-bot-blink-duration").trim(), Boolean(reducedMotion), botColorMode !== "original" || hot ? blinkColors.map(ink) : [], botColorMode === "background" ? "background" : "eyes", { hot, selected: active && (invertedBot || hot), tintOpacity: tokens.getPropertyValue("--agent-bot-selected-opacity").trim(), hoverStep: tokens.getPropertyValue("--agent-bot-hover-step").trim() }) };
       });
     });
     return () => cancelAnimationFrame(frame);
-  }, [agent, active, reducedMotion, botColorMode, isDark]);
-  return <span className="portfolio-avatar-artwork" data-agent={agent || undefined} data-page-surface={pageSurface || undefined} data-bot-mode={agent ? botColorMode : undefined} data-agent-color={agent ? bot.color : undefined}>
-    <AlbumArtwork src={agent ? bot.source || agentAvatarSource("none", DEFAULT_PALETTE[0].hex, "0s", "0s", true) : "/images/redesign/avatar.webp"} priority unoptimized sizes="32px" />
+  }, [agent, active, reducedMotion, botColorMode, isDark, hot]);
+  return <span onPointerEnter={event => { if (agent && event.pointerType === "mouse" && matchMedia("(hover: hover)").matches) setHot(true); }} onPointerLeave={() => setHot(false)}
+    className="portfolio-avatar-artwork" data-bot-hot={agent && hot || undefined} data-agent={agent || undefined} data-page-surface={pageSurface || undefined} data-bot-mode={agent ? botColorMode : undefined} data-agent-color={agent ? bot.color : undefined}>
+    <AlbumArtwork src={agent ? bot.source || agentAvatarSource("none", DEFAULT_PALETTE[0].hex, "0s", "0s", true) : "/images/redesign/avatar.webp"} darkSrc={agent ? undefined : "/images/redesign/avatar-dark.webp"}
+      darkMedia={preference === "system" ? "(prefers-color-scheme: dark)" : preference === "dark" ? "all" : "not all"} animateChanges={!agent} priority unoptimized sizes="32px" />
   </span>;
 }

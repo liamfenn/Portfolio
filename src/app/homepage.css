@@ -70,7 +70,8 @@
 .portfolio-header[data-compact-tabs] .header-tabs { --portfolio-tabs-inner-gap: var(--portfolio-mobile-feed-gap); }
 .header-tabs a::before { inset-inline: calc(-1 * var(--portfolio-tabs-inner-gap) / 2); }
 .portfolio-avatar-artwork, .header-avatar .homepage-album, .header-tabs .homepage-album { position: relative; display: block; width: 100%; height: 100%; }
-.header-tab-highlight { position: absolute; z-index: -1; left: 0; top: 0; height: 100%; width: var(--tab-width); background: var(--bg-secondary-fill); transform: translateX(var(--tab-left)); transition: transform var(--portfolio-tab-duration) var(--portfolio-tab-ease), width var(--portfolio-tab-duration) var(--portfolio-tab-ease); }
+.header-tab-highlight { position: absolute; z-index: -1; left: 0; top: 0; height: 100%; width: var(--tab-width); background: var(--bg-secondary-fill); transform: translateX(var(--tab-left)); transition: transform var(--portfolio-tab-duration) var(--portfolio-tab-ease), width var(--portfolio-tab-duration) var(--portfolio-tab-ease), background var(--portfolio-tab-duration) var(--portfolio-tab-ease); }
+.portfolio-header[data-agent-page] .header-tabs[data-tabs-ready] .header-tab-highlight { background: transparent; }
 .header-tabs a[data-tab="md"] { flex: none; width: var(--portfolio-control-size); padding: 0; }
 .portfolio-avatar-artwork[data-agent] .homepage-album { background: transparent; }
 .portfolio-avatar-artwork[data-agent][data-page-surface] { background: var(--bg-fill); }
@@ -102,7 +103,7 @@
 .player-logo { display: block; width: var(--portfolio-icon-size); height: var(--portfolio-icon-size); background: var(--text-muted); mask: url("/images/icons/spotify-white.svg") center / contain no-repeat; }
 .portfolio-player.is-playing .player-brand { background: var(--bg-green-fill); }
 .portfolio-player.is-playing .player-logo { background: var(--text-on-accent); }
-.player-track { display: flex; flex: 1; min-width: 0; align-items: center; gap: var(--player-track-gap); padding-inline: var(--portfolio-panel-padding) var(--content-padding-mobile); background: var(--bg-secondary-fill); white-space: nowrap; }
+.player-track { display: flex; flex: 1; min-width: 0; align-items: center; gap: var(--player-track-gap); padding-inline: var(--portfolio-panel-padding) var(--content-padding-mobile); background: var(--bg-secondary-solid-fill); white-space: nowrap; }
 .player-secondary { color: var(--text-secondary); --inspect-color-token: text-secondary; }
 .player-track-copy { position: relative; display: block; min-width: 0; flex: 1; overflow: hidden; }
 .player-track-marquee { display: inline-block; width: max-content; white-space: nowrap; }
@@ -115,9 +116,9 @@
 .player-track-copy.is-overflowing .player-track-marquee { animation: identity-song-marquee var(--header-marquee-duration) ease-in-out infinite; }
 .player-track-fade { position: absolute; inset-block: 0; width: var(--header-marquee-fade-width); pointer-events: none; opacity: 0; }
 .player-track-copy.is-overflowing .player-track-fade { opacity: 1; }
-.player-track-fade-left { left: 0; background: linear-gradient(to right, var(--bg-secondary-fill), transparent); }
+.player-track-fade-left { left: 0; background: linear-gradient(to right, var(--bg-secondary-solid-fill), transparent); }
 .player-track-copy.is-overflowing .player-track-fade-left { animation: identity-song-left-fade var(--header-marquee-duration) ease-in-out infinite; }
-.player-track-fade-right { right: 0; background: linear-gradient(to left, var(--bg-secondary-fill), transparent); }
+.player-track-fade-right { right: 0; background: linear-gradient(to left, var(--bg-secondary-solid-fill), transparent); }
 /* No text remains past the right edge while the marquee rests at its far end. */
 .player-track-copy.is-overflowing .player-track-fade-right { animation: homepage-track-right-fade var(--header-marquee-duration) ease-in-out infinite; }
 
