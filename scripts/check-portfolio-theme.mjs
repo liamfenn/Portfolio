@@ -42,7 +42,16 @@ for (const engine of [chromium, webkit]) {
       await bot.click();
       await page.waitForURL(`${origin}/agents`);
       await page.waitForTimeout(400);
-      assert.equal(await page.locator(".header-avatar").isVisible(), false, "Agent identity omits the portrait");
+      assert.equal(await page.locator(".header-avatar").isVisible(), true, "Agent identity retains the leading portrait");
+      await page.waitForFunction(() => document.querySelector(".header-avatar img").currentSrc.includes("avatar-dark.webp"));
+      const portrait = await page.locator(".header-avatar").evaluate(node => {
+        const box = node.getBoundingClientRect(), header = node.closest(".portfolio-header"), label = header.querySelector(".header-label").getBoundingClientRect();
+        return { width: box.width, height: box.height, left: box.left - header.getBoundingClientRect().left, gap: label.left - box.right, expectedGap: parseFloat(getComputedStyle(header).getPropertyValue("--portfolio-panel-padding")) };
+      });
+      assert.equal(portrait.width, width === 1440 ? 32 : 28);
+      assert.equal(portrait.height, portrait.width);
+      assert.equal(portrait.left, 0);
+      assert.equal(portrait.gap, portrait.expectedGap);
       assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
       assert.equal(await bot.getAttribute("aria-current"), "page");
       assert.equal(await bot.locator(".portfolio-avatar-artwork").getAttribute("data-page-surface"), null);
@@ -52,7 +61,7 @@ for (const engine of [chromium, webkit]) {
       });
       assert.ok(align < .6, "The selected fill fits the square bot tab");
       await page.screenshot({ path: `/tmp/portfolio-dark-agents-${engine.name()}-${width}.png` });
-      // The filename keeps the hidden debug menu reachable after removing its portrait trigger.
+      // The portrait keeps the hidden debug menu reachable on every tab.
       await page.goto(`${origin}/agents?inspect`);
       await page.getByRole("button", { name: "Open design controls", exact: true }).click();
       const toggle = page.getByRole("button", { name: "Cycle color theme" });
@@ -85,7 +94,7 @@ for (const engine of [chromium, webkit]) {
       const page = await context.newPage();
       await page.goto(`${origin}/agents`);
       assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), colorScheme === "dark" ? "rgb(24, 22, 32)" : "rgb(255, 255, 255)");
-      assert.equal(await page.locator(".header-avatar").isVisible(), false);
+      assert.equal(await page.locator(".header-avatar").isVisible(), true);
       assert.equal(await page.locator("#portfolio-md").isVisible(), true);
       await context.close();
     }

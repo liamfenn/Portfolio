@@ -83,12 +83,11 @@ export function PortfolioHeader({ tab, onTabChange }: { tab: PortfolioTab; onTab
 
   return <div ref={header} data-agent-page={tab === "md" || undefined} data-compact-tabs={compactTabSpacing || undefined} className={`portfolio-header${scrolled ? " is-scrolled" : ""}${overImages ? " is-over-images" : ""}`}>
     <span className="header-fill" aria-hidden="true" />
-    <button className="header-avatar hover-surface" type="button" hidden={tab === "md"} data-inspector-toggle aria-label="Open design controls" inert={overImages || tab === "md"} aria-hidden={tab === "md" || overImages}>
+    <button className="header-avatar hover-surface" type="button" data-inspector-toggle aria-label="Open design controls" inert={overImages} aria-hidden={overImages}>
       <PortfolioAvatar agent={false} />
     </button>
     <div id="portfolio-file-title" className="header-label text-bodySerif">
-      {tab === "md" ? <button type="button" className="header-file-trigger hover-surface" data-inspector-toggle aria-label="Open design controls"><ProjectDetail text="liam.md" className="header-company" /></button>
-        : <ProjectDetail text={overImages ? feedProject.company : "Liam Fennell"} className="header-company" href={overImages ? feedProject.companyHref : undefined} />}
+      <ProjectDetail text={tab === "md" ? "liam.md" : overImages ? feedProject.company : "Liam Fennell"} className="header-company" href={overImages ? feedProject.companyHref : undefined} />
     </div>
     <nav ref={tabs} className="header-tabs text-bodySans" aria-label="Portfolio" inert={overImages} aria-hidden={overImages}
       onPointerDown={event => { delete event.currentTarget.dataset.arrowFocus; }}

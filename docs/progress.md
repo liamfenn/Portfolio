@@ -5,6 +5,11 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Agent portrait and tighter line-number gutter (2026-12-11)**
+- Restored the leading light/dark portrait beside `liam.md` on `/agents`, using the same identity layout and portrait debug trigger as Work/Info. Removed the portrait-hiding and filename-offset overrides along with the duplicate filename debug trigger. The selected bot styling remains intact.
+- Tightened the number-to-content gap from 16px to 8px on desktop and from 8px to 4px on mobile. Gutter widths shrink accordingly while retaining room for three digits.
+- Validation: 131 unit tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit at 1440px/393px verify portrait sizing and alignment, theme-aware imagery, debug access, no-JavaScript visibility, exact gutter gaps, reader layout, downloads/copy and retained navigation. Desktop/mobile screenshots reviewed.
+
 **600px desktop layout preview (2026-12-11)**
 - Added a desktop-only debug toggle, Desktop layout: Current / 600px / full. The preset narrows the shared column to 600px and lets Work/Info text and collections fill it; the header, feed, agent document, player and footer inherit the same measure.
 - Added the semantic `--portfolio-compact-column-width` token. The preset stays active across tabs, leaves mobile layout unchanged and resets on reload. It temporarily supplies full-width Info content; disabling it restores the existing Info-width setting.

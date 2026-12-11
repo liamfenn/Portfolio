@@ -45,16 +45,13 @@
 .header-fill { position: relative; grid-column: 1; grid-row: 1; width: calc(100% - var(--portfolio-control-size)); height: 100%; margin-left: var(--portfolio-control-size); background: var(--bg-secondary-fill); pointer-events: none; transition: width var(--header-transition), margin-left var(--header-transition), background var(--header-transition); }
 .portfolio-header.is-over-images { background: transparent; }
 .portfolio-header.is-over-images .header-fill { width: calc(100% + var(--header-tabs-width) + var(--portfolio-tab-gap)); margin-left: 0; background: var(--header-translucent-fill); -webkit-backdrop-filter: blur(var(--header-translucent-blur)); backdrop-filter: blur(var(--header-translucent-blur)); }
-.portfolio-header[data-agent-page] .header-fill { width: 100%; margin-left: 0; }
 .header-avatar { position: absolute; z-index: 2; top: 0; left: 0; display: flex; width: var(--portfolio-control-size); height: var(--portfolio-control-size); border: 0; padding: 0; background: transparent; transition: opacity var(--header-pop-duration) var(--motion-ease), transform var(--header-pop-duration) var(--motion-ease), filter var(--header-pop-duration) var(--motion-ease), visibility 0s; }
-.header-avatar[hidden] { display: none; }
 .header-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.portfolio-header.is-over-images .header-avatar, .portfolio-header[data-agent-page] .header-avatar { visibility: hidden; opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); transition-delay: 0s, 0s, 0s, var(--header-pop-duration); }
+.portfolio-header.is-over-images .header-avatar { visibility: hidden; opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); transition-delay: 0s, 0s, 0s, var(--header-pop-duration); }
 .header-avatar::before, .header-tabs a::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
 .header-label { position: absolute; z-index: 1; top: 0; left: var(--portfolio-panel-padding); right: calc(var(--header-tabs-width) + var(--portfolio-tab-gap) + var(--content-padding-mobile)); height: 100%; display: flex; align-items: center; white-space: nowrap; color: var(--text-primary); --inspect-color-token: text-primary; transform: translateX(var(--portfolio-control-size)); transition: transform var(--header-transition), right var(--header-transition); }
 .portfolio-header .header-label { pointer-events: none; }
 .portfolio-header.is-over-images .header-label { right: calc(var(--header-project-action-slot) + var(--content-padding-mobile)); transform: none; }
-.portfolio-header[data-agent-page] .header-label { transform: none; }
 .header-company { flex: none; }
 .header-company[href] { pointer-events: auto; position: relative; display: flex; align-items: center; height: 100%; }
 .header-company[href]::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
@@ -75,8 +72,6 @@
 .header-tabs a[data-tab="md"] { flex: none; width: var(--portfolio-control-size); padding: 0; }
 .portfolio-avatar-artwork[data-agent] .homepage-album { background: transparent; }
 .portfolio-avatar-artwork[data-agent][data-page-surface] { background: var(--bg-fill); }
-.header-file-trigger { pointer-events: auto; display: flex; align-items: center; position: relative; height: 100%; border: 0; padding: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; --inspect-color-token: text-primary; }
-.header-file-trigger::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
 .header-period { position: absolute; right: var(--content-padding-mobile); top: 0; height: 100%; display: flex; align-items: center; color: var(--text-secondary); --inspect-color-token: text-secondary; animation: header-period-enter var(--header-pop-duration) var(--motion-ease) var(--header-scroll-duration) backwards; }
 @keyframes header-period-enter { from { opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); } to { opacity: 1; transform: none; filter: none; } }
 .portfolio-panels { position: relative; }
