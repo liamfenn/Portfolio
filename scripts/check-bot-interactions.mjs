@@ -34,8 +34,20 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSE
         new MutationObserver(() => { if (document.querySelector('[data-tab="md"] .album-artwork-grid')) window.__botPixelGrid = true; }).observe(document.body, { childList: true, subtree: true });
       });
       const tab = page.getByRole("link", { name: "Agents", exact: true });
+      await tab.hover();
+      await page.waitForFunction(() => document.querySelector('[data-tab="md"] [data-bot-hot]'));
+      await page.waitForTimeout(100);
+      const colors = new Set();
+      for (let elapsed = 0; elapsed < 2300; elapsed += 60) {
+        const frame = await pixels(page);
+        assert.ok(frame.opaque > 20, "Unselected hover holds the eyes open, overriding blink");
+        colors.add(frame.eye.join(","));
+        await page.waitForTimeout(60);
+      }
+      assert.ok(colors.size >= 10, "Unselected hover cycles rapidly through the palette");
       await tab.click();
       await page.waitForURL(`${origin}/agents`);
+      await page.waitForFunction(() => !document.querySelector('[data-tab="md"] [data-bot-hot]'));
       await page.mouse.move(0, 400);
       await page.waitForTimeout(300);
       assert.equal(await page.evaluate(() => window.__botPixelGrid), false);
@@ -49,18 +61,11 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSE
         if (frame.opaque > 20 && frame.eye.join(",") !== first) { assert.ok(matches(frame)); changed = true; break; }
       }
       assert.ok(changed, "The tint follows a closed-eye blink color change");
+      const selectedSource = await face(page).getAttribute("src");
       await tab.hover();
-      await page.waitForFunction(() => document.querySelector('[data-tab="md"] [data-bot-hot]'));
-      await page.waitForTimeout(100);
-      const colors = new Set();
-      for (let elapsed = 0; elapsed < 2300; elapsed += 60) {
-        const frame = await pixels(page);
-        assert.ok(frame.opaque > 20, "Hover holds the eyes open, overriding blink");
-        assert.ok(matches(frame), JSON.stringify(frame));
-        colors.add(frame.eye.join(","));
-        await page.waitForTimeout(60);
-      }
-      assert.ok(colors.size >= 10, "Hover cycles rapidly through the palette");
+      await page.waitForTimeout(400);
+      assert.equal(await page.locator('[data-tab="md"] [data-bot-hot]').count(), 0, "Selected hover does not activate rapid colors");
+      assert.equal(await face(page).getAttribute("src"), selectedSource, "Selected hover preserves the current blink animation");
       await page.mouse.move(0, 400);
       await page.waitForFunction(() => !document.querySelector('[data-tab="md"] [data-bot-hot]'));
       await page.waitForFunction(() => decodeURIComponent(document.querySelector('[data-tab="md"] img').getAttribute("src")).includes("animation:blink "));
@@ -72,7 +77,7 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSE
       assert.deepEqual(await pixels(page), still, "Reduced motion keeps eye and tint colors still");
       assert.equal(await page.locator('[data-tab="md"] .album-artwork-grid').count(), 0);
       assert.deepEqual(errors, []);
-      console.log(JSON.stringify({ browser: engine.name(), colorScheme, noPixelSwap: true, synchronizedTint: true, hoverColors: colors.size, blinkOverride: true, reducedMotion: true }));
+      console.log(JSON.stringify({ browser: engine.name(), colorScheme, noPixelSwap: true, synchronizedTint: true, unselectedHoverColors: colors.size, selectedHoverUnchanged: true, reducedMotion: true }));
       await page.close();
     }
     const page = await browser.newPage({ viewport: { width: 393, height: 852 }, hasTouch: true });

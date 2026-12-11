@@ -5,6 +5,10 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Selected agent-tab hover (2026-12-10)**
+- Limited rapid hover color cycling to the unselected bot. Selecting a hovered bot cancels the rapid feedback immediately, and subsequent selected hover leaves the normal blinking and synchronized tint animation unchanged.
+- Validation: 131 unit tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit in light/dark verify unselected rapid colors, immediate cancellation on selection, unchanged selected animation on re-hover, synchronized blink tint, mobile touch and reduced motion.
+
 **Agent reader as a shared portfolio adaptation (2026-12-10)**
 - Removed the visible filename/encoding toolbar. Raw Markdown, download and copy remain in an accessible sr-only navigation group that reveals on keyboard focus; existing direct endpoints, metadata alternates and HTTP Link discovery remain available.
 - The reader now starts with a short purpose description, then includes the full shared Info role paragraph, design approach, references introduction and individual collection links/counts alongside the existing profile facts, projects and live footer.

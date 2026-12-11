@@ -14,7 +14,8 @@ export function PortfolioAvatar({ agent, active = agent, pageSurface = false }: 
   const { botColorMode } = usePortfolioExperiments();
   const reducedMotion = useReducedMotionPreference();
   const wasAgent = useRef(false);
-  const [hot, setHot] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const hot = hovered && !active;
   const [bot, setBot] = useState({ color: "", source: "" });
   useEffect(() => {
     const entering = active && !wasAgent.current;
@@ -38,7 +39,7 @@ export function PortfolioAvatar({ agent, active = agent, pageSurface = false }: 
     });
     return () => cancelAnimationFrame(frame);
   }, [agent, active, reducedMotion, botColorMode, isDark, hot]);
-  return <span onPointerEnter={event => { if (agent && event.pointerType === "mouse" && matchMedia("(hover: hover)").matches) setHot(true); }} onPointerLeave={() => setHot(false)}
+  return <span onPointerEnter={event => { if (agent && !active && event.pointerType === "mouse" && matchMedia("(hover: hover)").matches) setHovered(true); }} onPointerLeave={() => setHovered(false)}
     className="portfolio-avatar-artwork" data-bot-hot={agent && hot || undefined} data-agent={agent || undefined} data-page-surface={pageSurface || undefined} data-bot-mode={agent ? botColorMode : undefined} data-agent-color={agent ? bot.color : undefined}>
     <AlbumArtwork src={agent ? bot.source || agentAvatarSource("none", DEFAULT_PALETTE[0].hex, "0s", "0s", true) : "/images/redesign/avatar.webp"} darkSrc={agent ? undefined : "/images/redesign/avatar-dark.webp"}
       darkMedia={preference === "system" ? "(prefers-color-scheme: dark)" : preference === "dark" ? "all" : "not all"} animateChanges={!agent} priority unoptimized sizes="32px" />
