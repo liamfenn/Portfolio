@@ -162,10 +162,8 @@
 }
 
 /* Lift only the transparent picture; the tile backing and opaque fallbacks stay below the bar. */
-@media (min-width: 768px) {
-  .portfolio-v4 .homepage-project-media[data-media-alpha] .project-preview-media[data-video-display="ready"]:has(video:is([data-alpha-format="hevcAlpha"], [data-alpha-format="webmAlpha"])):not(:has(.skeleton)) {
-    z-index: var(--portfolio-alpha-media-layer);
-  }
+.portfolio-v4 .homepage-project-media[data-media-alpha] .project-preview-media[data-video-display="ready"]:has(video:is([data-alpha-format="hevcAlpha"], [data-alpha-format="webmAlpha"])):not(:has(.skeleton)) {
+  z-index: var(--portfolio-alpha-media-layer);
 }
 
 @media (min-width: 768px) {

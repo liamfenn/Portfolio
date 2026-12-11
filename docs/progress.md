@@ -5,6 +5,12 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Mobile transparent media over the header (2026-12-10)**
+- Removed the mobile-only H.264 restriction. Phones now use the same decoded-alpha probe, smoothness budget and dropped-frame fallback as desktop, with the existing responsive rendition ladder.
+- Ready transparent pictures and retained frames sit above the home header at every width. The separate tile backing stays below the bar and uses the shared secondary surface, updating for light/dark themes without source replacement. Loading surfaces and opaque fallbacks stay below the bar.
+- New assets imported with `--alpha` inherit this behavior from registry metadata; no per-project rules or new encoded files are needed. Unsupported or slow decoders retain the existing H.264 fallback, whose light matte remains baked into the file.
+- Validation: 131 unit tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit verify all four alpha clips with transparent decoded corners and opaque subjects, above-header stacking, below-header backing, fresh mobile 800px renditions, light/dark and live theme changes, viewport resizing, fallback decoding and reduced-motion release. Mobile screenshots reviewed in both engines.
+
 **Selected agent-tab hover (2026-12-10)**
 - Limited rapid hover color cycling to the unselected bot. Selecting a hovered bot cancels the rapid feedback immediately, and subsequent selected hover leaves the normal blinking and synchronized tint animation unchanged.
 - Validation: 131 unit tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit in light/dark verify unselected rapid colors, immediate cancellation on selection, unchanged selected animation on re-hover, synchronized blink tint, mobile touch and reduced motion.

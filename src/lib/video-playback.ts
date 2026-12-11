@@ -43,13 +43,12 @@ type Connection = EventTarget & { saveData?: boolean; effectiveType?: string };
 class VideoPlayback {
   private entries = new Map<Element, Entry>();
   private motion = matchMedia("(prefers-reduced-motion: reduce)");
-  private mobile = matchMedia("(max-width: 767px)");
   private connection = (navigator as Navigator & { connection?: Connection }).connection;
   private frame = 0;
   private active = true;
   private resizeTimer?: ReturnType<typeof setTimeout>;
   private alphaFormat?: AlphaVideoFormat | null;
-  /** Whether the desktop grid plays real alpha; undefined until the probe and decode check finish. */
+  /** Whether the grid plays real alpha; undefined until the probe and decode check finish. */
   private alphaGrid?: boolean;
   private probingAlpha = false;
   private focusSession = focusSessionActive;
@@ -77,7 +76,6 @@ class VideoPlayback {
     window.addEventListener("pagehide", this.onPageHide);
     window.addEventListener("pageshow", this.onPolicy);
     this.motion.addEventListener("change", this.onPolicy);
-    this.mobile.addEventListener("change", this.onPolicy);
     this.connection?.addEventListener("change", this.onPolicy);
   }
 
@@ -213,8 +211,8 @@ class VideoPlayback {
       return;
     }
     if (document.hidden) { all.forEach(entry => this.pause(entry)); return; }
-    // Probe early on desktop, so a focused clip can switch to real alpha without waiting.
-    if (!this.mobile.matches && all.some(entry => entry.asset.alpha)) this.probeAlpha();
+    // Verify decoded transparency before preparing alpha clips at any viewport size.
+    if (all.some(entry => entry.asset.alpha)) this.probeAlpha();
     const focused = this.focusSession || all.some(entry => entry.focused);
     const ranked = rankVideos(all, focused);
     // Behind an opaque focus session, the grid is not visible. Warm neighbors load but do not decode continuously.
@@ -263,12 +261,11 @@ class VideoPlayback {
   }
 
   /**
-   * Desktop plays real alpha in the grid too where it decodes smoothly, so opening a project never swaps in a new
-   * format: the focused view raises it above the header from the first frame. Slower machines play the matte in the
-   * grid and switch to alpha only in focus. Phones keep the matte, which is all iPhone plays reliably.
+   * Play real alpha at every viewport size where it decodes smoothly. Slower machines keep the matte in the
+   * grid and switch to alpha only in focus; the header only sits behind verified transparent frames.
    */
   private transparent(entry: Entry) {
-    if (!entry.asset.alpha || this.mobile.matches) return false;
+    if (!entry.asset.alpha) return false;
     return this.alphaGrid !== false || entry.focusWidth !== undefined || entry.warmWidth !== undefined;
   }
 
@@ -413,7 +410,6 @@ class VideoPlayback {
     window.removeEventListener("pagehide", this.onPageHide);
     window.removeEventListener("pageshow", this.onPolicy);
     this.motion.removeEventListener("change", this.onPolicy);
-    this.mobile.removeEventListener("change", this.onPolicy);
     this.connection?.removeEventListener("change", this.onPolicy);
     coordinator = undefined;
   }

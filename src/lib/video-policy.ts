@@ -12,7 +12,7 @@ export const VIDEO_POLICY = {
   retain: 12,
   loadTimeout: 15_000,
   resizeDelay: 250,
-  /** The desktop grid's alpha rung, asked about before the grid plays real alpha. */
+  /** Conservative alpha decode budget, checked before any viewport plays real alpha. */
   alphaGridDecode: { size: 1200, framerate: 60 },
   /** How long a grid alpha clip plays before its dropped frames are judged. */
   alphaWatchDelay: 3000,

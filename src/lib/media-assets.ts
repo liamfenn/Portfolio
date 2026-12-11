@@ -28,9 +28,9 @@ export interface PortfolioVideoRendition {
 
 export interface PortfolioVideoAsset extends PortfolioMediaBase {
   kind: "video";
-  /** Transparent clips keep their backdrop separate when raised above the focused header. */
+  /** Transparent clips keep their backdrop separate when raised above the header. */
   alpha?: boolean;
-  /** Mobile H.264 is composited against the shared tile color; desktop retains native alpha. */
+  /** H.264 fallback is composited against this color; verified alpha uses the themed tile surface. */
   mobileBackdrop?: string;
   poster: string;
   posters?: { width: number; src: string }[];
