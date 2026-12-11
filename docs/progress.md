@@ -5,6 +5,10 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Balanced agent number spacing (2026-12-11)**
+- Set the number-to-content gap halfway between the previous versions: 12px on desktop and 6px on mobile. Gutters retain three-digit capacity and expand with the gap, keeping wrapped content aligned.
+- Validation: 131 unit tests, TypeScript, touched-script lint and production build pass. Chrome/WebKit at 1440px/393px confirm the exact gaps and existing reader layout, navigation and document actions.
+
 **Agent portrait and tighter line-number gutter (2026-12-11)**
 - Restored the leading light/dark portrait beside `liam.md` on `/agents`, using the same identity layout and portrait debug trigger as Work/Info. Removed the portrait-hiding and filename-offset overrides along with the duplicate filename debug trigger. The selected bot styling remains intact.
 - Tightened the number-to-content gap from 16px to 8px on desktop and from 8px to 4px on mobile. Gutter widths shrink accordingly while retaining room for three digits.

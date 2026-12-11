@@ -47,6 +47,6 @@
   .agent-row:hover { background: var(--bg-secondary-fill); }
 }
 @media (max-width: 767px) {
-  .agent-document { --agent-row-gutter: var(--agent-row-mobile-gutter); --agent-row-number-gap: var(--portfolio-mobile-feed-gap); padding-inline: var(--content-padding-mobile); }
+  .agent-document { --agent-row-gutter: var(--agent-row-mobile-gutter); --agent-row-number-gap: var(--agent-row-mobile-number-gap); padding-inline: var(--content-padding-mobile); }
   .agent-project { scroll-margin-top: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)); }
 }

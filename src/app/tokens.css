@@ -195,8 +195,9 @@ body {
   --agent-hairline-width: .5px;
   --agent-hairline-color: color-mix(in srgb, var(--bg-secondary-fill) 80%, var(--text-muted));
   --agent-row-gutter: calc(3ch + var(--agent-row-number-gap));
-  --agent-row-mobile-gutter: calc(3ch + var(--portfolio-mobile-feed-gap));
-  --agent-row-number-gap: var(--page-frame);
+  --agent-row-mobile-gutter: calc(3ch + var(--agent-row-mobile-number-gap));
+  --agent-row-number-gap: var(--content-padding-mobile);
+  --agent-row-mobile-number-gap: calc(var(--agent-row-number-gap) / 2);
   --agent-row-indent: 2ch;
   --agent-row-mobile-indent: 1ch;
   --agent-bot-look-duration: 9s;

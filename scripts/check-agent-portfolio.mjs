@@ -80,7 +80,7 @@ for (const engine of [chromium, webkit]) {
           gaps: summaries.slice(1).filter(summary => summary.parentElement.previousElementSibling?.matches(".agent-project")).map(summary => summary.getBoundingClientRect().top - summary.parentElement.previousElementSibling.getBoundingClientRect().bottom) };
       });
       assert.equal(rows.numbers, "block");
-      assert.equal(rows.numberGap, width === 1440 ? 8 : 4);
+      assert.equal(rows.numberGap, width === 1440 ? 12 : 6);
       assert.ok(rows.heights.every(height => Math.abs(height - rows.leading) < .5), JSON.stringify(rows));
       assert.ok(rows.gaps.every(gap => Math.abs(gap) < .5), "Projects keep the same one-line rhythm on desktop and mobile");
       await page.screenshot({ path: `/tmp/agent-portfolio-${engine.name()}-${width}.png` });
