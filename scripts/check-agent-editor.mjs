@@ -24,8 +24,8 @@ for (const engine of [chromium, webkit]) {
       const nav = page.getByRole("navigation", { name: "Portfolio" });
       await nav.getByRole("link", { name: "Agents", exact: true }).click();
       await page.waitForURL(`${origin}/agents`);
-      await page.waitForFunction(() => document.querySelector(".header-tabs [data-tab='md'] .album-artwork-grid")?.children.length === 64);
-      await page.waitForFunction(() => document.querySelectorAll(".header-tabs [data-tab='md'] .album-artwork-grid").length === 0);
+      assert.equal(await page.locator(".header-tabs [data-tab='md'] .album-artwork-grid").count(), 0, "Bot tab changes never use the pixel grid");
+      await page.waitForTimeout(200);
       const firstColor = await page.locator(".header-tabs [data-tab='md'] .portfolio-avatar-artwork").getAttribute("data-agent-color");
       assert.match(firstColor, /^#[\dA-F]{6}$/i);
       assert.ok((await page.locator(".header-tabs [data-tab='md'] .album-artwork-layer img").getAttribute("src")).startsWith("data:image/svg+xml,"));
@@ -73,7 +73,7 @@ for (const engine of [chromium, webkit]) {
       assert.notEqual(nextEye, firstEye, "The first blink changes the colored eyes");
       assert.notEqual(await changedColor(eyeColor, nextEye), nextEye, "The next blink changes the color again");
       assert.equal(await page.locator(".header-tabs [data-tab='md'] .album-artwork-layer img").getAttribute("src"), invertedSource, "Blink colors animate without restarting the artwork swap");
-      assert.match(decodeURIComponent(invertedSource), /fill="none"/i);
+      assert.match(decodeURIComponent(invertedSource), /opacity="\.12"/i);
       await inverted.click();
       assert.equal(await inverted.getAttribute("data-bot-colors"), "background");
       await page.waitForTimeout(450);

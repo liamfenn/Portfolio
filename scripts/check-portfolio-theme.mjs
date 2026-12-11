@@ -26,7 +26,7 @@ for (const engine of [chromium, webkit]) {
         return Object.fromEntries(["--text-primary", "--text-secondary", "--text-muted", "--bg-secondary-fill", "--palette-ink-opacity"].map(token => [token, style.getPropertyValue(token).trim()]));
       });
       const alpha = value => value.startsWith("#") ? (value.length === 5 ? parseInt(value.slice(-1), 16) / 15 : parseInt(value.slice(-2), 16) / 255) : Number(value.match(/\/\s*([\d.]+)/)?.[1] ?? 1);
-      for (const [token, expected] of [["--text-primary", .92], ["--text-secondary", .64], ["--text-muted", .4], ["--bg-secondary-fill", .045]]) {
+      for (const [token, expected] of [["--text-primary", .92], ["--text-secondary", .70], ["--text-muted", .53], ["--bg-secondary-fill", .045]]) {
         assert.ok(Math.abs(alpha(roles[token]) - expected) < .004, `${token}: ${roles[token]}`);
       }
       assert.equal(Number(roles["--palette-ink-opacity"]), 1);
