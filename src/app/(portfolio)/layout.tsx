@@ -1,4 +1,6 @@
 import { PaletteToy } from "@/components/palette-toy";
+import { SharedPortfolioFooter as PortfolioFooter } from "@/components/portfolio-footer";
+import { PortfolioInfoLayout } from "@/components/portfolio-info-layout";
 import { PortfolioContent } from "@/components/portfolio-content";
 import { SharedPortfolioPlayer as PortfolioPlayer } from "@/components/portfolio-player";
 import { PortfolioLiveData } from "@/components/portfolio-live-data";
@@ -34,15 +36,13 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
       <PortfolioContent work={<>
         <header className="portfolio-intro portfolio-reading"><h1 className="sr-only">Liam Fennell — Product Designer</h1><HomepageBio /></header>
         <ProjectFeed />
-        <div className="portfolio-endmatter portfolio-reading"><ContactLinks /><ListeningSection /></div>
-      </>} info={<>
-        <div className="portfolio-info-main portfolio-reading">
+        <div className="portfolio-endmatter portfolio-reading"><ContactLinks /></div>
+        <PortfolioPlayer />
+        <PortfolioFooter />
+      </>} info={<PortfolioInfoLayout content={<>
           <header className="portfolio-intro"><h1 className="sr-only">About Liam Fennell</h1><PortfolioInfoBio /></header>
           <PortfolioCollections />
-          <ListeningSection />
-          <ContactLinks />
-        </div>
-      </>} markdown={<AgentPortfolio />} />
+        </>} contacts={<ContactLinks />} listening={<ListeningSection />} player={<PortfolioPlayer />} footer={<PortfolioFooter placement="info" />} />} markdown={<AgentPortfolio />} />
       <PaletteToy />
       {children}
     </main></PortfolioLiveData></DesignInspector>

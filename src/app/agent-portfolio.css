@@ -35,11 +35,11 @@
 .agent-footer > .agent-row:last-child .agent-row-number { align-self: center; }
 @media (min-width: 768px) {
   .agent-document { --agent-indent: var(--agent-row-indent); }
-  .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(.portfolio-panels[data-page-hairlines])) { position: relative; min-height: 100svh; }
+  .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(#portfolio-info[data-active="true"]), :has(.portfolio-panels[data-page-hairlines])) { position: relative; min-height: 100svh; }
   /* Filled edges retain half-pixel geometry in Chromium, which rounds thin borders up. */
-  .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(.portfolio-panels[data-page-hairlines]))::before, .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(.portfolio-panels[data-page-hairlines]))::after { content: ""; position: absolute; inset-block: 0; width: var(--agent-hairline-width); background: var(--agent-hairline-color); pointer-events: none; }
-  .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(.portfolio-panels[data-page-hairlines]))::before { inset-inline-start: var(--content-padding-mobile); }
-  .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(.portfolio-panels[data-page-hairlines]))::after { inset-inline-end: var(--content-padding-mobile); }
+  .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(#portfolio-info[data-active="true"]), :has(.portfolio-panels[data-page-hairlines]))::before, .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(#portfolio-info[data-active="true"]), :has(.portfolio-panels[data-page-hairlines]))::after { content: ""; position: absolute; inset-block: 0; width: var(--agent-hairline-width); background: var(--agent-hairline-color); pointer-events: none; }
+  .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(#portfolio-info[data-active="true"]), :has(.portfolio-panels[data-page-hairlines]))::before { inset-inline-start: var(--content-padding-mobile); }
+  .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(#portfolio-info[data-active="true"]), :has(.portfolio-panels[data-page-hairlines]))::after { inset-inline-end: var(--content-padding-mobile); }
   .agent-row { grid-template-columns: var(--agent-row-gutter) minmax(0, 1fr); padding-inline: var(--content-padding); }
   .agent-row:focus-within { background: var(--bg-secondary-fill); }
 }

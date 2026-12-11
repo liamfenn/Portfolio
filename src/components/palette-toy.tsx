@@ -34,7 +34,8 @@ export function PaletteToy() {
   const modeRef = useRef(mode);
   useEffect(() => { modeRef.current = mode; }, [mode]);
   const [ready, setReady] = useState(false);
-  const { paletteLabOpen: labEnabled, setPaletteLabOpen } = usePortfolioExperiments();
+  const { paletteLabOpen: labEnabled, setPaletteLabOpen, infoListeningLayout } = usePortfolioExperiments();
+  const compactInfo = pathname === "/info" && infoListeningLayout;
   const [globeHost, setGlobeHost] = useState<HTMLElement | null>(null);
   const [panelOpen, setPanelOpen] = useState(true);
   const [tab, setTab] = useState<"palette" | "glyphs">("palette");
@@ -87,7 +88,7 @@ export function PaletteToy() {
       setGlobeHost(document.getElementById(pathname === "/agents" ? "agent-glyph-globe-slot" : pathname === "/info" ? "info-glyph-globe-slot" : "glyph-globe-slot"));
     });
     return () => cancelAnimationFrame(frame);
-  }, [pathname, isDark]);
+  }, [pathname, isDark, compactInfo]);
 
   useEffect(() => {
     if (!ready) return;

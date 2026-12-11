@@ -20,6 +20,8 @@ type Experiments = {
   setAgentsMatchLayout: Dispatch<SetStateAction<boolean>>;
   pageHairlines: boolean;
   setPageHairlines: Dispatch<SetStateAction<boolean>>;
+  infoListeningLayout: boolean;
+  setInfoListeningLayout: Dispatch<SetStateAction<boolean>>;
   paletteLabOpen: boolean;
   setPaletteLabOpen: Dispatch<SetStateAction<boolean>>;
   skeletonPreviewEnabled: boolean;
@@ -34,6 +36,7 @@ const ExperimentsContext = createContext<Experiments>({
   fullWidthContent: false, setFullWidthContent: () => {},
   agentsMatchLayout: false, setAgentsMatchLayout: () => {},
   pageHairlines: false, setPageHairlines: () => {},
+  infoListeningLayout: false, setInfoListeningLayout: () => {},
   paletteLabOpen: false, setPaletteLabOpen: () => {},
   skeletonPreviewEnabled: false, setSkeletonPreviewEnabled: () => {},
   safariEdgeTestEnabled: false, setSafariEdgeTestEnabled: () => {},
@@ -47,10 +50,11 @@ export function PortfolioExperiments({ children }: { children: ReactNode }) {
   const [fullWidthContent, setFullWidthContent] = useState(false);
   const [agentsMatchLayout, setAgentsMatchLayout] = useState(false);
   const [pageHairlines, setPageHairlines] = useState(false);
+  const [infoListeningLayout, setInfoListeningLayout] = useState(false);
   const [paletteLabOpen, setPaletteLabOpen] = useState(false);
   const [skeletonPreviewEnabled, setSkeletonPreviewEnabled] = useState(false);
   const [safariEdgeTestEnabled, setSafariEdgeTestEnabled] = useState(false);
-  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, compactTabSpacing, setCompactTabSpacing, fullWidthContent, setFullWidthContent, agentsMatchLayout, setAgentsMatchLayout, pageHairlines, setPageHairlines, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
+  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, compactTabSpacing, setCompactTabSpacing, fullWidthContent, setFullWidthContent, agentsMatchLayout, setAgentsMatchLayout, pageHairlines, setPageHairlines, infoListeningLayout, setInfoListeningLayout, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
     {children}
   </ExperimentsContext.Provider>;
 }

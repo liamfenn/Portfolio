@@ -3,6 +3,7 @@
 import { Children, createContext, isValidElement, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
+import { usePathname } from "next/navigation";
 import { useColorScramble } from "@/hooks/use-color-scramble";
 import {
   colorToHex, formatPixels, formatTextMetrics, gapBoxes, isLabelMode, nextInspectionMode,
@@ -54,7 +55,8 @@ export function DesignInspector({ children }: { children: ReactNode }) {
 
 function EnabledDesignInspector({ children }: { children: ReactNode }) {
   const { preference, setPreference } = usePortfolioTheme();
-  const { paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, compactTabSpacing, setCompactTabSpacing, fullWidthContent, setFullWidthContent, agentsMatchLayout, setAgentsMatchLayout, pageHairlines, setPageHairlines } = usePortfolioExperiments();
+  const { paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, compactTabSpacing, setCompactTabSpacing, fullWidthContent, setFullWidthContent, agentsMatchLayout, setAgentsMatchLayout, pageHairlines, setPageHairlines, infoListeningLayout, setInfoListeningLayout } = usePortfolioExperiments();
+  const pathname = usePathname();
   const [inspection, setInspection] = useState<Inspection>({ enabled: true, mode: "content", previousMode: "content", revision: 0 });
   // "auto" shows the panel while a mode is active; H (or the avatar on phones) pins it shown or hidden across modes.
   const [panel, setPanel] = useState<"auto" | "shown" | "hidden">("auto");
@@ -159,7 +161,8 @@ function EnabledDesignInspector({ children }: { children: ReactNode }) {
         <button type="button" aria-label="Use consistent 4px tab spacing" aria-pressed={compactTabSpacing} onClick={() => setCompactTabSpacing(value => !value)}><InspectableText>Tab spacing: {compactTabSpacing ? "4px" : "Current"}</InspectableText></button>
         <button type="button" className="design-inspector-desktop-control" aria-label="Use full-width page content" aria-pressed={fullWidthContent} onClick={() => setFullWidthContent(value => !value)}><InspectableText>Content width: {fullWidthContent ? "Full" : "Header"}</InspectableText></button>
         <button type="button" className="design-inspector-desktop-control" aria-label="Match Agents width to other pages" aria-pressed={agentsMatchLayout} onClick={() => setAgentsMatchLayout(value => !value)}><InspectableText>Agents width: {agentsMatchLayout ? "Match" : "Original"}</InspectableText></button>
-        <button type="button" className="design-inspector-desktop-control" aria-label="Show hairlines on all pages" aria-pressed={pageHairlines} onClick={() => setPageHairlines(value => !value)}><InspectableText>Hairlines: {pageHairlines ? "All pages" : "Agents"}</InspectableText></button>
+        <button type="button" className="design-inspector-desktop-control" aria-label="Show hairlines on all pages" aria-pressed={pageHairlines} onClick={() => setPageHairlines(value => !value)}><InspectableText>Hairlines: {pageHairlines ? "All pages" : "Info / Agents"}</InspectableText></button>
+        {pathname === "/info" && <button type="button" aria-label="Use compact listening layout on Info" aria-pressed={infoListeningLayout} onClick={() => setInfoListeningLayout(value => !value)}><InspectableText>Info listening: {infoListeningLayout ? "Compact" : "Original"}</InspectableText></button>}
         <button type="button" aria-label="Preview skeleton loading states" aria-pressed={skeletonPreviewEnabled} onClick={() => setSkeletonPreviewEnabled(value => !value)}><InspectableText>Skeleton preview</InspectableText></button>
         <button type="button" aria-pressed={paletteLabOpen} onClick={() => setPaletteLabOpen(value => !value)}>Palette lab</button>
         <button type="button" aria-label="Hide design inspector panel" onClick={togglePanel}><kbd>H</kbd> Hide</button>

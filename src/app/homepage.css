@@ -179,3 +179,12 @@
 @media (max-width: 767px) {
   .portfolio-listening { margin-top: var(--portfolio-mobile-section-gap); }
 }
+
+/* Info follows the reference's inset content and full-width original player/footer. */
+.portfolio-info-contacts { padding-inline: var(--content-padding-mobile); }
+.portfolio-info-regular > .portfolio-footer { padding-inline: var(--content-padding-mobile); }
+@media (min-width: 768px) {
+  .portfolio-info-main { padding-inline-start: var(--content-padding-mobile); }
+  .portfolio-info-regular > .portfolio-player .player-track { padding-inline-end: calc(var(--portfolio-column-width) - var(--portfolio-reading-width)); }
+  .portfolio-info-regular > .portfolio-player .player-track-time > * { justify-self: end; }
+}

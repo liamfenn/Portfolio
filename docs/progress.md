@@ -5,6 +5,14 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Info reference and scoped listening experiment (2026-12-11)**
+- Used Figma 756:14525’s Info child (757:14589) for the default inset-content layout, contacts, original Spotify strip and regular footer. Its desktop strip clock aligns with the reading column; desktop hairlines now default to Info and Agents.
+- Added Debug → Info listening: Original / Compact, shown only on Info and defaulting to Original. Compact enables the new collection-style player and blurb and removes only Info’s footer. It works on desktop/mobile, persists across tabs and resets on reload.
+- Restored Home’s regular Spotify strip and footer and removed its new blurb. Its intro, media, widths and header behavior are unchanged. The Info toggle preserves Home’s existing player/footer DOM nodes.
+- Retained a single palette/globe controller and one shared Spotify/weather subscription. Toggling compact Info removes its globe and cancels an active swarm; returning to Original restores it without duplicating the controller. Standalone secondary-page footers keep their own controller behavior.
+- Reused all five exact Cosmos assets after hash comparisons with Figma downloads. Kept the approved current text/color roles, collection counts and 32px desktop / 28px mobile artwork roles rather than restoring the reference’s older colors, counts and smaller desktop list metrics. Profile/bot, live album art, Spotify mark and globe retain their existing functional components.
+- Validation: 131 unit tests, TypeScript, touched-file lint and production builds pass. Chrome/WebKit at desktop/mobile widths cover both Info modes, Home isolation, width controls, globe handoff, shared live data and default no-JavaScript layouts. Light/dark screenshots were reviewed against the reference; final clock/content edges align exactly.
+
 **640px frame, identity-aligned content and listening rows (2026-12-11)**
 - Made the 640px desktop media frame the default. Work/Info reading content, collections, contacts and Spotify rows use the exact width of the resting portrait/name field, measured from the unscaled tab layout with fractional precision. Mobile media stays full-bleed with its existing reading gutters.
 - Replaced the old Info-width and 600px controls with one Content width toggle (Header / Full). Agents retains its original 700px frame and reading width by default; an independent Agents width toggle opts into the shared frame/content rule.
