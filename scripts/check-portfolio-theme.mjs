@@ -29,7 +29,7 @@ for (const engine of [chromium, webkit]) {
       for (const [token, expected] of [["--text-primary", .92], ["--text-secondary", .64], ["--text-muted", .4], ["--bg-secondary-fill", .045]]) {
         assert.ok(Math.abs(alpha(roles[token]) - expected) < .004, `${token}: ${roles[token]}`);
       }
-      assert.equal(Number(roles["--palette-ink-opacity"]), .72);
+      assert.equal(Number(roles["--palette-ink-opacity"]), 1);
       await page.evaluate(() => { window.__themeMedia = [...document.querySelectorAll(".homepage-project-media")]; });
       const bot = nav.getByRole("link", { name: "Agents", exact: true });
       assert.equal(await bot.locator(".portfolio-avatar-artwork").evaluate(node => getComputedStyle(node).backgroundColor), "rgb(24, 22, 32)", "Unselected bot has the page background");

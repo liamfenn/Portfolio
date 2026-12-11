@@ -7,7 +7,7 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
 
 - **Quiet and typographic, with system-based light and dark appearances.** The main page uses ABC Oracle (sans) and ABC Otto
   (serif), with Geist Mono reserved for the agent reading view. Gray tiers establish hierarchy;
-  color is reserved for the playful layer and project media. Dark mode uses a #181620 base with translucent white hierarchy and restrained accent ink; only the hidden debug menu can override the system preference.
+  color is reserved for the playful layer and project media. Dark mode uses a #181620 base with translucent white hierarchy and full-opacity palette accents; only the hidden debug menu can override the system preference.
 - **A playful layer on top.** The globe, the letter swarm, and the color glitches are
   discoverable delights. They never get in the way of reading or navigating, and they always put the page
   back exactly as it was.

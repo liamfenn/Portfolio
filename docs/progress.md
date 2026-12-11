@@ -5,6 +5,12 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Restore palette vibrancy and align collection sizes (2026-12-10)**
+- Removed dark-only opacity reductions from colorful accents, bot eyes, color glitches, the globe and swarm. Palette ink now uses the original colors at 100%, and green/purple UI accents inherit the shared solid roles.
+- Retained the purple page base and translucent neutral text/surface hierarchy. The earlier 72% palette / 18% accent treatment felt too muted against dark mode and is superseded by this change.
+- Collection thumbnails now share the control-size tokens: 32px desktop and 28px mobile, matching the portrait and album cover. The former unconditional 28px override now applies only on mobile.
+- Validation: 129 unit tests, TypeScript, touched-script lint and production build pass. Chrome/WebKit confirm all five collection covers exactly match portrait/album dimensions at 1440px/393px, and the bot’s colored pixels render fully opaque. Existing theme checks pass for system/debug themes and no-JavaScript rendering.
+
 **System dark mode and Figma 746:14423 (2026-12-10)**
 - Restored the reference’s short Work profile/contact prompt, passive feed with 8px desktop / 4px mobile gaps, and four-paragraph Info copy. Removed the inline project disclosures and footer agent entry. Full descriptions/credits/files remain in the agent reader; the shared approach export drops the removed design-harness paragraph.
 - The resting header uses a gray identity field, Work/Info and a square bot, with the 4px spacing experiment enabled by default. A CSS grid and native selected fallback keep navigation usable before hydration and without JavaScript. Over media the avatar/tabs exit together, the company leads and the date enters after the bar grows; the scrim follows Figma’s 94% page fill and 2px blur.

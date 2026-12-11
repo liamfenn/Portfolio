@@ -12,7 +12,7 @@
 .portfolio-v4 .homepage-contact, .portfolio-v4 .portfolio-socials { display: flex; flex-direction: column; gap: var(--project-info-gap); }
 .portfolio-v4 .homepage-contact a { width: 50%; }
 .portfolio-v4 .portfolio-socials a { color: var(--text-secondary); --inspect-color-token: text-secondary; }
-.portfolio-collections { --portfolio-control-size: var(--portfolio-control-mobile-size); display: flex; flex-direction: column; gap: var(--portfolio-mobile-feed-gap); width: 100%; max-width: var(--portfolio-bio-width); margin-top: var(--portfolio-section-gap); padding: 0; list-style: none; }
+.portfolio-collections { display: flex; flex-direction: column; gap: var(--portfolio-mobile-feed-gap); width: 100%; max-width: var(--portfolio-bio-width); margin-top: var(--portfolio-section-gap); padding: 0; list-style: none; }
 .portfolio-collections a { position: relative; display: flex; align-items: center; min-height: var(--portfolio-control-size); }
 .portfolio-collections a::before { content: ""; position: absolute; inset-inline: 0; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); }
 .portfolio-collection-image { position: relative; flex: none; width: var(--portfolio-control-size); height: var(--portfolio-control-size); }
@@ -130,7 +130,7 @@
   .portfolio-v4 .portfolio-intro { padding-inline: var(--content-padding-mobile); }
   .portfolio-info-main { padding-inline: var(--content-padding-mobile); }
   .portfolio-v4 .portfolio-info-main .portfolio-intro { padding: 0; }
-  .portfolio-collections { width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
+  .portfolio-collections { --portfolio-control-size: var(--portfolio-control-mobile-size); width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
   .portfolio-info-main .portfolio-collections { width: 100%; margin-inline: 0; }
   /* The bar already sits at the mobile gutter, so scrolling doesn't narrow it further. */
   /* Safari tints its top area from opaque fixed elements near the edge. At 4px below the safe area it pulls the bar's gray; 5px, tested on an iPhone, stays clear. */

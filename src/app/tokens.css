@@ -128,10 +128,6 @@
     --text-muted: rgb(255 255 255 / .4);
     --bg-fill: #181620;
     --bg-secondary-fill: rgb(255 255 255 / .045);
-    --text-green: rgb(30 215 96 / .85);
-    --bg-green-fill: rgb(30 215 96 / .18);
-    --bg-purple-fill: rgb(147 136 255 / .18);
-    --palette-ink-opacity: .72;
     color-scheme: dark;
   }
 }
@@ -141,10 +137,6 @@
   --text-muted: rgb(255 255 255 / .4);
   --bg-fill: #181620;
   --bg-secondary-fill: rgb(255 255 255 / .045);
-  --text-green: rgb(30 215 96 / .85);
-  --bg-green-fill: rgb(30 215 96 / .18);
-  --bg-purple-fill: rgb(147 136 255 / .18);
-  --palette-ink-opacity: .72;
   color-scheme: dark;
 }
 
