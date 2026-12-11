@@ -5,9 +5,9 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
 
 ## The overall feel
 
-- **Quiet, typographic, mostly black on white.** The main page uses ABC Oracle (sans) and ABC Otto
+- **Quiet and typographic, with system-based light and dark appearances.** The main page uses ABC Oracle (sans) and ABC Otto
   (serif), with Geist Mono reserved for the agent reading view. Gray tiers establish hierarchy;
-  color is reserved for the playful layer and project media.
+  color is reserved for the playful layer and project media. Dark mode uses a #181620 base with translucent white hierarchy and restrained accent ink; only the hidden debug menu can override the system preference.
 - **A playful layer on top.** The globe, the letter swarm, and the color glitches are
   discoverable delights. They never get in the way of reading or navigating, and they always put the page
   back exactly as it was.
@@ -31,7 +31,7 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
 
 ## Layout and spacing
 
-The December redesign on `portfolio-v5-navigation` uses a centered 700px column, with 480px Info text and collections (a desktop debug toggle expands both to 700px). Work starts directly with inline project headings and full-bleed mobile media, without an intro. The connected translucent header keeps Work / Info visible while the avatar/name transitions to a linked company above project media. Project metadata expands in place with one section at a time and a stable clicked heading. The agent entry lives below content and opens `/agents`. Selected-tab motion is a snappy 180ms ease; page content uses a 90ms exit and 180ms entry with no overlap. Mobile keeps deliberate horizontal paging separate from native vertical scrolling. New roles live under `--portfolio-*`; the older frame/grid rules below remain relevant to secondary pages and retained v3 components.
+The December redesign on `portfolio-v5-navigation` uses a centered 700px column, with 480px biographies and Info collections (a desktop debug toggle expands both Info areas to 700px). Work starts with a short profile and contact prompt, followed by passive, full-bleed mobile media. The resting header has a gray identity field, Work / Info and a square bot shortcut, spaced consistently by 4px. Above media it joins into a company/date bar while the avatar and tabs fade, shrink and blur away. `/agents` hides the portrait and leads with `liam.md`; the bot’s unselected surface follows the page background. Selected-tab motion is a snappy 180ms ease; page content uses a 90ms exit and 180ms entry with no overlap. Mobile keeps deliberate horizontal paging separate from native vertical scrolling. New roles live under `--portfolio-*`; the older frame/grid rules below remain relevant to secondary pages and retained v3 components.
 
 - **Page frame:** 8px around the page (`--page-frame`); text sections add 16px inside it
   (`--content-padding`), or 12px on mobile.

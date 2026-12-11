@@ -103,7 +103,13 @@ export function glyphColors(palette: readonly PaletteColor[]) {
 // The glyph palette in use right now, shared with effects outside the toy (the text scrambles). The palette toy
 // keeps it in step with the lab; everything else just reads it.
 let glyphPalette = glyphColors(DEFAULT_PALETTE).map(color => color.hex);
-export const currentGlyphPalette = () => glyphPalette;
+/** Keep theme ink translucent without dimming the underlying page or media. */
+export const paletteInk = (color: string) => `color-mix(in srgb,${color} var(--palette-ink-strength),transparent)`;
+export const currentGlyphPalette = (raw = false) => raw ? glyphPalette : glyphPalette.map(paletteInk);
+export function withColorAlpha(hex: string, opacity: number) {
+  const alpha = Math.max(0, Math.min(1, Number.isFinite(opacity) ? opacity : 1));
+  return alpha === 1 ? hex : `${hex.slice(0, 7)}${Math.round(alpha * 255).toString(16).padStart(2, "0")}`;
+}
 export function setGlyphPalette(hexes: readonly string[]) { if (hexes.length) glyphPalette = [...hexes]; }
 
 /** Live tuning for the letter swarm. */

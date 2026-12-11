@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
+import { PortfolioTheme } from "@/components/portfolio-theme";
 import { LinkHoverGlitch } from "@/components/link-hover-glitch";
 import { AgentationProvider } from "@/components/agentation-provider";
 import { ProjectDisplayProvider } from "@/components/project-display-state";
@@ -30,6 +31,10 @@ export const viewport: Viewport = {
   // Use the device-width layout as the zoom-out floor without restricting zooming in.
   minimumScale: 1,
   viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#181620" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -92,12 +97,12 @@ export default function RootLayout({
         className={`${oracle.variable} ${otto.variable} font-sans antialiased`}
       >
         <noscript><style>{`.skeleton { display: none; } .skeleton-text-reserve { visibility: visible; } .skeleton-text > .sr-only { display: none; } .project-preview-media[data-video-display] > .project-preview-poster { visibility: visible; }`}</style></noscript>
-        <ProjectDisplayProvider>
+        <PortfolioTheme><ProjectDisplayProvider>
           {children}
         </ProjectDisplayProvider>
         <LinkHoverGlitch />
         <Analytics />
-        <AgentationProvider />
+        <AgentationProvider /></PortfolioTheme>
       </body>
     </html>
   );

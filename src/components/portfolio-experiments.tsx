@@ -26,7 +26,7 @@ type Experiments = {
 const ExperimentsContext = createContext<Experiments>({
   pageTransitionMode: "surface", setPageTransitionMode: () => {},
   botColorMode: "inverted", setBotColorMode: () => {},
-  compactTabSpacing: false, setCompactTabSpacing: () => {},
+  compactTabSpacing: true, setCompactTabSpacing: () => {},
   infoFullWidth: false, setInfoFullWidth: () => {},
   paletteLabOpen: false, setPaletteLabOpen: () => {},
   skeletonPreviewEnabled: false, setSkeletonPreviewEnabled: () => {},
@@ -37,7 +37,7 @@ export const usePortfolioExperiments = () => useContext(ExperimentsContext);
 export function PortfolioExperiments({ children }: { children: ReactNode }) {
   const [pageTransitionMode, setPageTransitionMode] = useState<PageTransitionMode>("surface");
   const [botColorMode, setBotColorMode] = useState<BotColorMode>("inverted");
-  const [compactTabSpacing, setCompactTabSpacing] = useState(false);
+  const [compactTabSpacing, setCompactTabSpacing] = useState(true);
   const [infoFullWidth, setInfoFullWidth] = useState(false);
   const [paletteLabOpen, setPaletteLabOpen] = useState(false);
   const [skeletonPreviewEnabled, setSkeletonPreviewEnabled] = useState(false);

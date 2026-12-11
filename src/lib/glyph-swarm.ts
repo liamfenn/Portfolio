@@ -1,6 +1,7 @@
 import type MatterJS from "matter-js";
 import { SPACING, captureStrength, entryPoint, exitPoint, sideEntryPoint, pocketForce, touchIntent, pushImpulse, releaseDelay, selectSwarmSources, separationForce, springStep, wanderForce, zoneForce, zoneRadius } from "@/lib/glyph-physics";
 import type { Point } from "@/lib/glyph-physics";
+import { paletteInk } from "@/lib/palette-toy";
 import type { GlyphSettings } from "@/lib/palette-toy";
 
 const HOVER_LABELS = ".work-density-menu:not(.is-closing) .work-option-text,.homepage-project-overlay.is-visible [data-swarm-label]";
@@ -223,7 +224,7 @@ export async function startSwarm(root: Element, globe: HTMLElement, initial: Gly
   const glyphs: Glyph[] = [];
   const randomColor = () => {
     const colors = options.palette();
-    return colors[Math.floor(Math.random() * colors.length)];
+    return paletteInk(colors[Math.floor(Math.random() * colors.length)]);
   };
   // Runs a letter's colour glitch: a quick flicker through palette colours (now and then its destination), then it settles.
   const tintStep = (glyph: Glyph, time: number) => {

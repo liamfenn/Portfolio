@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import Matter from "matter-js";
 import { captureStrength, closestOnSegment, touchIntent, entryPoint, exitPoint, sideEntryPoint, pocketForce, smoothstep, pushImpulse, releaseDelay, segmentDistance, selectSwarmSources, separationForce, springStep, swarmCount, wanderForce, zoneForce, zoneRadius } from "../src/lib/glyph-physics.ts";
-import { DEFAULT_GLYPHS, DEFAULT_PALETTE, PALETTE_CANDIDATES, colorsFromVotes, contrastOnWhite, glyphColors, parsePalettePreferences } from "../src/lib/palette-toy.ts";
+import { DEFAULT_GLYPHS, DEFAULT_PALETTE, PALETTE_CANDIDATES, colorsFromVotes, contrastOnWhite, glyphColors, paletteInk, withColorAlpha, parsePalettePreferences } from "../src/lib/palette-toy.ts";
 
 test("the swarm takes its share of on-screen letters, capped for long pages", () => {
   assert.equal(swarmCount(0, 0.7), 0);
@@ -167,4 +167,12 @@ test("glyph effects skip colours that vanish on white, the palette keeps them", 
   assert.deepEqual(glyphColors(palette).map(color => color.name), ["Tomato"]);
   assert.deepEqual(glyphColors(colorsFromVotes({ "#F2E309": true })).map(color => color.name), ["Highlighter"], "an all-pale palette still colours the glyphs");
   assert.deepEqual(colorsFromVotes({ "#F66754": true, "#F2E309": true }, ["#F66754"]).map(color => color.name), ["Highlighter"], "the final cut drops a kept colour");
+});
+
+
+test("dark palette ink retains its hue with a bounded alpha instead of dimming page content", () => {
+  assert.equal(withColorAlpha("#8BBEFF", .72), "#8BBEFFb8");
+  assert.equal(withColorAlpha("#8BBEFF", 1), "#8BBEFF");
+  assert.equal(withColorAlpha("#8BBEFF", -1), "#8BBEFF00");
+  assert.equal(paletteInk("#8BBEFF"), "color-mix(in srgb,#8BBEFF var(--palette-ink-strength),transparent)");
 });

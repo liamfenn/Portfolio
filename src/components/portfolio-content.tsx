@@ -14,7 +14,7 @@ const directionTo = (from: PortfolioTab, to: PortfolioTab) => PORTFOLIO_PAGES.fi
 function PortfolioPanel({ tab, active, children }: { tab: PortfolioTab; active: boolean; children: ReactNode }) {
   // Retain the media nodes while the one visible panel hands off to the next.
   useLayoutEffect(() => { refreshVideoVisibility(); }, [active]);
-  return <div id={`portfolio-${tab}`} role="region" aria-labelledby={tab === "md" ? "portfolio-file-title" : `portfolio-tab-${tab}`} className="portfolio-panel"
+  return <div id={`portfolio-${tab}`} role="region" aria-labelledby={`portfolio-tab-${tab}`} className="portfolio-panel"
     data-active={active} hidden={!active} inert={!active} aria-hidden={!active}>{children}</div>;
 }
 

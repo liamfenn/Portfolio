@@ -2,25 +2,28 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AlbumArtwork } from "@/components/album-artwork";
+import { usePortfolioTheme } from "@/components/portfolio-theme";
+import { withColorAlpha } from "@/lib/palette-toy";
 import { currentGlyphPalette, DEFAULT_PALETTE } from "@/lib/palette-toy";
 import { agentAvatarSource } from "@/lib/agent-avatar";
 import { usePortfolioExperiments } from "@/components/portfolio-experiments";
 import { useReducedMotionPreference } from "@/hooks/use-reduced-motion-preference";
 
-export function PortfolioAvatar({ agent }: { agent: boolean }) {
+export function PortfolioAvatar({ agent, active = agent, pageSurface = false }: { agent: boolean; active?: boolean; pageSurface?: boolean }) {
+  const { isDark } = usePortfolioTheme();
   const { botColorMode } = usePortfolioExperiments();
   const reducedMotion = useReducedMotionPreference();
   const wasAgent = useRef(false);
   const [bot, setBot] = useState({ color: "", source: "" });
   useEffect(() => {
-    const entering = agent && !wasAgent.current;
-    wasAgent.current = agent;
+    const entering = active && !wasAgent.current;
+    wasAgent.current = active;
     if (!agent) return;
     const frame = requestAnimationFrame(() => {
       const tokens = getComputedStyle(document.documentElement);
       setBot(previous => {
         const invertedBot = botColorMode === "inverted";
-        const palette = invertedBot ? currentGlyphPalette() : DEFAULT_PALETTE.map(color => color.hex);
+        const palette = invertedBot ? currentGlyphPalette(true) : DEFAULT_PALETTE.map(color => color.hex);
         const colors = palette.filter(color => color !== previous.color);
         const color = !entering && palette.includes(previous.color) ? previous.color : colors[Math.floor(Math.random() * colors.length)];
         const blinkColors = [...colors];
@@ -28,12 +31,13 @@ export function PortfolioAvatar({ agent }: { agent: boolean }) {
           const other = Math.floor(Math.random() * (index + 1));
           [blinkColors[index], blinkColors[other]] = [blinkColors[other], blinkColors[index]];
         }
-        return { color, source: agentAvatarSource(invertedBot ? tokens.getPropertyValue("--bg-secondary-fill").trim() : color, invertedBot ? color : tokens.getPropertyValue("--text-on-accent").trim(), tokens.getPropertyValue("--agent-bot-look-duration").trim(), tokens.getPropertyValue("--agent-bot-blink-duration").trim(), Boolean(reducedMotion), botColorMode !== "original" ? blinkColors : [], botColorMode === "background" ? "background" : "eyes") };
+        const ink = (color: string) => withColorAlpha(color, parseFloat(tokens.getPropertyValue("--palette-ink-opacity")));
+        return { color, source: agentAvatarSource(invertedBot ? "none" : ink(color), invertedBot ? ink(color) : tokens.getPropertyValue("--text-on-accent").trim(), tokens.getPropertyValue("--agent-bot-look-duration").trim(), tokens.getPropertyValue("--agent-bot-blink-duration").trim(), Boolean(reducedMotion), botColorMode !== "original" ? blinkColors.map(ink) : [], botColorMode === "background" ? "background" : "eyes") };
       });
     });
     return () => cancelAnimationFrame(frame);
-  }, [agent, reducedMotion, botColorMode]);
-  return <span className="portfolio-avatar-artwork" data-agent-color={agent ? bot.color : undefined}>
-    <AlbumArtwork src={agent && bot.source ? bot.source : "/images/redesign/avatar.webp"} priority unoptimized sizes="32px" />
+  }, [agent, active, reducedMotion, botColorMode, isDark]);
+  return <span className="portfolio-avatar-artwork" data-agent={agent || undefined} data-page-surface={pageSurface || undefined} data-bot-mode={agent ? botColorMode : undefined} data-agent-color={agent ? bot.color : undefined}>
+    <AlbumArtwork src={agent ? bot.source || agentAvatarSource("none", DEFAULT_PALETTE[0].hex, "0s", "0s", true) : "/images/redesign/avatar.webp"} priority unoptimized sizes="32px" />
   </span>;
 }

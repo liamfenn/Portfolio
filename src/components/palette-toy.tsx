@@ -10,6 +10,7 @@ import { InspectableText } from "@/components/design-inspector";
 import { usePortfolioExperiments } from "@/components/portfolio-experiments";
 import { GlyphGlobe } from "@/components/glyph-globe";
 import type { GlyphMode } from "@/components/glyph-globe";
+import { usePortfolioTheme } from "@/components/portfolio-theme";
 import { usePathname } from "next/navigation";
 
 const STORAGE_KEY = "portfolio-palette-lab-v2";
@@ -19,6 +20,7 @@ const LEGACY_STORAGE_KEY = "portfolio-palette-lab-v1";
 const PREVIEW_GLYPHS = "a&Ro7?g*Q2ks@m0yt%cWb#f5j";
 export function PaletteToy() {
   const pathname = usePathname();
+  const { isDark } = usePortfolioTheme();
   const [votes, setVotes] = useState<PaletteVotes>({});
   // Colours voted Yes and then dropped in the final cut, and the order of votes for undo.
   const [cuts, setCuts] = useState<string[]>([]);
@@ -85,7 +87,7 @@ export function PaletteToy() {
       setGlobeHost(document.getElementById(pathname === "/agents" ? "agent-glyph-globe-slot" : pathname === "/info" ? "info-glyph-globe-slot" : "glyph-globe-slot"));
     });
     return () => cancelAnimationFrame(frame);
-  }, [pathname]);
+  }, [pathname, isDark]);
 
   useEffect(() => {
     if (!ready) return;

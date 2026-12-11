@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, RefObject } from "react";
 import { EXIT_RETURN_DELAY_MS, preloadSwarm } from "@/lib/glyph-swarm";
+import { paletteInk } from "@/lib/palette-toy";
 import { animateWhenVisible } from "@/lib/visible-animation";
 import type { Point } from "@/lib/glyph-physics";
 
@@ -95,7 +96,7 @@ function colorGlitches(glyphs: (HTMLElement | null)[], positions: Point[], color
     while (pending.length && pending[0].at <= now) {
       const { glyph } = pending.shift()!;
       if (active.size >= limit && !active.has(glyph)) continue;
-      glyph.style.color = colors[Math.floor(Math.random() * colors.length)];
+      glyph.style.color = paletteInk(colors[Math.floor(Math.random() * colors.length)]);
       active.set(glyph, now + (hot ? 70 : 90) + Math.random() * 70);
     }
   };

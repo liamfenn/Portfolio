@@ -2,8 +2,7 @@ import { SharedPortfolioFooter as PortfolioFooter } from "@/components/portfolio
 import { PortfolioContent } from "@/components/portfolio-content";
 import { SharedPortfolioPlayer as PortfolioPlayer } from "@/components/portfolio-player";
 import { PortfolioLiveData } from "@/components/portfolio-live-data";
-import { PortfolioInfoBio } from "@/components/homepage-bio";
-import { AgentEntry } from "@/components/agent-entry";
+import { HomepageBio, PortfolioInfoBio } from "@/components/homepage-bio";
 import { ProjectFeed } from "@/components/project-feed";
 import { AgentPortfolio } from "@/components/agent-portfolio";
 import { PortfolioCollections } from "@/components/portfolio-collections";
@@ -26,9 +25,8 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
   return (
     <DesignInspector><PortfolioLiveData><main id="portfolio-top" className="portfolio-v2 portfolio-v4" data-page-frame>
       <PortfolioContent work={<>
-        <h1 className="sr-only">Liam Fennell — Product Designer</h1>
+        <header className="portfolio-intro"><h1 className="sr-only">Liam Fennell — Product Designer</h1><HomepageBio /></header>
         <ProjectFeed />
-        <AgentEntry />
         <ContactLinks />
         <PortfolioPlayer />
         <PortfolioFooter />
@@ -37,7 +35,6 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
           <header className="portfolio-intro"><h1 className="sr-only">About Liam Fennell</h1><PortfolioInfoBio /></header>
           <PortfolioCollections />
         </div>
-        <AgentEntry />
         <ContactLinks />
         <PortfolioPlayer />
         <PortfolioFooter placement="info" />

@@ -115,17 +115,36 @@
   --bg-purple-fill: #5343eb;
   /* Accent logos stay white in both themes. */
   --text-on-accent: #ffffff;
+  --palette-ink-opacity: 1;
+  --palette-ink-strength: calc(var(--palette-ink-opacity) * 100%);
   color-scheme: light;
 }
 
-/* Retained for a future dark theme; no UI or system preference activates it. */
+/* System colors also work before hydration and with JavaScript disabled. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --text-primary: rgb(255 255 255 / .92);
+    --text-secondary: rgb(255 255 255 / .64);
+    --text-muted: rgb(255 255 255 / .4);
+    --bg-fill: #181620;
+    --bg-secondary-fill: rgb(255 255 255 / .045);
+    --text-green: rgb(30 215 96 / .85);
+    --bg-green-fill: rgb(30 215 96 / .18);
+    --bg-purple-fill: rgb(147 136 255 / .18);
+    --palette-ink-opacity: .72;
+    color-scheme: dark;
+  }
+}
 :root[data-theme="dark"] {
-  --text-primary: #faf8fa;
-  --text-secondary: #cdc9ce;
-  --text-muted: #999999;
-  --bg-fill: #120f12;
-  --bg-secondary-fill: #1b191d;
-  --header-translucent-fill: color-mix(in srgb, var(--bg-fill) 64%, transparent);
+  --text-primary: rgb(255 255 255 / .92);
+  --text-secondary: rgb(255 255 255 / .64);
+  --text-muted: rgb(255 255 255 / .4);
+  --bg-fill: #181620;
+  --bg-secondary-fill: rgb(255 255 255 / .045);
+  --text-green: rgb(30 215 96 / .85);
+  --bg-green-fill: rgb(30 215 96 / .18);
+  --bg-purple-fill: rgb(147 136 255 / .18);
+  --palette-ink-opacity: .72;
   color-scheme: dark;
 }
 
@@ -220,8 +239,8 @@ body {
   --player-track-gap: 24px;
   --player-track-mobile-gap: 20px;
   --player-artist-gap: 6px;
-  --header-translucent-fill: color-mix(in srgb, var(--bg-fill) 72%, transparent);
-  --header-translucent-blur: var(--portfolio-mobile-feed-gap);
+  --header-translucent-fill: color-mix(in srgb, var(--bg-fill) 94%, transparent);
+  --header-translucent-blur: var(--project-info-gap);
   --header-scroll-duration: 360ms;
   --header-scroll-ease: cubic-bezier(.4, 0, .2, 1);
   --scroll-top-min-duration: var(--motion-duration);

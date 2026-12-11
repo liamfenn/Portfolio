@@ -10,6 +10,7 @@ import {
 } from "@/lib/design-inspector";
 import type { Box, InspectionKey, InspectionMode, SpacingKind } from "@/lib/design-inspector";
 import { PortfolioExperiments, usePortfolioExperiments } from "@/components/portfolio-experiments";
+import { usePortfolioTheme } from "@/components/portfolio-theme";
 import { FILTER_SCRAMBLE } from "@/lib/text-scramble";
 
 type Inspection = { enabled: boolean; mode: InspectionMode; previousMode: InspectionMode; revision: number };
@@ -52,6 +53,7 @@ export function DesignInspector({ children }: { children: ReactNode }) {
 }
 
 function EnabledDesignInspector({ children }: { children: ReactNode }) {
+  const { preference, setPreference } = usePortfolioTheme();
   const { paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, compactTabSpacing, setCompactTabSpacing, infoFullWidth, setInfoFullWidth } = usePortfolioExperiments();
   const [inspection, setInspection] = useState<Inspection>({ enabled: true, mode: "content", previousMode: "content", revision: 0 });
   // "auto" shows the panel while a mode is active; H (or the avatar on phones) pins it shown or hidden across modes.
@@ -152,6 +154,7 @@ function EnabledDesignInspector({ children }: { children: ReactNode }) {
         <button type="button" aria-label="Reduce text size by 1 point" aria-pressed={isSmallerText} onClick={() => setIsSmallerText(value => !value)}><InspectableText>Text −1 pt</InspectableText></button>
         <button type="button" className="design-inspector-desktop-control" aria-label="Preview extra bottom space on desktop" aria-pressed={hasExtraBottomSpace} onClick={() => setHasExtraBottomSpace(value => !value)}><InspectableText>Extra bottom space</InspectableText></button>
         <button type="button" aria-label="Toggle page transition mode" data-page-transition={pageTransitionMode} onClick={() => setPageTransitionMode(value => value === "surface" ? "slide" : "surface")}><InspectableText>Page transition: {pageTransitionMode === "surface" ? "Shrink / fade / blur" : "Slide"}</InspectableText></button>
+        <button type="button" aria-label="Cycle color theme" data-theme-preference={preference} onClick={() => setPreference(preference === "system" ? "dark" : preference === "dark" ? "light" : "system")}><InspectableText>Theme: {preference === "system" ? "System" : preference === "dark" ? "Dark" : "Light"}</InspectableText></button>
         <button type="button" aria-label="Cycle bot colors" data-bot-colors={botColorMode} onClick={() => setBotColorMode(value => value === "original" ? "inverted" : value === "inverted" ? "background" : "original")}><InspectableText>Bot colors: {botColorMode === "original" ? "Original" : botColorMode === "inverted" ? "Inverted" : "Changing background"}</InspectableText></button>
         <button type="button" aria-label="Use consistent 4px tab spacing" aria-pressed={compactTabSpacing} onClick={() => setCompactTabSpacing(value => !value)}><InspectableText>Tab spacing: {compactTabSpacing ? "4px" : "Current"}</InspectableText></button>
         <button type="button" className="design-inspector-desktop-control" aria-label="Use full-width Info content on desktop" aria-pressed={infoFullWidth} onClick={() => setInfoFullWidth(value => !value)}><InspectableText>Info width: {infoFullWidth ? "Full" : "Fixed"}</InspectableText></button>
