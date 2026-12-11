@@ -13,6 +13,7 @@
 .portfolio-v4 .homepage-contact, .portfolio-v4 .portfolio-socials { display: flex; flex-direction: column; gap: var(--project-info-gap); }
 .portfolio-v4 .homepage-contact a { width: 50%; }
 .portfolio-v4 .portfolio-socials a { color: var(--text-secondary); --inspect-color-token: text-secondary; }
+.portfolio-endmatter, .portfolio-info-contacts { padding-inline: var(--content-padding-mobile); }
 .portfolio-collections { display: flex; flex-direction: column; gap: var(--portfolio-mobile-feed-gap); width: 100%; max-width: none; margin-top: var(--portfolio-section-gap); padding: 0; list-style: none; }
 .portfolio-collections a { position: relative; display: flex; align-items: center; min-height: var(--portfolio-control-size); }
 .portfolio-collections a::before { content: ""; position: absolute; inset-inline: 0; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); }
@@ -21,7 +22,7 @@
 .portfolio-collection-copy { display: flex; align-items: center; flex: 1; min-width: 0; gap: var(--player-track-mobile-gap); padding-left: var(--portfolio-panel-padding); }
 .portfolio-collection-title { flex: 1; color: var(--text-primary); --inspect-color-token: text-primary; }
 .portfolio-collection-count { color: var(--text-muted); --inspect-color-token: text-muted; }
-.portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-section-gap); padding: 0; }
+.portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-section-gap); padding: 0 var(--content-padding-mobile); }
 .portfolio-v4 .footer-office-name { font: inherit; letter-spacing: inherit; }
 .portfolio-v4 .glyph-globe-row {
   position: relative;
@@ -55,7 +56,7 @@
 .header-company { flex: none; }
 .header-company[href] { pointer-events: auto; position: relative; display: flex; align-items: center; height: 100%; }
 .header-company[href]::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
-.header-tabs { --portfolio-tabs-inner-gap: 0px; --portfolio-tab-padding: var(--page-frame); gap: var(--portfolio-tabs-inner-gap); position: relative; z-index: 2; grid-column: 2; grid-row: 1; height: 100%; display: flex; isolation: isolate; transition: opacity var(--header-pop-duration) var(--motion-ease), transform var(--header-pop-duration) var(--motion-ease), filter var(--header-pop-duration) var(--motion-ease), visibility 0s; }
+.header-tabs { --portfolio-tabs-inner-gap: 0px; --portfolio-tab-padding: var(--portfolio-panel-padding); gap: var(--portfolio-tabs-inner-gap); position: relative; z-index: 2; grid-column: 2; grid-row: 1; height: 100%; display: flex; isolation: isolate; transition: opacity var(--header-pop-duration) var(--motion-ease), transform var(--header-pop-duration) var(--motion-ease), filter var(--header-pop-duration) var(--motion-ease), visibility 0s; }
 .portfolio-header.is-over-images .header-tabs { visibility: hidden; opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); pointer-events: none; transition-delay: 0s, 0s, 0s, var(--header-pop-duration); }
 .header-tabs a { display: flex; align-items: center; text-decoration: none; position: relative; height: 100%; border: 0; padding: 0 var(--portfolio-tab-padding); background: transparent; font: inherit; letter-spacing: inherit; color: var(--text-muted); --inspect-color-token: text-muted; }
 /* Native character highlights need selectable text in Safari. */
@@ -105,7 +106,7 @@
 .player-track-marquee > .player-secondary { margin-left: var(--player-artist-gap); }
 /* Proportional digits read better than tabular ones here, so a hidden copy in the widest digit holds the width steady as they tick. */
 .player-track-time { flex: none; display: inline-grid; white-space: nowrap; color: var(--text-muted); --inspect-color-token: text-muted; }
-.player-track-time > * { grid-area: 1 / 1; justify-self: start; }
+.player-track-time > * { grid-area: 1 / 1; justify-self: end; }
 .player-track-time-reserve, .player-clock-gap { visibility: hidden; }
 .player-track-time.is-playing { color: var(--text-green); --inspect-color-token: text-green; }
 .player-track-copy.is-overflowing .player-track-marquee { animation: identity-song-marquee var(--header-marquee-duration) ease-in-out infinite; }
@@ -131,12 +132,12 @@
   /* The bar already sits at the mobile gutter, so scrolling doesn't narrow it further. */
   /* Safari tints its top area from opaque fixed elements near the edge. At 4px below the safe area it pulls the bar's gray; 5px, tested on an iPhone, stays clear. */
   .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); --portfolio-tab-gap: var(--portfolio-mobile-feed-gap); top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }
+  .header-tabs { --portfolio-tab-padding: var(--page-frame); }
   .portfolio-header.is-scrolled { width: calc(100% - var(--content-padding-mobile) * 2); }
   .portfolio-player { --portfolio-control-size: var(--portfolio-control-mobile-size); --player-track-gap: var(--player-track-mobile-gap); width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
   .portfolio-feed { margin-top: var(--portfolio-mobile-section-gap); }
   .feed-projects { gap: var(--portfolio-mobile-feed-gap); }
   .portfolio-v4 .homepage-contact { margin-top: var(--portfolio-mobile-section-gap); }
-  .portfolio-endmatter { padding-inline: var(--content-padding-mobile); }
   .portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-mobile-section-gap); padding: 0 var(--content-padding-mobile); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -163,7 +164,7 @@
 }
 
 @media (min-width: 768px) {
-  .portfolio-v4 .portfolio-reading { width: 100%; max-width: var(--portfolio-reading-width); }
+  .portfolio-v4 .portfolio-reading { width: 100%; max-width: var(--portfolio-reading-width); padding-inline-start: var(--content-padding-mobile); }
   .portfolio-v4:has(.portfolio-panels[data-full-width-content]) { --portfolio-reading-width: var(--portfolio-column-width); }
   .portfolio-v4:has(#portfolio-md[data-active="true"]):not(:has(.portfolio-panels[data-agents-match-layout])) { --portfolio-column-width: var(--portfolio-agents-column-width); }
   .portfolio-panels[data-agents-match-layout] .agent-document { max-width: var(--portfolio-reading-width); }
@@ -175,16 +176,6 @@
 .portfolio-listening > p { color: var(--text-secondary); --inspect-color-token: text-secondary; }
 .portfolio-player.is-collection { --player-marquee-fill: var(--bg-fill); margin: var(--portfolio-paragraph-gap) 0 0; width: 100%; }
 .portfolio-player.is-collection .player-track { padding-inline: var(--portfolio-panel-padding) 0; background: var(--bg-fill); }
-.portfolio-player.is-collection .player-track-time > * { justify-self: end; }
 @media (max-width: 767px) {
   .portfolio-listening { margin-top: var(--portfolio-mobile-section-gap); }
-}
-
-/* Info follows the reference's inset content and full-width original player/footer. */
-.portfolio-info-contacts { padding-inline: var(--content-padding-mobile); }
-.portfolio-info-regular > .portfolio-footer { padding-inline: var(--content-padding-mobile); }
-@media (min-width: 768px) {
-  .portfolio-info-main { padding-inline-start: var(--content-padding-mobile); }
-  .portfolio-info-regular > .portfolio-player .player-track { padding-inline-end: calc(var(--portfolio-column-width) - var(--portfolio-reading-width)); }
-  .portfolio-info-regular > .portfolio-player .player-track-time > * { justify-self: end; }
 }

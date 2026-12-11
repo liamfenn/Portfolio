@@ -23,11 +23,21 @@ for (const engine of [chromium, webkit]) {
         const bio = document.querySelector("#portfolio-work .portfolio-bio").getBoundingClientRect();
         const feed = document.querySelector(".feed-projects").getBoundingClientRect();
         const cards = document.querySelectorAll(".homepage-card");
-        return { width: feed.width, bio: bio.width, identity: document.querySelector(".header-fill").getBoundingClientRect().right - header.left, introGap: bio.top - header.bottom, feedGap: feed.top - bio.bottom,
+        const frame = document.querySelector('.portfolio-v4'), edge = getComputedStyle(frame, '::before');
+        const contacts = document.querySelector('#portfolio-work .homepage-contact').getBoundingClientRect();
+        const footer = document.querySelector('#portfolio-work .portfolio-footer-row').getBoundingClientRect();
+        return { inset: bio.left - header.left, contactsLeft: contacts.left - header.left, contactsRight: header.right - contacts.right,
+          footerLeft: footer.left - header.left, footerRight: header.right - footer.right,
+          hairline: edge.content === 'none' ? 0 : parseFloat(edge.width), hairlineHeight: parseFloat(edge.height), frameHeight: frame.getBoundingClientRect().height,
+          width: feed.width, bio: bio.width, identity: document.querySelector(".header-fill").getBoundingClientRect().right - header.left, introGap: bio.top - header.bottom, feedGap: feed.top - bio.bottom,
           tileGap: cards[1].getBoundingClientRect().top - cards[0].getBoundingClientRect().bottom, overflow: document.documentElement.scrollWidth > innerWidth };
       });
       assert.equal(geometry.width, width === 1440 ? 640 : width);
-      assert.ok(Math.abs(geometry.bio - (width === 1440 ? geometry.identity : width - 24)) < 1);
+      assert.equal(geometry.inset, width === 1440 ? 12 : 0);
+      assert.deepEqual([geometry.contactsLeft, geometry.contactsRight, geometry.footerLeft, geometry.footerRight], width === 1440 ? [12,12,12,12] : [0,0,0,0]);
+      assert.equal(geometry.hairline, width === 1440 ? .5 : 0);
+      if (width === 1440) assert.ok(Math.abs(geometry.hairlineHeight - geometry.frameHeight) < 1);
+      assert.ok(Math.abs(geometry.bio - (width === 1440 ? geometry.identity - 12 : width - 24)) < 1);
       assert.equal(geometry.introGap, width === 1440 ? 44 : 32);
       assert.equal(geometry.feedGap, width === 1440 ? 44 : 32);
       assert.equal(geometry.tileGap, width === 1440 ? 8 : 4);
@@ -78,7 +88,7 @@ for (const engine of [chromium, webkit]) {
       assert.equal(listening.copyGap, listening.collectionGap);
       assert.equal(listening.afterCollections, true);
       const widths = () => page.locator("#portfolio-info").evaluate(node => [".portfolio-bio", ".portfolio-collections"].map(selector => node.querySelector(selector).getBoundingClientRect().width));
-      assert.ok((await widths()).every(value => Math.abs(value - (width === 1440 ? geometry.bio - 12 : width - 24)) < 1));
+      assert.ok((await widths()).every(value => Math.abs(value - (width === 1440 ? geometry.bio : width - 24)) < 1));
       assert.equal(await page.locator("#portfolio-work footer, #portfolio-info footer").count(), 1);
       assert.equal(await page.locator(".portfolio-player.is-collection").count(), 1);
       assert.equal(await page.locator(".portfolio-player .player-brand").count(), 1);
@@ -91,8 +101,9 @@ for (const engine of [chromium, webkit]) {
         await toggle.click();
         assert.deepEqual(await widths(), [628, 628]);
         await toggle.click();
-        assert.ok((await widths()).every(value => Math.abs(value - (geometry.bio - 12)) < 1));
+        assert.ok((await widths()).every(value => Math.abs(value - geometry.bio) < 1));
         const lines = page.getByRole("button", { name: "Show hairlines on all pages", exact: true });
+        assert.equal(await lines.getAttribute("aria-pressed"), "true");
         assert.equal(await page.locator(".portfolio-v4").evaluate(node => getComputedStyle(node, "::before").width), "0.5px");
         await lines.click();
         assert.equal(await page.locator(".portfolio-v4").evaluate(node => getComputedStyle(node, "::before").width), "0.5px");
@@ -104,7 +115,7 @@ for (const engine of [chromium, webkit]) {
         const agents = page.getByRole("button", { name: "Match Agents width to other pages", exact: true });
         await agents.click();
         await page.waitForFunction(() => document.querySelector('.portfolio-header').getBoundingClientRect().width === 640);
-        assert.ok(Math.abs(await page.locator(".agent-document").evaluate(node => node.getBoundingClientRect().width) - geometry.bio) < 1);
+        assert.ok(Math.abs(await page.locator(".agent-document").evaluate(node => node.getBoundingClientRect().width) - (geometry.bio + 12)) < 1);
         await toggle.click();
         assert.equal(await page.locator(".agent-document").evaluate(node => node.getBoundingClientRect().width), 640);
         await toggle.click();

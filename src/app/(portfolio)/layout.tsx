@@ -36,7 +36,7 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
       <PortfolioContent work={<>
         <header className="portfolio-intro portfolio-reading"><h1 className="sr-only">Liam Fennell — Product Designer</h1><HomepageBio /></header>
         <ProjectFeed />
-        <div className="portfolio-endmatter portfolio-reading"><ContactLinks /></div>
+        <div className="portfolio-endmatter"><ContactLinks /></div>
         <PortfolioPlayer />
         <PortfolioFooter />
       </>} info={<PortfolioInfoLayout content={<>

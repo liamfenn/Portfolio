@@ -5,6 +5,14 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Default hairlines and complete-frame margin audit (2026-12-11)**
+- Audited the full Work (756:14536) and Info (757:14590) Figma frames, covering intro, collections, contacts, player and footer rather than only the linked paragraph.
+- Enabled desktop hairlines by default on Work, Info and Agents, including server/no-JavaScript rendering. Added a derived hairline layer above page fills and below the header so both edges remain visible over the full page height; native alpha media retains its higher layer.
+- Applied the 12px leading reading inset to both Work/Info and kept their right edge tied to the header identity field. Desktop text tabs now use the reference's 10px shared panel-padding role. The local Oracle metrics produce a 145.7px reserved reading gutter versus Figma's 147px; keeping the measured gutter preserves exact alignment with the live tabs. Mobile retains its existing tab padding and 12px page gutters.
+- Contacts and regular footer rows use 12px insets on both sides. Regular players span the 640px frame and place their trailing clocks 12px from its right edge on both pages, removing the earlier Info-specific reading-column reservation. Media remains full width.
+- Agents keeps its 700px frame, with 12px row insets and the existing 12px/6px number-to-content gaps. The Info-only compact-listening experiment remains scoped to Info.
+- Validation: 131 unit tests, TypeScript, touched-file lint and production build pass. Chrome/WebKit verify complete Work/Info margins, full-height 0.5px hairlines, Agents padding/actions, responsive navigation and no-JavaScript defaults. Light/dark full-frame measurements confirm every 12px inset and the 640px player widths. Screenshots reviewed for both pages; actual transparent decoding, header layering and mobile codec fallbacks still pass.
+
 **Info reference and scoped listening experiment (2026-12-11)**
 - Used Figma 756:14525’s Info child (757:14589) for the default inset-content layout, contacts, original Spotify strip and regular footer. Its desktop strip clock aligns with the reading column; desktop hairlines now default to Info and Agents.
 - Added Debug → Info listening: Original / Compact, shown only on Info and defaulting to Original. Compact enables the new collection-style player and blurb and removes only Info’s footer. It works on desktop/mobile, persists across tabs and resets on reload.

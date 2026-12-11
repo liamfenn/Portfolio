@@ -35,7 +35,7 @@ const ExperimentsContext = createContext<Experiments>({
   compactTabSpacing: true, setCompactTabSpacing: () => {},
   fullWidthContent: false, setFullWidthContent: () => {},
   agentsMatchLayout: false, setAgentsMatchLayout: () => {},
-  pageHairlines: false, setPageHairlines: () => {},
+  pageHairlines: true, setPageHairlines: () => {},
   infoListeningLayout: false, setInfoListeningLayout: () => {},
   paletteLabOpen: false, setPaletteLabOpen: () => {},
   skeletonPreviewEnabled: false, setSkeletonPreviewEnabled: () => {},
@@ -49,7 +49,7 @@ export function PortfolioExperiments({ children }: { children: ReactNode }) {
   const [compactTabSpacing, setCompactTabSpacing] = useState(true);
   const [fullWidthContent, setFullWidthContent] = useState(false);
   const [agentsMatchLayout, setAgentsMatchLayout] = useState(false);
-  const [pageHairlines, setPageHairlines] = useState(false);
+  const [pageHairlines, setPageHairlines] = useState(true);
   const [infoListeningLayout, setInfoListeningLayout] = useState(false);
   const [paletteLabOpen, setPaletteLabOpen] = useState(false);
   const [skeletonPreviewEnabled, setSkeletonPreviewEnabled] = useState(false);

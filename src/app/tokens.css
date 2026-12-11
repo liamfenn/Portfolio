@@ -163,7 +163,7 @@ body {
 :root {
   --portfolio-column-width: 640px;
   --portfolio-agents-column-width: 700px;
-  --header-tabs-width: calc(8ch + var(--portfolio-control-size) + var(--page-frame) * 4 + var(--portfolio-mobile-feed-gap) * 2);
+  --header-tabs-width: calc(8ch + var(--portfolio-control-size) + var(--portfolio-panel-padding) * 4 + var(--portfolio-mobile-feed-gap) * 2);
   --portfolio-navigation-space: calc(var(--header-tabs-width) + var(--portfolio-mobile-feed-gap));
   --type-mono-optical-scale: .94;
   --portfolio-section-gap: 44px;
@@ -180,6 +180,7 @@ body {
   --portfolio-icon-size: 16px;
   --portfolio-hit-size: 44px;
   --portfolio-header-layer: 20;
+  --portfolio-hairline-layer: calc(var(--portfolio-header-layer) - 1);
   --portfolio-alpha-media-layer: calc(var(--portfolio-header-layer) + 1);
   --portfolio-control-gap: 3px;
   --portfolio-tab-gap: var(--page-frame);
