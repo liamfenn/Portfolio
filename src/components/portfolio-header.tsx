@@ -1,5 +1,6 @@
 "use client";
 
+import { usePortfolioExperiments } from "@/components/portfolio-experiments";
 import { PortfolioAvatar } from "@/components/portfolio-avatar";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -21,10 +22,13 @@ function ProjectDetail({ text, className, href }: { text: string; className: str
 }
 
 export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
+  const { fullWidthBar } = usePortfolioExperiments();
   const agent = tab === "md";
+  const [agentScrolled, setAgentScrolled] = useState(false);
   const [feedProject, setFeedProject] = useState<ProjectPreview | null>(null);
   const header = useRef<HTMLElement>(null);
   const overImages = tab === "work" && feedProject !== null;
+  const collapsed = !fullWidthBar && (agent ? agentScrolled : overImages);
 
   useEffect(() => {
     const bar = header.current;
@@ -34,9 +38,10 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
     let frame: number | null = null;
     const update = () => {
       frame = null;
+      setAgentScrolled(agent && window.scrollY > 0);
       const line = bar.getBoundingClientRect().bottom;
       let project = null;
-      if (tab === "work" && feed.getBoundingClientRect().bottom > line) {
+      if (!agent && feed.getBoundingClientRect().bottom > line) {
         // Keep the previous label across small gaps, but clear it over the collections.
         for (const item of items) {
           if (item.getBoundingClientRect().top > line) break;
@@ -58,9 +63,11 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
       window.removeEventListener("resize", schedule);
       if (frame !== null) cancelAnimationFrame(frame);
     };
-  }, [tab]);
+  }, [agent]);
 
-  return <nav ref={header} aria-label="Portfolio" data-agent-page={agent || undefined} className={`portfolio-header${overImages ? " is-over-images" : ""}`}>
+  return <nav ref={header} aria-label="Portfolio" data-agent-page={agent || undefined}
+    data-collapsed={collapsed || undefined}
+    className={`portfolio-header${overImages ? " is-over-images" : ""}`}>
     <span className="header-fill" aria-hidden="true" />
     {agent ? (
       <Link className="header-home hover-surface" href="/" scroll={false} aria-label="Home">

@@ -5,6 +5,11 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Desktop header collapse (2026-12-12)**
+- Restored the centered 48px reduction with the existing header easing and duration. On Home, the bar stays 640px through the intro, narrows to 592px when the first project touches it and expands over the collections. On Agents, it narrows on scroll and returns to full width at the top. The reader and media remain 640px wide and mobile keeps the 12px gutters.
+- Added the desktop Full-width bar debug toggle. It preserves the company/date handoff, follows navigation between pages and resets on reload. Both pointer-transparent hairlines now paint above the header and media. Retina screenshots in Chrome and WebKit show continuous half-pixel lines on Home and Agents.
+- The navigation check now covers the pixel before the grid, the contact point, scrolling back, collections and the scrolled Agents return link.
+
 **Home and Agents (2026-12-12)**
 - Implemented the Home and selected agent frames (761:14870 and 761:14780). Both desktop pages and their headers use the same 640px frame. The bot opens Agents and the entire portrait and filename field links home. The selected bot uses the secondary fill. Removed text tabs, page swiping, global arrow navigation and the width, tab spacing and Info listening experiments.
 - Retired Info and redirected old links to Home. Home shares the profile and approach wording with the full agent reader and keeps the contact prompt. The references paragraph and five Cosmos links follow the fourth project in the existing eleven-project feed. All five covers match the Figma files. Retained the approved counts and shared type and gray roles.

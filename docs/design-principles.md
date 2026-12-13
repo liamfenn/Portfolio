@@ -33,7 +33,7 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
 
 Home and Agents share a centered 640px desktop frame with side hairlines. The intro and references start 12px inside the frame and end at the right edge of the name field. Collection rows, contacts, footer rows and desktop agent rows have 12px insets on both sides. The Spotify strip spans the frame with a 12px trailing inset. Mobile keeps full-bleed media and 12px reading gutters. Section gaps are 44px on desktop and 32px on mobile. Media gaps are 8px and 4px respectively.
 
-The resting header has a portrait, a gray identity field and a square bot link separated from the identity by 4px. Over media, the header becomes a company/date bar while the portrait and bot fade, shrink and blur away. On `/agents`, the bot takes the gray fill and the entire portrait and `liam.md` field links home. Use explicit links for navigation. Page content exits over 90ms and enters over 180ms with no overlap.
+The resting header has a portrait, a gray identity field and a square bot link separated from the identity by 4px. On desktop the bar narrows by 24px per side when project media reaches it or the Agents page scrolls. Mobile keeps its gutters. Over media, the header becomes a company/date bar while the portrait and bot fade, shrink and blur away. On `/agents`, the bot takes the gray fill and the entire portrait and `liam.md` field links home. Use explicit links for navigation. Page content exits over 90ms and enters over 180ms with no overlap.
 
 The older frame/grid rules below apply to secondary pages and retained v3 components.
 

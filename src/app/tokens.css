@@ -179,8 +179,8 @@ body {
   --portfolio-icon-size: 16px;
   --portfolio-hit-size: 44px;
   --portfolio-header-layer: 20;
-  --portfolio-hairline-layer: calc(var(--portfolio-header-layer) - 1);
   --portfolio-alpha-media-layer: calc(var(--portfolio-header-layer) + 1);
+  --portfolio-hairline-layer: calc(var(--portfolio-alpha-media-layer) + 1);
   --portfolio-control-gap: 3px;
   --portfolio-project-title-gap: var(--content-padding-mobile);
   --portfolio-tab-duration: var(--project-layout-duration);

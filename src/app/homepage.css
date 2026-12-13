@@ -42,6 +42,10 @@
   position: fixed; top: calc(var(--viewport-safe-top) + var(--portfolio-top)); left: 0; right: 0;
   z-index: var(--portfolio-header-layer); width: calc(100% - var(--content-padding-mobile) * 2); max-width: var(--portfolio-column-width); height: var(--portfolio-control-size); margin-inline: auto; pointer-events: none; background: var(--bg-fill);
 }
+@media (min-width: 768px) {
+  .portfolio-header { transition: max-width var(--header-transition); }
+  .portfolio-header[data-collapsed] { max-width: calc(var(--portfolio-column-width) - var(--header-narrow-inset)); }
+}
 .portfolio-header > :not(.header-fill) { pointer-events: auto; }
 .header-fill { position: relative; grid-column: 1; grid-row: 1; width: calc(100% - var(--portfolio-control-size)); height: 100%; margin-left: var(--portfolio-control-size); background: var(--bg-secondary-fill); pointer-events: none; transition: width var(--header-transition), margin-left var(--header-transition), background var(--header-transition); }
 .portfolio-header.is-over-images { background: transparent; }
