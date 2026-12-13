@@ -1,6 +1,16 @@
 const systems = "I thrive on working in tight, simple systems that make ideas easier to explore.";
 const mobile = "I’m especially drawn to mobile, where constraints force simplicity and leave room for novel interaction patterns to emerge.";
 
+export type PortfolioBioPart = { text: string; href?: string };
+
+export const PORTFOLIO_INTRO_PARTS: PortfolioBioPart[] = [
+  { text: "I’m a minimalist, most inspired by " },
+  { text: "John Pawson", href: "https://www.johnpawson.com/" },
+  { text: " and " },
+  { text: "Naoto Fukasawa", href: "https://naotofukasawa.com/" },
+  { text: `. ${systems} ${mobile}` },
+];
+
 export const PORTFOLIO_PROFILE = {
   name: "Liam Fennell",
   title: "Staff Product Designer",
@@ -13,7 +23,7 @@ export const PORTFOLIO_PROFILE = {
   timezone: "America/New_York",
   website: "https://www.fennell.cv",
   email: "info@fennell.cv",
-  intro: `I’m a minimalist. ${systems} ${mobile}`,
+  intro: PORTFOLIO_INTRO_PARTS.map(part => part.text).join(""),
   approach: [
     `My approach to design is rooted in minimalism. A lot can be done with very little. ${mobile}`,
     `${systems} Often, a useful pattern emerges while I’m working on a feature, and I look for ways to carry it into the rest of the product. Each addition should make the system clearer and the next idea easier to try.`,
@@ -23,8 +33,6 @@ export const PORTFOLIO_PROFILE = {
   previous: { company: "OpenPurpose", url: "https://s.engineering", projects: [{ name: "Bird", url: "https://bird.com/" }, { name: "Plasticity", url: "https://plasticity.xyz/" }] },
   practice: { name: "Milk Tooth", url: "https://milktooth.studio", description: "A small creative practice and idea incubator.", availability: "Not open for new business." },
 };
-
-export type PortfolioBioPart = { text: string; href?: string };
 
 /** One linked paragraph feeds Home, the agent reader and machine exports. */
 export function portfolioBioParts(profile = PORTFOLIO_PROFILE): PortfolioBioPart[] {

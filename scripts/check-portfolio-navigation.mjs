@@ -66,7 +66,12 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await surface(bot), "rgb(255, 255, 255)");
       assert.equal(await surface(nav.locator(".header-fill")), "rgb(246, 248, 250)");
       assert.equal(geometry.bio, mobile ? width - 24 : 592);
-      assert.match(await page.locator(".portfolio-bio p").nth(1).innerText(), /^I’m a minimalist\..*novel interaction patterns to emerge\.$/);
+      const intro = page.locator(".portfolio-bio p").nth(1);
+      assert.match(await intro.innerText(), /^I’m a minimalist, most inspired by John Pawson and Naoto Fukasawa\..*novel interaction patterns to emerge\.$/);
+      assert.deepEqual(await intro.locator("a").evaluateAll(links => links.map(a => [a.innerText, a.href, a.target, a.rel])), [
+        ["John Pawson", "https://www.johnpawson.com/", "_blank", "noreferrer"],
+        ["Naoto Fukasawa", "https://naotofukasawa.com/", "_blank", "noreferrer"],
+      ]);
       assert.equal(await page.locator(".homepage-card").count(), 11);
       assert.equal(await page.locator(".feed-projects > *").count(), 11);
       assert.equal(await page.locator(".portfolio-feed + .portfolio-inspiration + .portfolio-endmatter").count(), 1);

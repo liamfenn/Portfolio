@@ -5,6 +5,10 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Linked design influences (2026-12-12)**
+- Updated Home from Figma 761:15013 with links to John Pawson and Naoto Fukasawa. Kept the requested “to emerge” ending. Both bio paragraphs use the same link styling and behavior, and the profile JSON intro comes from the linked text.
+- Verified the desktop and mobile rendering in WebKit with JavaScript disabled, including both official URLs and text parity with the profile export. Added browser assertions for the links and copy. All 130 unit tests, TypeScript, touched-file lint and production build passed.
+
 **Mobile Safari top edge (2026-12-12)**
 - Reproduced the solid white cutoff on Agents in iPhone 18 Pro Simulator Safari (iOS 27.2). The Home link’s transparent tap area extended 8px above the visible bar and reached the top center of the viewport. Mobile header targets now start with the visible bar and extend downward to keep their 44px height. The 5px top offset and desktop layout stay unchanged.
 - Confirmed native blur on the intro, project media and Agents across scroll positions and navigation in Simulator Safari. Physical hardware remains unverified. Added Chromium and WebKit checks for hit geometry and the clear top edge. All 130 unit tests, TypeScript, touched-file lint, navigation checks and production build passed.

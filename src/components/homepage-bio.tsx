@@ -3,7 +3,7 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { InspectableText } from "@/components/design-inspector";
-import { PORTFOLIO_PROFILE, portfolioBioParts } from "@/lib/portfolio-profile";
+import { PORTFOLIO_INTRO_PARTS, PORTFOLIO_PROFILE, portfolioBioParts, type PortfolioBioPart } from "@/lib/portfolio-profile";
 
 export function InlineBioExpansion({ word, children }: { word: string; children?: string }) {
   const [expanded, setExpanded] = useState(false);
@@ -41,15 +41,15 @@ function BioLink({ href, children }: { href: string; children: ReactNode }) {
   </a>;
 }
 
-function BioRoleParagraph() {
-  return <p><InspectableText>{portfolioBioParts().map((part, index) => part.href
+function BioParagraph({ parts }: { parts: PortfolioBioPart[] }) {
+  return <p><InspectableText>{parts.map((part, index) => part.href
     ? <BioLink key={index} href={part.href}>{part.text}</BioLink> : part.text)}</InspectableText></p>;
 }
 
 export function HomepageBio() {
   return <div className="portfolio-bio text-bodySerif">
-    <BioRoleParagraph />
-    <p><InspectableText>{PORTFOLIO_PROFILE.intro}</InspectableText></p>
+    <BioParagraph parts={portfolioBioParts()} />
+    <BioParagraph parts={PORTFOLIO_INTRO_PARTS} />
     <p><InspectableText>Questions? <BioLink href={`mailto:${PORTFOLIO_PROFILE.email}`}>Get in touch</BioLink></InspectableText></p>
   </div>;
 }
