@@ -181,7 +181,7 @@ body {
   --portfolio-header-layer: 20;
   --portfolio-alpha-media-layer: calc(var(--portfolio-header-layer) + 1);
   --portfolio-hairline-layer: calc(var(--portfolio-alpha-media-layer) + 1);
-  --portfolio-control-gap: 3px;
+  --portfolio-control-gap: 4px;
   --portfolio-project-title-gap: var(--content-padding-mobile);
   --portfolio-tab-duration: var(--project-layout-duration);
   --portfolio-tab-ease: cubic-bezier(var(--project-layout-ease));
