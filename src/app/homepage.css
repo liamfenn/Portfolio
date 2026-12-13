@@ -82,8 +82,9 @@
   color: var(--text-primary); --inspect-color-token: text-primary;
 }
 .header-name, .header-project { grid-area: 1 / 1; justify-self: start; }
-.header-name { opacity: calc(1 - var(--header-controls-out)); }
-.header-project { height: 100%; opacity: max(0, var(--header-morph) * 2 - 1); }
+/* Overlap the labels: back-to-back fades leave the bar blank for a frame where the curve is fastest. */
+.header-name { opacity: var(--header-identity); filter: blur(calc(var(--header-pop-blur) * var(--header-morph))); }
+.header-project { height: 100%; opacity: var(--header-morph); filter: blur(calc(var(--header-pop-blur) * var(--header-identity))); }
 .header-home .header-label { right: var(--content-padding-mobile); }
 .header-company[href] { pointer-events: auto; position: relative; display: flex; align-items: center; height: 100%; }
 .header-company[href]::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }

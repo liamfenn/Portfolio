@@ -128,7 +128,7 @@ for (const engine of [chromium, webkit]) {
     assert.ok(returnFrames.some(frame => frame.avatar > 0 && frame.avatar < 1), "Portrait fades back in");
     assert.ok(returnFrames.every(frame => frame.avatar === frame.bot), "Controls stay in sync throughout the reversal");
     assert.ok(returnFrames.every(frame => !frame.avatar || frame.gap >= 0), "Portrait clears the label during reversals");
-    assert.ok(returnFrames.every(frame => !frame.name || !frame.project), "Name and company never double-print");
+    assert.ok(returnFrames.every(frame => Math.abs(frame.name + frame.project - 1) < .02), "Name and company crossfade without a blank frame");
     assert.ok(returnFrames.every(frame => Math.abs(frame.inset - 10) < .1), "Label stays anchored to the fill");
     assert.equal(returnFrames.at(-1).name, 1);
     assert.equal(returnFrames.at(-1).project, 0);
