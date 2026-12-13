@@ -5,6 +5,15 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**42 designer quotes (2026-12-13)**
+- Added 18 quotes from new sources:
+  - Rams: his 1976 "Design by Vitsœ" speech
+  - Pawson: his "Minimalism" (2004) and "Light" (2009) essays on johnpawson.com
+  - Morrison: "Immaculate Conception" (1996) and "The Unimportance of Form" (1991)
+  - More lines from the Fukasawa, Hara and Anastassiades interviews already cited
+- Kuramata stays at three; no further verbatim lines in his own words turned up.
+- `designer-quotes.ts` now groups quotes by designer, and `interleaveQuotes` deals them one per designer per round. That keeps consecutive loads changing designer as the set grows, and the existing unit test enforces it. Quotes without a published year still show just the name.
+
 **Quote placement toggle (2026-12-13)**
 - Added a "Quote: Separate / Under work" inspector toggle (Figma 772:16167). Under work drops the gap after the last project so the quote shares the card's fill, with 32px above the text and 12px on the other sides. The section gap to the contacts is unchanged. It's a `data-quote-under-work` attribute on `.portfolio-panels`. The 32px is a new token, `--portfolio-quote-lead`, aliased to `--portfolio-mobile-section-gap`, because no existing token has the role of space above a caption. Checked both states at desktop and mobile in Chrome and WebKit.
 
