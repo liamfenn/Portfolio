@@ -22,7 +22,7 @@ for (const engine of [chromium, webkit]) {
       await page.waitForTimeout(300);
       const nav = page.getByRole("navigation", { name: "Portfolio" });
       assert.equal(await nav.locator("a[href]").count(), 1, "At rest only the bot links");
-      assert.equal(await page.locator("#portfolio-work .portfolio-bio p").count(), 3);
+      assert.equal(await page.locator("#portfolio-work .portfolio-bio p").count(), 1, "The intro is one text block");
       assert.equal(await page.locator("#portfolio-work").getByRole("link", { name: "Get in touch", exact: true }).getAttribute("href"), "mailto:info@fennell.cv");
       assert.equal(await page.locator(".feed-project-heading, .homepage-card details, .portfolio-agent-entry").count(), 0);
       const geometry = await page.evaluate(() => {
@@ -68,9 +68,9 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await surface(bot), "rgb(255, 255, 255)");
       assert.equal(await surface(nav.locator(".header-fill")), "rgb(246, 248, 250)");
       assert.equal(geometry.bio, mobile ? width - 24 : 592);
-      const intro = page.locator(".portfolio-bio p").nth(1);
-      assert.match(await intro.innerText(), /^I’m a minimalist, most inspired by John Pawson and Naoto Fukasawa\..*novel interaction patterns to emerge\.$/);
-      assert.deepEqual(await intro.locator("a").evaluateAll(links => links.map(a => [a.innerText, a.href, a.target, a.rel])), [
+      const intro = page.locator(".portfolio-bio p");
+      assert.match((await intro.innerText()).split("\n\n")[1], /^I’m a minimalist, most inspired by John Pawson and Naoto Fukasawa\..*novel interaction patterns to emerge\.$/);
+      assert.deepEqual(await intro.locator('a[href*="pawson"], a[href*="fukasawa"]').evaluateAll(links => links.map(a => [a.innerText, a.href, a.target, a.rel])), [
         ["John Pawson", "https://www.johnpawson.com/", "_blank", "noreferrer"],
         ["Naoto Fukasawa", "https://naotofukasawa.com/", "_blank", "noreferrer"],
       ]);
@@ -119,9 +119,10 @@ for (const engine of [chromium, webkit]) {
         const rows = [...document.querySelectorAll(".portfolio-collections a")].map(node => node.getBoundingClientRect());
         const copy = box(".portfolio-inspiration p"), intro = box(".portfolio-bio");
         const contacts = box(".homepage-contact"), player = box(".portfolio-player"), footer = box(".portfolio-footer-row");
-        const paragraphs = [...document.querySelectorAll(".portfolio-bio p")].map(node => node.getBoundingClientRect());
+        const range = document.createRange(); range.selectNodeContents(document.querySelector(".portfolio-bio p"));
+        const lines = [...new Set([...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.top)))].sort((a, b) => a - b);
         return {
-          intro: [paragraphs[1].top - paragraphs[0].bottom, paragraphs[2].top - paragraphs[1].bottom],
+          intro: lines.slice(1).map((top, index) => top - lines[index]),
           copyInsets: [copy.left + parseFloat(getComputedStyle(document.querySelector(".portfolio-inspiration p")).paddingLeft) - intro.left,
             copy.right - parseFloat(getComputedStyle(document.querySelector(".portfolio-inspiration p")).paddingRight) - intro.right],
           projectGaps: cards.slice(1).map((card, index) => card.top - cards[index].bottom),
@@ -133,7 +134,10 @@ for (const engine of [chromium, webkit]) {
           player: player.width,
         };
       });
-      assert.deepEqual(metrics.intro, [16, mobile ? 18 : 20]);
+      // Blank lines separate the intro's parts, so every step is one or two lines of body leading.
+      const leading = mobile ? 18 : 20;
+      assert.ok(metrics.intro.every(step => step === leading || step === leading * 2), JSON.stringify(metrics.intro));
+      assert.equal(metrics.intro.filter(step => step === leading * 2).length, 2);
       assert.deepEqual(metrics.copyInsets, [0, 0]);
       assert.deepEqual(metrics.projectGaps, Array(10).fill(mobile ? 4 : 8));
       // Collection rows touch and stripe the first, third and fifth rows by default.

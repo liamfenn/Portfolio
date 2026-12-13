@@ -5,6 +5,9 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Intro as one text block (2026-12-12)**
+- The Home intro (bio, approach, "Questions? Get in touch") is now one `<p>`, with blank lines (`<br><br>`) between its parts, so every gap is exactly one line of body leading (20px desktop, 18px mobile). This replaces the 16px paragraph gap and 20px line gap. The tradeoff: `text-wrap` now balances one block, not each part on its own. The old v3 `check-project-card-overlay` script still expects separate paragraphs, but it already checked copy that's gone.
+
 **Agents line number spacing (2026-12-12)**
 - Mobile now uses the same 12px gap between line numbers and content as desktop, replacing the 6px mobile gap. The number column starts 12px from the hairline on desktop (row padding) and from the screen edge on mobile (document padding). Removed `--agent-row-mobile-gutter` and `--agent-row-mobile-number-gap`. The numbers already used `--text-muted` (#777, 53% white in dark), so their color did not change. The agent reader check now asserts the inset and gap at both widths.
 

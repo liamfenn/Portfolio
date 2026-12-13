@@ -7,8 +7,6 @@
 }
 .portfolio-v4 .portfolio-intro { margin: 0; padding: 0; }
 .portfolio-v4 .portfolio-bio { width: 100%; max-width: none; text-wrap: wrap; }
-.portfolio-v4 .portfolio-bio p + p { margin-top: var(--portfolio-paragraph-gap); }
-.portfolio-v4 .portfolio-bio p:last-child { margin-top: var(--type-body-leading); }
 .portfolio-inspiration, .portfolio-v4 .homepage-contact { margin-top: var(--portfolio-section-gap); }
 .portfolio-v4 .homepage-contact, .portfolio-v4 .portfolio-socials { display: flex; flex-direction: column; gap: var(--project-info-gap); }
 .portfolio-v4 .homepage-contact a { width: 50%; }

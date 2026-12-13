@@ -41,15 +41,17 @@ function BioLink({ href, children }: { href: string; children: ReactNode }) {
   </a>;
 }
 
-function BioParagraph({ parts }: { parts: PortfolioBioPart[] }) {
-  return <p><InspectableText>{parts.map((part, index) => part.href
-    ? <BioLink key={index} href={part.href}>{part.text}</BioLink> : part.text)}</InspectableText></p>;
+function bioText(parts: PortfolioBioPart[]) {
+  return parts.map((part, index) => part.href ? <BioLink key={index} href={part.href}>{part.text}</BioLink> : part.text);
 }
 
 export function HomepageBio() {
+  // One text block: blank lines separate the parts, so every gap is exactly one line of body leading.
   return <div className="portfolio-bio text-bodySerif">
-    <BioParagraph parts={portfolioBioParts()} />
-    <BioParagraph parts={PORTFOLIO_INTRO_PARTS} />
-    <p><InspectableText>Questions? <BioLink href={`mailto:${PORTFOLIO_PROFILE.email}`}>Get in touch</BioLink></InspectableText></p>
+    <p><InspectableText>
+      {bioText(portfolioBioParts())}<br /><br />
+      {bioText(PORTFOLIO_INTRO_PARTS)}<br /><br />
+      Questions? <BioLink href={`mailto:${PORTFOLIO_PROFILE.email}`}>Get in touch</BioLink>
+    </InspectableText></p>
   </div>;
 }
