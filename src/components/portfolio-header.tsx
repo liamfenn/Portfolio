@@ -12,13 +12,13 @@ import { PROJECTS } from "@/lib/portfolio-projects";
 import { useColorScramble } from "@/hooks/use-color-scramble";
 import { FILTER_SCRAMBLE } from "@/lib/text-scramble";
 
-function ProjectDetail({ text, className, href, glitch = Boolean(href) }: { text: string; className: string; href?: string; glitch?: boolean }) {
+function ProjectDetail({ text, className, href, link = Boolean(href), glitch = Boolean(href) }: { text: string; className: string; href?: string; link?: boolean; glitch?: boolean }) {
   const reducedMotion = useReducedMotion();
   const { ref } = useColorScramble({
     ...FILTER_SCRAMBLE, text, ignore: [], playOnMount: false, speed: reducedMotion ? 0 : FILTER_SCRAMBLE.speed,
   });
   const content = <InspectableText text={text}><span className="sr-only">{text}</span><span ref={ref} data-hover-glitch-text={glitch ? "" : undefined} aria-hidden="true">{text}</span></InspectableText>;
-  return href ? <a className={className} href={href} target="_blank" rel="noreferrer">{content}</a> : <span className={className}>{content}</span>;
+  return link ? <a className={className} href={href} target={href && "_blank"} rel={href && "noreferrer"}>{content}</a> : <span className={className}>{content}</span>;
 }
 
 export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
@@ -29,6 +29,7 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
   const feedProject = display.project;
   const header = useRef<HTMLElement>(null);
   const overImages = !agent && display.active;
+  const company = overImages ? feedProject : null;
   // Agents keeps its resting bar; only project media condenses it.
   const collapsed = !fullWidthBar && overImages;
 
@@ -77,11 +78,8 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
       <PortfolioAvatar agent={false} />
     </button>
     <div className="header-label text-bodySerif">
-      {/* One persistent label, so flipping pages scrambles between the human and machine names. */}
-      <span className="header-name" aria-hidden={overImages}><ProjectDetail text={agent ? "liam.md" : "Liam Fennell"} className="header-identity" /></span>
-      {!agent && <span className="header-project" inert={!overImages} aria-hidden={!overImages}>
-        {feedProject && <ProjectDetail text={feedProject.company} className="header-company" href={feedProject.companyHref} />}
-      </span>}
+      {/* One persistent label scrambles between the name, liam.md and each company. It stays an anchor and gains its href over media, so React never remounts it mid-scramble. */}
+      <ProjectDetail text={agent ? "liam.md" : company?.company ?? "Liam Fennell"} className="header-identity" href={company?.companyHref} link />
     </div>
     {/* The bot flips between the two pages, so its name says where it goes. */}
     <Link className="header-bot hover-surface" data-tab="md" href={agent ? "/" : "/agents"} scroll={false} aria-label={agent ? "Home" : "Agents"}

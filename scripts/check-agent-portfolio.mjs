@@ -53,7 +53,7 @@ for (const engine of [chromium, webkit]) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
       const nav = page.getByRole("navigation", { name: "Portfolio" });
-      assert.equal(await nav.locator("a").count(), 1, "Only the bot links; liam.md is a label");
+      assert.equal(await nav.locator("a[href]").count(), 1, "Only the bot links; liam.md is a label");
       assert.equal(await nav.locator(".header-bot[data-selected]").count(), 1);
       assert.equal(await page.locator(".header-identity .sr-only").innerText(), "liam.md");
       const style = await page.locator(".header-label").evaluate(node => ({ font: getComputedStyle(node).fontFamily }));

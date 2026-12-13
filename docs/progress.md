@@ -5,6 +5,9 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Name glitches into the company (2026-12-12)**
+- During the Home morph, “Liam Fennell” now scrambles in palette color into the company name, and back on reversal, instead of crossfading two stacked labels. A single persistent anchor holds the name, `liam.md` and each company, and gains its `href` only over media, so React never remounts it mid-scramble. This replaced the 1px label blur and `--header-label-blur`. Chromium and WebKit showed colored scramble frames in both directions, full opacity throughout, and a company link only while the company is shown.
+
 **Static Agents header (2026-12-12)**
 - Agents no longer narrows or condenses its header on scroll. It keeps the portrait, the gray `liam.md` field and the selected bot, so the bot is always available to flip back home. Removed the header Copy action, since agents read `/llms-full.txt` directly. The hidden in-document Copy .md stays, with the Safari `ClipboardItem` fix. Only Home over project media uses the condensed bar again, so `is-condensed` and `data-agent-page` were folded back into `is-over-images` and removed.
 

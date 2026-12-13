@@ -107,7 +107,7 @@ for (const engine of [chromium, webkit]) {
     const returnFrames = await page.evaluate(async () => {
       const bar = document.querySelector(".portfolio-header");
       const avatar = bar.querySelector(".header-avatar"), bot = bar.querySelector(".header-bot"), label = bar.querySelector(".header-label");
-      const name = bar.querySelector(".header-name"), company = bar.querySelector(".header-project");
+      const identity = bar.querySelector(".header-identity"), shown = identity.querySelector("[aria-hidden='true']");
       const date = bar.querySelector(".header-period"), fill = bar.querySelector(".header-fill");
       const boundary = document.querySelector(".homepage-card").getBoundingClientRect().top + scrollY - bar.getBoundingClientRect().bottom;
       const opacity = node => Number(getComputedStyle(node).opacity);
@@ -118,7 +118,7 @@ for (const engine of [chromium, webkit]) {
         while (performance.now() - start < duration) {
           await new Promise(requestAnimationFrame);
           const left = label.getBoundingClientRect().left;
-          frames.push({ avatar: opacity(avatar), bot: opacity(bot), name: opacity(name), project: opacity(company), date: opacity(date),
+          frames.push({ avatar: opacity(avatar), bot: opacity(bot), identity: opacity(identity), text: shown.textContent, colored: !!shown.querySelector("span[style]"), date: opacity(date),
             gap: left - avatar.getBoundingClientRect().right, inset: left - fill.getBoundingClientRect().left });
         }
       }
@@ -128,14 +128,16 @@ for (const engine of [chromium, webkit]) {
     assert.ok(returnFrames.some(frame => frame.avatar > 0 && frame.avatar < 1), "Portrait fades back in");
     assert.ok(returnFrames.every(frame => frame.avatar === frame.bot), "Controls stay in sync throughout the reversal");
     assert.ok(returnFrames.every(frame => !frame.avatar || frame.gap >= 0), "Portrait clears the label during reversals");
-    assert.ok(returnFrames.every(frame => Math.abs(frame.name + frame.project - 1) < .02), "Name and company crossfade without a blank frame");
+    // One label scrambles between the name and the company instead of crossfading two.
+    assert.ok(returnFrames.every(frame => frame.identity === 1 && frame.text.trim()), "The label never fades or blanks");
+    assert.ok(returnFrames.some(frame => frame.colored), "The label color-glitches between the name and the company");
     assert.ok(returnFrames.every(frame => Math.abs(frame.inset - 10) < .1), "Label stays anchored to the fill");
-    assert.equal(returnFrames.at(-1).name, 1);
-    assert.equal(returnFrames.at(-1).project, 0);
+    await page.waitForFunction(() => document.querySelector(".header-identity [aria-hidden='true']").textContent === "Liam Fennell");
+    assert.equal(await page.locator(".header-identity").getAttribute("href"), null, "The name is not a link");
     samples = await pop();
     assert.deepEqual(samples[0], samples[1], "Bot and avatar share every re-entry property and timing");
     assert.equal(samples[1].opacity, "1");
-    assert.equal(await page.locator(".header-name .sr-only").innerText(), "Liam Fennell");
+    assert.equal(await page.locator(".header-identity .sr-only").innerText(), "Liam Fennell");
 
     const alphaResults = await checkAlphaCards(page, engine.name(), "desktop");
     await page.setViewportSize({ width: 393, height: 852 });

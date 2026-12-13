@@ -21,7 +21,7 @@ for (const engine of [chromium, webkit]) {
       const settle = () => page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
       await page.waitForTimeout(300);
       const nav = page.getByRole("navigation", { name: "Portfolio" });
-      assert.equal(await nav.locator("a").count(), 1);
+      assert.equal(await nav.locator("a[href]").count(), 1, "At rest only the bot links");
       assert.equal(await page.locator("#portfolio-work .portfolio-bio p").count(), 3);
       assert.equal(await page.locator("#portfolio-work").getByRole("link", { name: "Get in touch", exact: true }).getAttribute("href"), "mailto:info@fennell.cv");
       assert.equal(await page.locator(".feed-project-heading, .homepage-card details, .portfolio-agent-entry").count(), 0);
@@ -81,7 +81,7 @@ for (const engine of [chromium, webkit]) {
         if (!mobile) return;
         const edge = await nav.evaluate(bar => {
           const bounds = bar.getBoundingClientRect();
-          const controls = [...bar.querySelectorAll(".header-avatar, .header-bot, .header-company[href], .header-copy")]
+          const controls = [...bar.querySelectorAll(".header-avatar, .header-bot, .header-identity[href]")]
             .filter(node => !node.closest("[inert]") && node.checkVisibility({ visibilityProperty: true }));
           return controls.map(node => {
             const box = node.getBoundingClientRect();
@@ -167,7 +167,7 @@ for (const engine of [chromium, webkit]) {
       await nav.locator(".header-fill").evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)));
       assert.equal(await surface(nav.locator(".header-fill")), "rgb(246, 248, 250)");
       assert.equal(await page.locator(".header-identity .sr-only").innerText(), "liam.md");
-      assert.equal(await nav.locator(".header-label a").count(), 0, "liam.md is a label, not a link");
+      assert.equal(await nav.locator(".header-label a[href]").count(), 0, "liam.md is a label, not a link");
       assert.equal((await page.locator(".agent-document").boundingBox()).width, mobile ? width : 640);
       assert.equal((await nav.boundingBox()).width, metrics.player);
       await shot("reader");

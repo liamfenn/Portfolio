@@ -94,12 +94,9 @@
   display: grid; align-items: center; white-space: nowrap; pointer-events: none;
   color: var(--text-primary); --inspect-color-token: text-primary;
 }
-.header-name, .header-project { grid-area: 1 / 1; justify-self: start; }
-/* Overlap the labels: back-to-back fades leave the bar blank for a frame where the curve is fastest. */
-.header-name { opacity: var(--header-identity); filter: blur(calc(var(--header-label-blur) * var(--header-morph))); }
-.header-project { height: 100%; opacity: var(--header-morph); filter: blur(calc(var(--header-label-blur) * var(--header-identity))); }
-.header-company[href] { pointer-events: auto; position: relative; display: flex; align-items: center; height: 100%; }
-.header-company[href]::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
+.header-identity { justify-self: start; }
+.header-identity[href] { pointer-events: auto; position: relative; display: flex; align-items: center; height: 100%; }
+.header-identity[href]::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
 .header-bot { position: relative; grid-column: 2; grid-row: 1; width: var(--portfolio-control-size); height: var(--portfolio-control-size); background: var(--bg-fill); }
 .header-bot[data-selected] { background: var(--bg-secondary-fill); }
 .header-bot::before { inset-inline-start: calc(-1 * var(--portfolio-tab-gap)); width: var(--portfolio-hit-size); }
@@ -169,7 +166,7 @@
   .portfolio-v4 { max-width: none; padding: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)) 0 var(--portfolio-mobile-bottom); }
   .portfolio-inspiration { --portfolio-control-size: var(--portfolio-control-mobile-size); }
   /* Safari samples the top 4px, including transparent hit areas. Extend the 44px targets down from the bar. */
-  .portfolio-header :is(.header-avatar, .header-bot, .header-company[href])::before { inset-block: 0 auto; height: var(--portfolio-hit-size); }
+  .portfolio-header :is(.header-avatar, .header-bot, .header-identity[href])::before { inset-block: 0 auto; height: var(--portfolio-hit-size); }
   .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); max-width: none; top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }
   .portfolio-player { --portfolio-control-size: var(--portfolio-control-mobile-size); --player-track-gap: var(--player-track-mobile-gap); width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
   .portfolio-feed { margin-top: var(--portfolio-mobile-section-gap); }
