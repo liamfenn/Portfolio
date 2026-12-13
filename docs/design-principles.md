@@ -44,7 +44,7 @@ The older frame/grid rules below apply to secondary pages and retained v3 compon
 - **Alignment is deliberate.** Menus line up with what they extend: the sort options with the current sort
   text, the grid options with the label's right edge. Measure alignment; don't eyeball it.
 
-The agent reader is a textual adaptation of the current portfolio. Keep its biography, approach, collections and project facts sourced from the same data as Home and the machine exports. Its numbered rows use the same logical-line rhythm at every breakpoint; mobile tightens the gutter rather than dropping numbers or adding project-only vertical spacing.
+The agent reader is a textual adaptation of the current portfolio. Keep its biography, approach, collections and project facts sourced from the same data as Home and the machine exports. Its numbered rows use the same logical-line rhythm at every breakpoint; the muted number column starts 12px from the hairline (or screen edge on mobile) and sits 12px before the content at every width, without project-only vertical spacing.
 
 ## Interaction
 

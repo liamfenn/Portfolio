@@ -78,12 +78,17 @@ for (const engine of [chromium, webkit]) {
           numberColor: getComputedStyle(node.querySelector(".agent-row-number")).color,
           numberGap: parseFloat(getComputedStyle(node.querySelector(".agent-row-number")).paddingInlineEnd),
           rowPadding: getComputedStyle(node.querySelector(".agent-row")).paddingInlineStart,
+          numberInset: node.querySelector(".agent-row-number").getBoundingClientRect().left - node.querySelector(".agent-document").getBoundingClientRect().left,
+          contentGap: node.querySelector(".agent-row-content").getBoundingClientRect().left - (node.querySelector(".agent-row-number").getBoundingClientRect().right - parseFloat(getComputedStyle(node.querySelector(".agent-row-number")).paddingInlineEnd)),
           heights: summaries.map(summary => summary.getBoundingClientRect().height),
           gaps: summaries.slice(1).filter(summary => summary.parentElement.previousElementSibling?.matches(".agent-project")).map(summary => summary.getBoundingClientRect().top - summary.parentElement.previousElementSibling.getBoundingClientRect().bottom) };
       });
       assert.equal(rows.numbers, "block");
       assert.equal(rows.numberColor, "rgb(119, 119, 119)", "Line numbers use the tertiary text color");
-      assert.equal(rows.numberGap, width === 1440 ? 12 : 6);
+      // The number column starts 12px from the hairline or screen edge and sits 12px before the content at every width.
+      assert.equal(rows.numberGap, 12);
+      assert.equal(rows.numberInset, 12);
+      assert.equal(rows.contentGap, 12);
       assert.equal(rows.rowPadding, width === 1440 ? "12px" : "0px");
       assert.ok(rows.heights.every(height => Math.abs(height - rows.leading) < .5), JSON.stringify(rows));
       assert.ok(rows.gaps.every(gap => Math.abs(gap) < .5), "Projects keep the same one-line rhythm on desktop and mobile");
