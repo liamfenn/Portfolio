@@ -10,6 +10,7 @@ import type { PortfolioTab } from "@/lib/portfolio-navigation";
 import type { ProjectPreview } from "@/lib/project-previews";
 import { PROJECTS } from "@/lib/portfolio-projects";
 import { useColorScramble } from "@/hooks/use-color-scramble";
+import { copyPortfolioMarkdown } from "@/components/agent-document-actions";
 import { FILTER_SCRAMBLE } from "@/lib/text-scramble";
 
 function ProjectDetail({ text, className, href, glitch = Boolean(href) }: { text: string; className: string; href?: string; glitch?: boolean }) {
@@ -21,6 +22,24 @@ function ProjectDetail({ text, className, href, glitch = Boolean(href) }: { text
   return href ? <a className={className} href={href} target="_blank" rel="noreferrer">{content}</a> : <span className={className}>{content}</span>;
 }
 
+// Long enough to read "Copied" after its scramble settles.
+const COPY_STATUS_HOLD = 2000;
+
+function HeaderCopy({ active }: { active: boolean }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  useEffect(() => {
+    if (status === "idle") return;
+    const timer = window.setTimeout(() => setStatus("idle"), COPY_STATUS_HOLD);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+  return <>
+    <button type="button" className="header-copy" data-hover-glitch inert={!active} onClick={async () => setStatus(await copyPortfolioMarkdown() ? "copied" : "failed")}>
+      <ProjectDetail text={status === "copied" ? "Copied" : status === "failed" ? "Copy failed" : "Copy .md"} className="header-project-period" glitch />
+    </button>
+    <span className="sr-only" role="status" aria-live="polite">{status === "copied" ? "Markdown copied" : status === "failed" ? "Couldn’t copy. Use the raw Markdown file." : ""}</span>
+  </>;
+}
+
 export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
   const { fullWidthBar } = usePortfolioExperiments();
   const agent = tab === "md";
@@ -30,7 +49,9 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
   const feedProject = display.project;
   const header = useRef<HTMLElement>(null);
   const overImages = !agent && display.active;
-  const collapsed = !fullWidthBar && (agent ? agentScrolled : overImages);
+  // Agents uses the same condensed bar on scroll that Home uses over project media.
+  const condensed = agent ? agentScrolled : overImages;
+  const collapsed = !fullWidthBar && condensed;
 
   useEffect(() => {
     const bar = header.current;
@@ -72,7 +93,7 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
 
   return <nav ref={header} aria-label="Portfolio" data-agent-page={agent || undefined}
     data-collapsed={collapsed || undefined}
-    className={`portfolio-header${overImages ? " is-over-images" : ""}`}>
+    className={`portfolio-header${condensed ? " is-condensed" : ""}${overImages ? " is-over-images" : ""}`}>
     <span className="header-fill" aria-hidden="true" />
     {agent ? (
       <Link className="header-home hover-surface" href="/" scroll={false} aria-label="Home">
@@ -91,12 +112,12 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
       </div>
     </>}
     <Link className="header-bot hover-surface" data-tab="md" href="/agents" scroll={false} aria-label="Agents"
-      aria-current={agent ? "page" : undefined} inert={overImages} aria-hidden={overImages}
+      aria-current={agent ? "page" : undefined} inert={condensed} aria-hidden={condensed}
       onNavigate={() => { if (agent) window.scrollTo({ top: 0, behavior: "instant" }); }}>
       <PortfolioAvatar agent active={agent} />
     </Link>
-    <div className="header-period text-bodySans" aria-hidden={!overImages}>
-      {feedProject && <ProjectDetail text={`${feedProject.quarter ? `Q${feedProject.quarter} ` : ""}${String(feedProject.year).slice(-2)}`} className="header-project-period" />}
+    <div className="header-period text-bodySans" aria-hidden={agent ? undefined : !overImages}>
+      {agent ? <HeaderCopy active={condensed} /> : feedProject && <ProjectDetail text={`${feedProject.quarter ? `Q${feedProject.quarter} ` : ""}${String(feedProject.year).slice(-2)}`} className="header-project-period" />}
     </div>
   </nav>;
 }

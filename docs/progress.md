@@ -5,6 +5,11 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Agents scroll state (2026-12-12)**
+- Applied Figma 767:15649. When Agents scrolls, the header uses the condensed bar from Home: it narrows to 592px, the portrait and bot fade, `liam.md` slides to the 10px inset over the translucent blurred fill, and **Copy .md** fades in where Home shows the date. The button copies the full Markdown, scrambles to “Copied” for two seconds and announces the result. Home and Agents now share the `is-condensed` class. `is-over-images` stays as the Home-only marker.
+- The design's 72% white with 4px blur maps to the existing `--header-translucent-fill` (94%) and `--header-translucent-blur` (2px), so Agents matches Home. Change the tokens if Home should also be more see-through.
+- Copying now uses a pending `ClipboardItem`. Safari rejected `writeText` after the awaited fetch, which also affected the hidden in-document Copy .md. Verified the copy, the reversal and the 10px/12px insets in Chromium and WebKit at 1440px and 393px.
+
 **Striped collections toggle (2026-12-12)**
 - Added a Collections debug toggle for the inspiration layout in Figma 767:15581. In this layout the rows run the full width of the frame with no gaps and the secondary fill on rows two and four. The copy keeps 10px/12px padding and the 18px gap below the paragraph. Inset remains the default. The design's #f7f8fa fill maps to `--bg-secondary-fill` (#f6f8fa). The frame's attire and interiors counts are swapped, so the corrected December 10 counts stay.
 - Striped hit areas match the 32px rows (28px on mobile) to avoid overlapping targets. Chromium and WebKit measurements at 1440px and 393px matched the frame.

@@ -79,8 +79,8 @@ for (const engine of [chromium, webkit]) {
         if (!mobile) return;
         const edge = await nav.evaluate(bar => {
           const bounds = bar.getBoundingClientRect();
-          const controls = [...bar.querySelectorAll(".header-avatar, .header-home, .header-bot, .header-company[href]")]
-            .filter(node => !node.closest("[inert]"));
+          const controls = [...bar.querySelectorAll(".header-avatar, .header-home, .header-bot, .header-company[href], .header-copy")]
+            .filter(node => !node.closest("[inert]") && node.checkVisibility({ visibilityProperty: true }));
           return controls.map(node => {
             const box = node.getBoundingClientRect();
             const target = getComputedStyle(node, "::before");
@@ -180,7 +180,19 @@ for (const engine of [chromium, webkit]) {
       await page.waitForTimeout(300);
       assert.equal(new URL(page.url()).pathname, "/agents");
       await checkBar(250, true);
-      assert.equal(await bot.getAttribute("aria-current"), "page");
+      // Scrolled Agents condenses like Home over media: controls hide and Copy .md takes the date slot.
+      const condensed = await nav.evaluate(async bar => {
+        // The action fades in only after the bar settles.
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        await Promise.all(bar.getAnimations({ subtree: true }).map(animation => animation.finished));
+        const box = bar.getBoundingClientRect(), copy = bar.querySelector(".header-copy").getBoundingClientRect();
+        const opacity = selector => getComputedStyle(bar.querySelector(selector)).opacity;
+        return { avatar: opacity(".header-avatar"), bot: opacity(".header-bot"), copy: opacity(".header-period"),
+          label: bar.querySelector(".header-label").getBoundingClientRect().left - box.left, copyInset: box.right - copy.right };
+      });
+      assert.deepEqual({ ...condensed, label: Math.round(condensed.label), copyInset: Math.round(condensed.copyInset) }, { avatar: "0", bot: "0", copy: "1", label: 10, copyInset: 12 });
+      assert.equal(await nav.getByRole("link", { name: "Agents" }).count(), 0);
+      assert.ok(await nav.getByRole("button", { name: "Copy .md" }).isVisible());
       assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
       await checkMobileEdge();
       await shot("reader-collapsed");
