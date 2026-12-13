@@ -37,5 +37,12 @@ export function useColorScramble(props: UseScrambleProps) {
     inputRef.current = document.createElement("span");
     return () => { inputRef.current = null; };
   }, [inputRef]);
+  const shown = useRef(text);
+  useLayoutEffect(() => {
+    const element = ref.current, previous = shown.current;
+    shown.current = text;
+    // React commits the new text a frame before use-scramble draws, so restore the old text until the scramble takes over.
+    if (element && props.speed !== 0 && previous !== text && element.textContent === text) element.textContent = previous;
+  }, [text, props.speed]);
   return { ref, replay };
 }
