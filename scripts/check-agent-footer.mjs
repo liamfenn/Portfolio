@@ -43,7 +43,7 @@ for (const engine of [chromium, webkit]) {
 
       const type = await page.evaluate(() => {
         const mono = getComputedStyle(document.querySelector(".agent-document"));
-        const sans = getComputedStyle(document.querySelector(".portfolio-collections"));
+        const sans = getComputedStyle(document.querySelector(".player-track"));
         const serif = getComputedStyle(document.querySelector("#portfolio-work .portfolio-bio"));
         const context = document.createElement("canvas").getContext("2d");
         const xHeight = style => { context.font = `400 ${parseFloat(style.fontSize) * 10}px ${style.fontFamily}`; return context.measureText("x").actualBoundingBoxAscent / 10; };

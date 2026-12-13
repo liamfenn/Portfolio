@@ -7,8 +7,6 @@ export type BotColorMode = "original" | "inverted" | "background";
 
 export type PageTransitionMode = "surface" | "slide";
 
-export type CollectionsLayout = "striped" | "plain" | "filled";
-
 type Experiments = {
   pageTransitionMode: PageTransitionMode;
   setPageTransitionMode: Dispatch<SetStateAction<PageTransitionMode>>;
@@ -18,8 +16,6 @@ type Experiments = {
   setFullWidthBar: Dispatch<SetStateAction<boolean>>;
   pageHairlines: boolean;
   setPageHairlines: Dispatch<SetStateAction<boolean>>;
-  collectionsLayout: CollectionsLayout;
-  setCollectionsLayout: Dispatch<SetStateAction<CollectionsLayout>>;
   paletteLabOpen: boolean;
   setPaletteLabOpen: Dispatch<SetStateAction<boolean>>;
   skeletonPreviewEnabled: boolean;
@@ -32,7 +28,6 @@ const ExperimentsContext = createContext<Experiments>({
   botColorMode: "inverted", setBotColorMode: () => {},
   fullWidthBar: false, setFullWidthBar: () => {},
   pageHairlines: true, setPageHairlines: () => {},
-  collectionsLayout: "striped", setCollectionsLayout: () => {},
   paletteLabOpen: false, setPaletteLabOpen: () => {},
   skeletonPreviewEnabled: false, setSkeletonPreviewEnabled: () => {},
   safariEdgeTestEnabled: false, setSafariEdgeTestEnabled: () => {},
@@ -44,11 +39,10 @@ export function PortfolioExperiments({ children }: { children: ReactNode }) {
   const [botColorMode, setBotColorMode] = useState<BotColorMode>("inverted");
   const [fullWidthBar, setFullWidthBar] = useState(false);
   const [pageHairlines, setPageHairlines] = useState(true);
-  const [collectionsLayout, setCollectionsLayout] = useState<CollectionsLayout>("striped");
   const [paletteLabOpen, setPaletteLabOpen] = useState(false);
   const [skeletonPreviewEnabled, setSkeletonPreviewEnabled] = useState(false);
   const [safariEdgeTestEnabled, setSafariEdgeTestEnabled] = useState(false);
-  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, fullWidthBar, setFullWidthBar, pageHairlines, setPageHairlines, collectionsLayout, setCollectionsLayout, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
+  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, fullWidthBar, setFullWidthBar, pageHairlines, setPageHairlines, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
     {children}
   </ExperimentsContext.Provider>;
 }

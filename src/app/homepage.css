@@ -7,29 +7,17 @@
 }
 .portfolio-v4 .portfolio-intro { margin: 0; padding: 0; }
 .portfolio-v4 .portfolio-bio { width: 100%; max-width: none; text-wrap: wrap; }
-.portfolio-inspiration, .portfolio-v4 .homepage-contact { margin-top: var(--portfolio-section-gap); }
+.portfolio-v4 .portfolio-quote, .portfolio-v4 .homepage-contact { margin-top: var(--portfolio-section-gap); }
 .portfolio-v4 .homepage-contact, .portfolio-v4 .portfolio-socials { display: flex; flex-direction: column; gap: var(--project-info-gap); }
 .portfolio-v4 .homepage-contact a { width: 50%; }
 .portfolio-v4 .portfolio-socials a { color: var(--text-secondary); --inspect-color-token: text-secondary; }
 .portfolio-endmatter { padding-inline: var(--content-padding-mobile); }
-.portfolio-inspiration { display: flex; flex-direction: column; gap: var(--portfolio-collection-gap); }
-.portfolio-inspiration > p { margin: 0; color: var(--text-secondary); --inspect-color-token: text-secondary; }
-/* Rows touch (767:15581), so they can't each hold a 44px target without overlapping; hits match the row. */
-.portfolio-collections { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.portfolio-collections a { position: relative; display: flex; align-items: center; min-height: var(--portfolio-control-size); }
-.portfolio-collections a::before { content: ""; position: absolute; inset: 0; }
-.portfolio-collection-image { position: relative; flex: none; width: var(--portfolio-control-size); height: var(--portfolio-control-size); }
-.portfolio-collection-image img { object-fit: cover; }
-.portfolio-collection-copy { display: flex; align-items: center; align-self: stretch; flex: 1; min-width: 0; gap: var(--player-track-mobile-gap); padding-inline: var(--portfolio-panel-padding) var(--content-padding-mobile); }
-.portfolio-collection-title { flex: 1; color: var(--text-primary); --inspect-color-token: text-primary; }
-.portfolio-collection-count { color: var(--text-muted); --inspect-color-token: text-muted; }
-/* Stripes fill the first, third and fifth rows. The debug variants drop the fill or give it to every row. */
-.portfolio-collections li:nth-child(odd) .portfolio-collection-copy { background: var(--bg-secondary-fill); }
-[data-collections-layout="plain"] .portfolio-collections li .portfolio-collection-copy { background: none; }
-[data-collections-layout="filled"] .portfolio-collections li .portfolio-collection-copy { background: var(--bg-secondary-fill); }
+/* A designer quote (770:15840) sits where the collections were; the fill spans the frame and the text keeps the 12px reading inset. */
+.portfolio-quote { margin: 0; padding: var(--content-padding-mobile); background: var(--bg-secondary-fill); color: var(--text-secondary); --inspect-color-token: text-secondary; }
+.portfolio-quote blockquote, .portfolio-quote p { margin: 0; }
 @media (max-width: 767px) {
-  /* Mobile rows follow the 12px reading gutters instead of the full-bleed media. */
-  .portfolio-collections { padding-inline: var(--content-padding-mobile); }
+  /* Mobile keeps the block inside the 12px gutters, like the other filled rows. */
+  .portfolio-quote { margin-inline: var(--content-padding-mobile); }
 }
 .portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-section-gap); padding: 0 var(--content-padding-mobile); }
 .portfolio-v4 .footer-office-name { font: inherit; letter-spacing: inherit; }
@@ -162,14 +150,13 @@
 
 @media (max-width: 767px) {
   .portfolio-v4 { max-width: none; padding: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)) 0 var(--portfolio-mobile-bottom); }
-  .portfolio-inspiration { --portfolio-control-size: var(--portfolio-control-mobile-size); }
   /* Safari samples the top 4px, including transparent hit areas. Extend the 44px targets down from the bar. */
   .portfolio-header :is(.header-avatar, .header-bot, .header-identity[href])::before { inset-block: 0 auto; height: var(--portfolio-hit-size); }
   .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); max-width: none; top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }
   .portfolio-player { --portfolio-control-size: var(--portfolio-control-mobile-size); --player-track-gap: var(--player-track-mobile-gap); width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
   .portfolio-feed { margin-top: var(--portfolio-mobile-section-gap); }
   .feed-projects { gap: var(--portfolio-mobile-feed-gap); }
-  .portfolio-inspiration, .portfolio-v4 .homepage-contact { margin-top: var(--portfolio-mobile-section-gap); }
+  .portfolio-v4 .portfolio-quote, .portfolio-v4 .homepage-contact { margin-top: var(--portfolio-mobile-section-gap); }
   .portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-mobile-section-gap); padding: 0 var(--content-padding-mobile); }
 }
 @media (prefers-reduced-motion: reduce) {

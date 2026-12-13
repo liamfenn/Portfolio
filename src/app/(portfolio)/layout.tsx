@@ -4,10 +4,10 @@ import { PortfolioContent } from "@/components/portfolio-content";
 import { SharedPortfolioPlayer as PortfolioPlayer } from "@/components/portfolio-player";
 import { PortfolioLiveData } from "@/components/portfolio-live-data";
 import { HomepageBio } from "@/components/homepage-bio";
-import { PortfolioCollections } from "@/components/portfolio-collections";
+import { DesignerQuote } from "@/components/designer-quote";
 import { ProjectFeed } from "@/components/project-feed";
 import { AgentPortfolio } from "@/components/agent-portfolio";
-import { CONTACT_LINKS, PORTFOLIO_PROFILE } from "@/lib/portfolio-profile";
+import { CONTACT_LINKS } from "@/lib/portfolio-profile";
 import type { ReactNode } from "react";
 import { DesignInspector, InspectableText } from "@/components/design-inspector";
 
@@ -28,10 +28,7 @@ export default function PortfolioLayout({ children }: { children: ReactNode }) {
       <PortfolioContent work={<>
         <header className="portfolio-intro portfolio-reading"><h1 className="sr-only">Liam Fennell — Product Designer</h1><HomepageBio /></header>
         <ProjectFeed />
-        <section className="portfolio-inspiration" aria-label="Inspiration">
-          <p className="portfolio-reading text-bodySerif"><InspectableText>{PORTFOLIO_PROFILE.references}</InspectableText></p>
-          <PortfolioCollections />
-        </section>
+        <DesignerQuote />
         <div className="portfolio-endmatter"><ContactLinks /></div>
         <PortfolioPlayer />
         <PortfolioFooter />

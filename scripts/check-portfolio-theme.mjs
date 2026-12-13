@@ -49,7 +49,7 @@ for (const engine of [chromium, webkit]) {
       assert.equal(portrait.left, 0);
       assert.equal(portrait.gap, portrait.expectedGap);
       assert.equal(await page.locator(".header-identity .sr-only").innerText(), "liam.md");
-      assert.equal(await page.locator(".agent-row-number").first().evaluate(node => getComputedStyle(node).color), await page.locator(".portfolio-collection-count").first().evaluate(node => getComputedStyle(node).color), "Line numbers retain the tertiary color in dark mode");
+      assert.equal(await page.locator(".agent-row-number").first().evaluate(node => getComputedStyle(node).color), await page.evaluate(() => { const probe = document.body.appendChild(Object.assign(document.createElement("span"), { style: "color: var(--text-muted)" })); const color = getComputedStyle(probe).color; probe.remove(); return color; }), "Line numbers retain the tertiary color in dark mode");
       assert.equal(await nav.locator(".header-bot").getAttribute("data-selected"), "true");
       assert.notEqual(await nav.locator(".header-bot").evaluate(node => getComputedStyle(node).backgroundColor), await background());
       await page.screenshot({ path: `/tmp/portfolio-dark-agents-${engine.name()}-${width}.png` });

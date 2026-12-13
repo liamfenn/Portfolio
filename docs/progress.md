@@ -5,6 +5,12 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Intro with references and a rotating designer quote (2026-12-12)**
+- Home follows Figma 770:16109 and 770:15840. The intro drops the Pawson and Fukasawa links and "to emerge", and absorbs the references paragraph, with gfx, objects, interiors and interface as inline Cosmos links. Attire is left out of Home, as in the design, but stays in the agent reader and exports. "often :" keeps its space before the colon on purpose.
+- The inspiration section (references paragraph and striped collections list) is replaced by a quote block: secondary fill and 12px padding, spanning the frame on desktop and inset 12px on mobile, 44px/32px from the feed and contacts. `src/lib/designer-quotes.ts` holds one quote each from Rams, Pawson, Fukasawa, Hara, Kuramata, Morrison and Anastassiades, each with the page it was checked against. Each page load advances to the next quote (stored in `localStorage`; a first visit starts at random). The pick happens through `useSyncExternalStore`, so the server and no-JS render show the first quote and hydration swaps in this load's pick without a mismatch.
+- Sourcing: Pawson's line matches Architizer's quote but no source dates it, so 2021 is kept from the design and unverified. Rams has no year because Vitsœ dates the principles only to the late 1970s. Kuramata's line is a translated excerpt from *Katei Gaho* (March 1987), as quoted by Meer.
+- Removed `PortfolioCollections`, its CSS, `--portfolio-collection-gap` and the Collections debug toggle. The agent reader keeps its references and collection list.
+
 **Agents muted color matches Home (2026-12-12)**
 - Agents now uses `--text-muted` only where Home mutes the same element: line numbers, collection counts, the track time and progress track, the Spotify link (Home mutes the Spotify logo), the listening state and the Tools/With/Files labels (Home mutes the project view's Team and Tech headings). Markdown syntax (`#`, brackets, `-`, `>`, `---`, EOF), the `+`/`−` toggles, project dates (secondary in the Home header), the ID row and the copy status now use the secondary body color. The agent reader check asserts that syntax matches the body color.
 

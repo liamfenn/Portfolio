@@ -1,15 +1,10 @@
 const systems = "I thrive on working in tight, simple systems that make ideas easier to explore.";
-const mobile = "I’m especially drawn to mobile, where constraints force simplicity and leave room for novel interaction patterns to emerge.";
+const mobile = "I’m especially drawn to mobile, where constraints force simplicity and leave room for novel interaction patterns.";
+const collector = "I believe good work starts with good references. I’m a serial collector of things that inspire me.";
 
 export type PortfolioBioPart = { text: string; href?: string };
 
-export const PORTFOLIO_INTRO_PARTS: PortfolioBioPart[] = [
-  { text: "I’m a minimalist, most inspired by " },
-  { text: "John Pawson", href: "https://www.johnpawson.com/" },
-  { text: " and " },
-  { text: "Naoto Fukasawa", href: "https://naotofukasawa.com/" },
-  { text: `. ${systems} ${mobile}` },
-];
+export const PORTFOLIO_INTRO_PARTS: PortfolioBioPart[] = [{ text: `I’m a minimalist. ${systems} ${mobile}` }];
 
 export const PORTFOLIO_PROFILE = {
   name: "Liam Fennell",
@@ -29,7 +24,7 @@ export const PORTFOLIO_PROFILE = {
     `${systems} Often, a useful pattern emerges while I’m working on a feature, and I look for ways to carry it into the rest of the product. Each addition should make the system clearer and the next idea easier to try.`,
   ],
   listening: "A little of what’s been in rotation lately.",
-  references: "I believe good work starts with good references. I’m a serial collector of things that inspire me. Below are a few collections I return to often.",
+  references: `${collector} Below are a few collections I return to often.`,
   previous: { company: "OpenPurpose", url: "https://s.engineering", projects: [{ name: "Bird", url: "https://bird.com/" }, { name: "Plasticity", url: "https://plasticity.xyz/" }] },
   practice: { name: "Milk Tooth", url: "https://milktooth.studio", description: "A small creative practice and idea incubator.", availability: "Not open for new business." },
 };
@@ -57,8 +52,17 @@ export const CONTACT_LINKS = [
 
 export const COSMOS_COLLECTIONS = [
   { title: "gfx", count: "252", image: "/images/cosmos/gfx.png" },
-  { title: "attire", count: "235", image: "/images/cosmos/attire.png" },
+  { title: "attire", count: "235", image: "/images/cosmos/attire.png", inIntro: false },
   { title: "objects", count: "167", image: "/images/cosmos/objects.png" },
   { title: "interiors", count: "1.1k", image: "/images/cosmos/interiors.png", href: "https://www.cosmos.so/notliam/interiors1" },
   { title: "interface", count: "409", image: "/images/cosmos/interface.png" },
 ].map(collection => ({ ...collection, href: collection.href ?? `https://cosmos.so/notliam/${collection.title}` }));
+
+/** Home folds the collections into the intro as inline links (770:16109); attire stays in the agent reader and exports. */
+export const PORTFOLIO_REFERENCE_PARTS: PortfolioBioPart[] = [
+  { text: `${collector} A few collections I return to often : ` },
+  ...COSMOS_COLLECTIONS.filter(collection => collection.inIntro !== false).flatMap((collection, index) => [
+    ...(index ? [{ text: ", " }] : []), { text: collection.title, href: collection.href },
+  ]),
+  { text: "." },
+];

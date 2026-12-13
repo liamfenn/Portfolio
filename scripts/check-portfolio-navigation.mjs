@@ -69,14 +69,14 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await surface(nav.locator(".header-fill")), "rgb(246, 248, 250)");
       assert.equal(geometry.bio, mobile ? width - 24 : 592);
       const intro = page.locator(".portfolio-bio p");
-      assert.match((await intro.innerText()).split("\n\n")[1], /^I’m a minimalist, most inspired by John Pawson and Naoto Fukasawa\..*novel interaction patterns to emerge\.$/);
-      assert.deepEqual(await intro.locator('a[href*="pawson"], a[href*="fukasawa"]').evaluateAll(links => links.map(a => [a.innerText, a.href, a.target, a.rel])), [
-        ["John Pawson", "https://www.johnpawson.com/", "_blank", "noreferrer"],
-        ["Naoto Fukasawa", "https://naotofukasawa.com/", "_blank", "noreferrer"],
-      ]);
+      const introParts = (await intro.innerText()).split("\n\n");
+      assert.match(introParts[1], /^I’m a minimalist\. I thrive on .*novel interaction patterns\.$/);
+      assert.equal(introParts[2], "I believe good work starts with good references. I’m a serial collector of things that inspire me. A few collections I return to often : gfx, objects, interiors, interface.");
+      assert.deepEqual(await intro.locator('a[href*="cosmos.so"]').evaluateAll(links => links.map(a => [a.innerText, new URL(a.href).pathname, a.target, a.rel])),
+        [["gfx", "gfx"], ["objects", "objects"], ["interiors", "interiors1"], ["interface", "interface"]].map(([name, path]) => [name, "/notliam/" + path, "_blank", "noreferrer"]));
       assert.equal(await page.locator(".homepage-card").count(), 11);
       assert.equal(await page.locator(".feed-projects > *").count(), 11);
-      assert.equal(await page.locator(".portfolio-feed + .portfolio-inspiration + .portfolio-endmatter").count(), 1);
+      assert.equal(await page.locator(".portfolio-feed + .portfolio-quote + .portfolio-endmatter").count(), 1);
       const checkMobileEdge = async () => {
         if (!mobile) return;
         const edge = await nav.evaluate(bar => {
@@ -110,46 +110,39 @@ for (const engine of [chromium, webkit]) {
       await checkMobileEdge();
       await shot("work-collapsed");
       await checkBar(gridStart - 1, false);
-      const inspiration = page.locator(".portfolio-inspiration");
-      await inspiration.scrollIntoViewIfNeeded();
-      await inspiration.locator("img").evaluateAll(images => Promise.all(images.map(image => image.decode())));
+      const quote = page.locator(".portfolio-quote");
+      await quote.scrollIntoViewIfNeeded();
       const metrics = await page.evaluate(() => {
         const box = selector => document.querySelector(selector).getBoundingClientRect();
         const cards = [...document.querySelectorAll(".homepage-card")].map(node => node.getBoundingClientRect());
-        const rows = [...document.querySelectorAll(".portfolio-collections a")].map(node => node.getBoundingClientRect());
-        const copy = box(".portfolio-inspiration p"), intro = box(".portfolio-bio");
+        const quote = box(".portfolio-quote"), quoteText = box(".portfolio-quote p"), intro = box(".portfolio-bio");
         const contacts = box(".homepage-contact"), player = box(".portfolio-player"), footer = box(".portfolio-footer-row");
         const range = document.createRange(); range.selectNodeContents(document.querySelector(".portfolio-bio p"));
         const lines = [...new Set([...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.top)))].sort((a, b) => a - b);
         return {
           intro: lines.slice(1).map((top, index) => top - lines[index]),
-          copyInsets: [copy.left + parseFloat(getComputedStyle(document.querySelector(".portfolio-inspiration p")).paddingLeft) - intro.left,
-            copy.right - parseFloat(getComputedStyle(document.querySelector(".portfolio-inspiration p")).paddingRight) - intro.right],
+          quoteText: [quoteText.left - quote.left, quote.right - quoteText.right, quoteText.top - quote.top, quote.bottom - quoteText.bottom],
+          quoteFill: getComputedStyle(document.querySelector(".portfolio-quote")).backgroundColor,
           projectGaps: cards.slice(1).map((card, index) => card.top - cards[index].bottom),
-          collection: [rows[0].top - copy.bottom, ...rows.slice(1).map((row, index) => row.top - rows[index].bottom)],
-          covers: [...document.querySelectorAll(".portfolio-collection-image img")].map(img => [img.width, img.height]),
-          insets: [rows[0].left - cards[0].left, cards[0].right - rows[0].right],
-          fills: [...document.querySelectorAll(".portfolio-collection-copy")].map(node => getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)"),
-          end: [copy.top - cards.at(-1).bottom, contacts.top - rows.at(-1).bottom, player.top - contacts.bottom, footer.top - player.bottom],
+          insets: [quote.left - cards[0].left, cards[0].right - quote.right],
+          end: [quote.top - cards.at(-1).bottom, contacts.top - quote.bottom, player.top - contacts.bottom, footer.top - player.bottom],
           player: player.width,
         };
       });
       // Blank lines separate the intro's parts, so every step is one or two lines of body leading.
       const leading = mobile ? 18 : 20;
       assert.ok(metrics.intro.every(step => step === leading || step === leading * 2), JSON.stringify(metrics.intro));
-      assert.equal(metrics.intro.filter(step => step === leading * 2).length, 2);
-      assert.deepEqual(metrics.copyInsets, [0, 0]);
+      assert.equal(metrics.intro.filter(step => step === leading * 2).length, 3);
       assert.deepEqual(metrics.projectGaps, Array(10).fill(mobile ? 4 : 8));
-      // Collection rows touch and stripe the first, third and fifth rows by default.
-      assert.deepEqual(metrics.collection, [16, 0, 0, 0, 0]);
-      assert.deepEqual(metrics.fills, [true, false, true, false, true]);
-      assert.deepEqual(metrics.covers, Array(5).fill(mobile ? [28, 28] : [32, 32]));
+      // The quote's fill spans the frame on desktop and the 12px gutters on mobile, with 12px padding around the text.
+      assert.deepEqual(metrics.quoteText.slice(0, 1).concat(metrics.quoteText.slice(2)), [12, 12, 12]);
+      assert.ok(metrics.quoteText[1] >= 12);
+      assert.equal(metrics.quoteFill, "rgb(246, 248, 250)");
       assert.deepEqual(metrics.insets, mobile ? [12, 12] : [0, 0]);
       assert.deepEqual(metrics.end, Array(4).fill(mobile ? 32 : 44));
       assert.equal(metrics.player, mobile ? width - 24 : 640);
       await checkBar(await page.evaluate(() => scrollY), true);
-      assert.deepEqual(await inspiration.locator("a").evaluateAll(links => links.map(link => new URL(link.href).pathname)),
-        ["gfx", "attire", "objects", "interiors1", "interface"].map(name => "/notliam/" + name));
+      assert.match((await quote.innerText()).trim(), /^‘.+’ - (Dieter Rams|John Pawson|Naoto Fukasawa|Kenya Hara|Shiro Kuramata|Jasper Morrison|Michael Anastassiades)(, \d{4})?$/);
       await page.waitForTimeout(500);
       await shot("references");
       // A short viewport lets the final project scroll fully past the bar.
@@ -263,7 +256,7 @@ for (const engine of [chromium, webkit]) {
     assert.ok(await page.locator("#portfolio-md").isVisible());
     await page.locator(".header-bot").click();
     await page.waitForURL(`${origin}/`);
-    assert.ok(await page.locator(".portfolio-collections").isVisible());
+    assert.ok(await page.locator(".portfolio-quote").isVisible());
     await page.close();
   } finally { await browser.close(); }
 }

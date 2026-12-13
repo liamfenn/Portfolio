@@ -123,7 +123,7 @@ for (const engine of [chromium, webkit]) {
       await page.waitForTimeout(250);
       assert.equal(await page.locator("#portfolio-work").isVisible(), true);
       assert.equal((await page.locator("#portfolio-work .portfolio-bio p").innerText()).split("\n\n")[0], manifest.summary);
-      assert.equal(await page.locator(".portfolio-inspiration p").innerText(), manifest.references);
+      assert.ok((await page.locator("#portfolio-work .portfolio-bio p").innerText()).includes("A few collections I return to often : gfx, objects, interiors, interface."));
       const frames = await page.evaluate(() => { cancelAnimationFrame(window.__panelFrame); return window.__panelFrames; });
       assert.ok(frames.some(frame => frame.opacity > 0 && frame.opacity < 1 && frame.scale < 1 && frame.filter !== "none"), "Content fades, shrinks and unblurs in the default mode");
       assert.equal(await page.evaluate(() => window.__documentToken), "retained");
