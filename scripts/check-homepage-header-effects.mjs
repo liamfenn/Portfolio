@@ -103,12 +103,39 @@ for (const engine of [chromium, webkit]) {
     assert.deepEqual(samples[0], samples[1], "Bot and avatar share every exit property and timing");
     assert.equal(samples[1].opacity, "0");
     assert.equal(samples[1].visibility, "hidden");
-    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-    await page.waitForTimeout(100);
+    // Reverse twice before the motion settles. The avatar must never cover visible text.
+    const returnFrames = await page.evaluate(async () => {
+      const bar = document.querySelector(".portfolio-header");
+      const avatar = bar.querySelector(".header-avatar"), bot = bar.querySelector(".header-bot"), label = bar.querySelector(".header-label");
+      const name = bar.querySelector(".header-name"), company = bar.querySelector(".header-project");
+      const date = bar.querySelector(".header-period"), fill = bar.querySelector(".header-fill");
+      const boundary = document.querySelector(".homepage-card").getBoundingClientRect().top + scrollY - bar.getBoundingClientRect().bottom;
+      const opacity = node => Number(getComputedStyle(node).opacity);
+      const frames = [];
+      for (const [offset, duration] of [[-1, 180], [1, 120], [-1, 450]]) {
+        scrollTo({ top: boundary + offset, behavior: "instant" });
+        const start = performance.now();
+        while (performance.now() - start < duration) {
+          await new Promise(requestAnimationFrame);
+          const left = label.getBoundingClientRect().left;
+          frames.push({ avatar: opacity(avatar), bot: opacity(bot), name: opacity(name), project: opacity(company), date: opacity(date),
+            gap: left - avatar.getBoundingClientRect().right, inset: left - fill.getBoundingClientRect().left });
+        }
+      }
+      return frames;
+    });
+    assert.ok(returnFrames.some(frame => frame.date > 0 && frame.date < 1), "Date fades away on return");
+    assert.ok(returnFrames.some(frame => frame.avatar > 0 && frame.avatar < 1), "Portrait fades back in");
+    assert.ok(returnFrames.every(frame => frame.avatar === frame.bot), "Controls stay in sync throughout the reversal");
+    assert.ok(returnFrames.every(frame => !frame.avatar || frame.gap >= 0), "Portrait clears the label during reversals");
+    assert.ok(returnFrames.every(frame => !frame.name || !frame.project), "Name and company never double-print");
+    assert.ok(returnFrames.every(frame => Math.abs(frame.inset - 10) < .1), "Label stays anchored to the fill");
+    assert.equal(returnFrames.at(-1).name, 1);
+    assert.equal(returnFrames.at(-1).project, 0);
     samples = await pop();
     assert.deepEqual(samples[0], samples[1], "Bot and avatar share every re-entry property and timing");
-    await page.waitForTimeout(300);
-    assert.equal((await pop())[1].opacity, "1");
+    assert.equal(samples[1].opacity, "1");
+    assert.equal(await page.locator(".header-name").innerText(), "Liam Fennell");
 
     const alphaResults = await checkAlphaCards(page, engine.name(), "desktop");
     await page.setViewportSize({ width: 393, height: 852 });
@@ -116,10 +143,10 @@ for (const engine of [chromium, webkit]) {
     await checkAlphaCards(page, engine.name(), "resized-mobile", true);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-    await page.waitForFunction(() => !document.querySelector(".header-period"));
+    await page.waitForFunction(() => !document.querySelector(".portfolio-header.is-over-images"));
     await page.locator(".homepage-card").first().evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().top, behavior: "instant" }));
-    await page.waitForFunction(() => document.querySelector(".header-period"));
-    assert.equal(await page.locator(".header-period").evaluate(node => getComputedStyle(node).animationDelay), "0s");
+    await page.waitForFunction(() => document.querySelector(".portfolio-header.is-over-images"));
+    assert.equal(await page.locator(".header-period").evaluate(node => getComputedStyle(node).transitionDelay), "0s");
     assert.equal(await page.locator(".header-bot").evaluate(node => getComputedStyle(node).transitionDuration.split(",").every(value => value.trim() === "0s")), true);
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ browser: engine.name(), matchingPop: true, alphaResults, mobileAlpha: true, reducedMotion: true }));

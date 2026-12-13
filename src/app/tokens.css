@@ -244,6 +244,8 @@ body {
   --header-translucent-fill: color-mix(in srgb, var(--bg-fill) 94%, transparent);
   --header-translucent-blur: var(--project-info-gap);
   --header-scroll-duration: 360ms;
+  --header-morph-duration: var(--motion-duration);
+  --header-period-duration: var(--project-layout-duration);
   --header-scroll-ease: cubic-bezier(.4, 0, .2, 1);
   --scroll-top-min-duration: var(--motion-duration);
   --scroll-top-max-duration: 1200ms;

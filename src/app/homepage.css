@@ -35,42 +35,78 @@
 }
 .portfolio-v4 a[href], .portfolio-v4 button, .portfolio-v4 summary { cursor: pointer; }
 
-/* Identity and the bot rest separately, then join into the project/date bar. */
+/* One reversible timeline keeps the controls clear of the moving label, even mid-scroll. */
+@property --header-morph {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 .portfolio-header {
-  --header-transition: var(--header-scroll-duration) var(--header-scroll-ease);
+  --header-morph: 0;
+  --header-transition: var(--header-morph-duration) var(--header-scroll-ease);
+  --header-identity: calc(1 - var(--header-morph));
+  --header-leading: calc(var(--portfolio-control-size) * var(--header-identity));
+  --header-trailing: calc(var(--portfolio-navigation-space) * var(--header-identity));
+  --header-controls-out: min(1, var(--header-morph) * 2);
   display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--portfolio-tab-gap);
   position: fixed; top: calc(var(--viewport-safe-top) + var(--portfolio-top)); left: 0; right: 0;
   z-index: var(--portfolio-header-layer); width: calc(100% - var(--content-padding-mobile) * 2); max-width: var(--portfolio-column-width); height: var(--portfolio-control-size); margin-inline: auto; pointer-events: none; background: var(--bg-fill);
+  transition: --header-morph var(--header-transition), max-width var(--header-transition), background-color var(--header-transition);
 }
 @media (min-width: 768px) {
-  .portfolio-header { transition: max-width var(--header-transition); }
   .portfolio-header[data-collapsed] { max-width: calc(var(--portfolio-column-width) - var(--header-narrow-inset)); }
 }
 .portfolio-header > :not(.header-fill) { pointer-events: auto; }
-.header-fill { position: relative; grid-column: 1; grid-row: 1; width: calc(100% - var(--portfolio-control-size)); height: 100%; margin-left: var(--portfolio-control-size); background: var(--bg-secondary-fill); pointer-events: none; transition: width var(--header-transition), margin-left var(--header-transition), background var(--header-transition); }
-.portfolio-header.is-over-images { background: transparent; }
-.portfolio-header.is-over-images .header-fill { width: calc(100% + var(--portfolio-navigation-space)); margin-left: 0; background: var(--header-translucent-fill); -webkit-backdrop-filter: blur(var(--header-translucent-blur)); backdrop-filter: blur(var(--header-translucent-blur)); }
+.portfolio-header.is-over-images { --header-morph: 1; background: transparent; }
+.header-fill {
+  position: absolute; inset-block: 0; inset-inline: var(--header-leading) var(--header-trailing);
+  background: var(--bg-secondary-fill); pointer-events: none;
+  transition: background-color var(--header-transition), backdrop-filter var(--header-transition);
+}
+.portfolio-header.is-over-images .header-fill { background: var(--header-translucent-fill); -webkit-backdrop-filter: blur(var(--header-translucent-blur)); backdrop-filter: blur(var(--header-translucent-blur)); }
 .header-avatar { position: absolute; z-index: 2; top: 0; left: 0; display: flex; width: var(--portfolio-control-size); height: var(--portfolio-control-size); border: 0; padding: 0; background: transparent; }
-.portfolio-header :is(.header-avatar, .header-bot) { transition: opacity var(--header-pop-duration) var(--motion-ease), transform var(--header-pop-duration) var(--motion-ease), filter var(--header-pop-duration) var(--motion-ease), visibility 0s; }
+.portfolio-header :is(.header-avatar, .header-bot) {
+  /* The bot link must not add the site-wide hover fade to the shared motion. */
+  transition: none;
+  opacity: calc(1 - var(--header-controls-out));
+  transform: scale(calc(1 - (1 - var(--header-pop-scale)) * var(--header-controls-out)));
+  filter: blur(calc(var(--header-pop-blur) * var(--header-controls-out)));
+}
 .header-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.portfolio-header.is-over-images :is(.header-avatar, .header-bot) { visibility: hidden; pointer-events: none; opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); transition-delay: 0s, 0s, 0s, var(--header-pop-duration); }
+.portfolio-header.is-over-images :is(.header-avatar, .header-bot) { visibility: hidden; pointer-events: none; transition: visibility 0s var(--header-morph-duration); }
 .header-avatar::before, .header-home::before, .header-bot::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
-.header-label { position: absolute; z-index: 1; top: 0; left: var(--portfolio-panel-padding); right: calc(var(--portfolio-navigation-space) + var(--portfolio-control-size) + var(--content-padding-mobile)); height: 100%; display: flex; align-items: center; white-space: nowrap; color: var(--text-primary); --inspect-color-token: text-primary; transform: translateX(var(--portfolio-control-size)); transition: transform var(--header-transition), right var(--header-transition); }
-.portfolio-header .header-label { pointer-events: none; }
-.portfolio-header.is-over-images .header-label { right: calc(var(--header-project-action-slot) + var(--content-padding-mobile)); transform: none; }
-.header-company { flex: none; }
+.portfolio-header .header-label {
+  position: absolute; z-index: 1; top: 0; left: calc(var(--header-leading) + var(--portfolio-panel-padding));
+  right: calc(var(--header-project-action-slot) + var(--content-padding-mobile)); height: 100%;
+  display: grid; align-items: center; white-space: nowrap; pointer-events: none;
+  color: var(--text-primary); --inspect-color-token: text-primary;
+}
+.header-name, .header-project { grid-area: 1 / 1; justify-self: start; }
+.header-name { opacity: calc(1 - var(--header-controls-out)); }
+.header-project { height: 100%; opacity: max(0, var(--header-morph) * 2 - 1); }
+.header-home .header-label { right: var(--content-padding-mobile); }
 .header-company[href] { pointer-events: auto; position: relative; display: flex; align-items: center; height: 100%; }
 .header-company[href]::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
 .header-home { position: relative; grid-column: 1; grid-row: 1; }
 .portfolio-header[data-agent-page] .header-fill { background: transparent; }
-.header-home .header-label { right: calc(var(--portfolio-control-size) + var(--content-padding-mobile)); }
 .header-bot { position: relative; grid-column: 2; grid-row: 1; width: var(--portfolio-control-size); height: var(--portfolio-control-size); background: var(--bg-fill); }
 .header-bot[aria-current="page"] { background: var(--bg-secondary-fill); }
 .header-bot::before { inset-inline-start: calc(-1 * var(--portfolio-tab-gap)); width: var(--portfolio-hit-size); }
 .portfolio-avatar-artwork, .header-avatar .homepage-album, .header-bot .homepage-album { position: relative; display: block; width: 100%; height: 100%; }
 .portfolio-avatar-artwork[data-agent] .homepage-album { background: transparent; }
-.header-period { position: absolute; right: var(--content-padding-mobile); top: 0; height: 100%; display: flex; align-items: center; color: var(--text-secondary); --inspect-color-token: text-secondary; animation: header-period-enter var(--header-pop-duration) var(--motion-ease) var(--header-scroll-duration) backwards; }
-@keyframes header-period-enter { from { opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur)); } to { opacity: 1; transform: none; filter: none; } }
+.portfolio-header .header-period {
+  position: absolute; right: var(--content-padding-mobile); top: 0; height: 100%; display: flex; align-items: center;
+  color: var(--text-secondary); --inspect-color-token: text-secondary; pointer-events: none;
+  opacity: 0; transform: scale(var(--header-pop-scale)); filter: blur(var(--header-pop-blur));
+  transition-property: opacity, transform, filter;
+  transition-duration: var(--portfolio-content-exit-duration);
+  transition-timing-function: var(--motion-ease);
+}
+.portfolio-header.is-over-images .header-period {
+  opacity: 1; transform: none; filter: none;
+  transition-duration: var(--header-period-duration);
+  transition-delay: var(--header-morph-duration);
+}
 .portfolio-panels { position: relative; }
 .portfolio-panel[hidden] { display: none; }
 .portfolio-panel[data-active="true"] { position: relative; }
@@ -131,7 +167,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-v4 *, .portfolio-v4 *::before, .portfolio-v4 *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
-  .header-period { animation-delay: 0s; }
+  .portfolio-header.is-over-images :is(.header-period, .header-avatar, .header-bot) { transition-delay: 0s; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -25,9 +25,11 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
   const { fullWidthBar } = usePortfolioExperiments();
   const agent = tab === "md";
   const [agentScrolled, setAgentScrolled] = useState(false);
-  const [feedProject, setFeedProject] = useState<ProjectPreview | null>(null);
+  // Keep the outgoing project mounted so a scroll reversal can resume its fade.
+  const [display, setDisplay] = useState<{ project: ProjectPreview | null; active: boolean }>({ project: null, active: false });
+  const feedProject = display.project;
   const header = useRef<HTMLElement>(null);
-  const overImages = tab === "work" && feedProject !== null;
+  const overImages = !agent && display.active;
   const collapsed = !fullWidthBar && (agent ? agentScrolled : overImages);
 
   useEffect(() => {
@@ -48,7 +50,10 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
           project = PROJECTS.find(project => project.id === item.dataset.projectId) ?? null;
         }
       }
-      setFeedProject(project);
+      setDisplay(previous => {
+        if (!project) return previous.active ? { ...previous, active: false } : previous;
+        return previous.active && previous.project === project ? previous : { project, active: true };
+      });
     };
     const schedule = () => { if (frame === null) frame = requestAnimationFrame(update); };
     const observer = new ResizeObserver(schedule);
@@ -79,7 +84,10 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
         <PortfolioAvatar agent={false} />
       </button>
       <div className="header-label text-bodySerif">
-        <ProjectDetail text={overImages ? feedProject.company : "Liam Fennell"} className="header-company" href={overImages ? feedProject.companyHref : undefined} />
+        <span className="header-name" aria-hidden={overImages}><InspectableText>Liam Fennell</InspectableText></span>
+        <span className="header-project" inert={!overImages} aria-hidden={!overImages}>
+          {feedProject && <ProjectDetail text={feedProject.company} className="header-company" href={feedProject.companyHref} />}
+        </span>
       </div>
     </>}
     <Link className="header-bot hover-surface" data-tab="md" href="/agents" scroll={false} aria-label="Agents"
@@ -87,6 +95,8 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
       onNavigate={() => { if (agent) window.scrollTo({ top: 0, behavior: "instant" }); }}>
       <PortfolioAvatar agent active={agent} />
     </Link>
-    {overImages && <div className="header-period text-bodySans"><ProjectDetail text={`${feedProject.quarter ? `Q${feedProject.quarter} ` : ""}${String(feedProject.year).slice(-2)}`} className="header-project-period" /></div>}
+    <div className="header-period text-bodySans" aria-hidden={!overImages}>
+      {feedProject && <ProjectDetail text={`${feedProject.quarter ? `Q${feedProject.quarter} ` : ""}${String(feedProject.year).slice(-2)}`} className="header-project-period" />}
+    </div>
   </nav>;
 }

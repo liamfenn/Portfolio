@@ -5,6 +5,11 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Header motion (2026-12-12)**
+- The bar uses the shared 300ms timing on Home and Agents. On Home, one reversible transition moves the fill and label together, fades out the portrait and bot, then reveals the company. The name clears the portrait even when scrolling back halfway through the transition.
+- The date fades in over 180ms after the bar settles and fades out on return. Text scrambles only between projects. Collapse thresholds, widths and mobile gutters stay the same.
+- Added scroll reversal and reduced-motion checks to the header effects script. Both the header effects and navigation checks passed in Chromium and WebKit.
+
 **Desktop header collapse (2026-12-12)**
 - Restored the centered 48px reduction with the existing header easing and duration. On Home, the bar stays 640px through the intro, narrows to 592px when the first project touches it and expands over the collections. On Agents, it narrows on scroll and returns to full width at the top. The reader and media remain 640px wide and mobile keeps the 12px gutters.
 - Added the desktop Full-width bar debug toggle. It preserves the company/date handoff, follows navigation between pages and resets on reload. Both pointer-transparent hairlines now paint above the header and media. Retina screenshots in Chrome and WebKit show continuous half-pixel lines on Home and Agents.
