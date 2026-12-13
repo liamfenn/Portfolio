@@ -66,7 +66,7 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await surface(bot), "rgb(255, 255, 255)");
       assert.equal(await surface(nav.locator(".header-fill")), "rgb(246, 248, 250)");
       assert.equal(geometry.bio, mobile ? width - 24 : 592);
-      assert.match(await page.locator(".portfolio-bio p").nth(1).innerText(), /^I’m a minimalist\..*novel interaction patterns\.$/);
+      assert.match(await page.locator(".portfolio-bio p").nth(1).innerText(), /^I’m a minimalist\..*novel interaction patterns to emerge\.$/);
       assert.equal(await page.locator(".homepage-card").count(), 11);
       assert.equal(await page.locator(".feed-projects > .portfolio-inspiration:nth-child(5) + .homepage-card").count(), 1);
       await shot("intro");

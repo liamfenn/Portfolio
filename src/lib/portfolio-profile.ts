@@ -1,5 +1,5 @@
 const systems = "I thrive on working in tight, simple systems that make ideas easier to explore.";
-const mobile = "I’m especially drawn to mobile, where constraints force simplicity and leave room for novel interaction patterns.";
+const mobile = "I’m especially drawn to mobile, where constraints force simplicity and leave room for novel interaction patterns to emerge.";
 
 export const PORTFOLIO_PROFILE = {
   name: "Liam Fennell",
