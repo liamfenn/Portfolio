@@ -23,10 +23,7 @@ export function DesignerQuote() {
   // The server and no-JS render show the first quote; hydration swaps in this load's pick before the block scrolls into view.
   const quote = DESIGNER_QUOTES[useSyncExternalStore(subscribe, quoteIndex, () => 0)];
   return <figure className="portfolio-quote text-bodySerif">
-    {/* One text block: the blank line before the attribution is a line of body leading, like the intro's gaps. */}
-    <p>
-      <InspectableText><q cite={quote.source}>{quote.text}</q></InspectableText><br /><br />
-      <cite className="portfolio-quote-attribution"><InspectableText>{quoteAttribution(quote)}</InspectableText></cite>
-    </p>
+    <p><InspectableText><q cite={quote.source}>{quote.text}</q></InspectableText></p>
+    <figcaption className="portfolio-quote-attribution"><cite><InspectableText>{quoteAttribution(quote)}</InspectableText></cite></figcaption>
   </figure>;
 }

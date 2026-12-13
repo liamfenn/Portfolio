@@ -411,11 +411,7 @@ img.loading-image-error { visibility: hidden; }
   .skeleton::after { display: none; animation: none; }
 }
 
-/*
- * Safe on the bio again now that it is two real paragraphs: pretty resolves each
- * one's rag on its own rather than optimising across a single block split by
- * line breaks, which is what previously produced the stacked, list-like lines.
- */
+/* Body copy wraps with pretty. Each part of the intro is its own paragraph, so pretty sets each rag on its own; a single block split by line breaks gave stacked, list-like lines. */
 .portfolio-bio p {
   text-wrap: pretty;
 }

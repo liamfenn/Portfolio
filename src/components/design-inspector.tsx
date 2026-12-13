@@ -54,7 +54,7 @@ export function DesignInspector({ children }: { children: ReactNode }) {
 
 function EnabledDesignInspector({ children }: { children: ReactNode }) {
   const { preference, setPreference } = usePortfolioTheme();
-  const { paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, fullWidthBar, setFullWidthBar, pageHairlines, setPageHairlines, quoteUnderWork, setQuoteUnderWork } = usePortfolioExperiments();
+  const { paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, fullWidthBar, setFullWidthBar, pageHairlines, setPageHairlines } = usePortfolioExperiments();
   const [inspection, setInspection] = useState<Inspection>({ enabled: true, mode: "content", previousMode: "content", revision: 0 });
   // "auto" shows the panel while a mode is active; H (or the avatar on phones) pins it shown or hidden across modes.
   const [panel, setPanel] = useState<"auto" | "shown" | "hidden">("auto");
@@ -158,7 +158,6 @@ function EnabledDesignInspector({ children }: { children: ReactNode }) {
         <button type="button" aria-label="Cycle bot colors" data-bot-colors={botColorMode} onClick={() => setBotColorMode(value => value === "original" ? "inverted" : value === "inverted" ? "background" : "original")}><InspectableText>Bot colors: {botColorMode === "original" ? "Original" : botColorMode === "inverted" ? "Inverted" : "Changing background"}</InspectableText></button>
         <button type="button" className="design-inspector-desktop-control" aria-label="Full-width bar" aria-pressed={fullWidthBar} onClick={() => setFullWidthBar(value => !value)}><InspectableText>Full-width bar</InspectableText></button>
         <button type="button" className="design-inspector-desktop-control" aria-label="Show hairlines on all pages" aria-pressed={pageHairlines} onClick={() => setPageHairlines(value => !value)}><InspectableText>Hairlines: {pageHairlines ? "All pages" : "Agents"}</InspectableText></button>
-        <button type="button" aria-label="Attach the quote to the last project" aria-pressed={quoteUnderWork} onClick={() => setQuoteUnderWork(value => !value)}><InspectableText>Quote: {quoteUnderWork ? "Under work" : "Separate"}</InspectableText></button>
         <button type="button" aria-label="Preview skeleton loading states" aria-pressed={skeletonPreviewEnabled} onClick={() => setSkeletonPreviewEnabled(value => !value)}><InspectableText>Skeleton preview</InspectableText></button>
         <button type="button" aria-pressed={paletteLabOpen} onClick={() => setPaletteLabOpen(value => !value)}>Palette lab</button>
         <button type="button" aria-label="Hide design inspector panel" onClick={togglePanel}><kbd>H</kbd> Hide</button>

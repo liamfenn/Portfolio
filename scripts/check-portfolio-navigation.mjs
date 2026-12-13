@@ -22,7 +22,7 @@ for (const engine of [chromium, webkit]) {
       await page.waitForTimeout(300);
       const nav = page.getByRole("navigation", { name: "Portfolio" });
       assert.equal(await nav.locator("a[href]").count(), 1, "At rest only the bot links");
-      assert.equal(await page.locator("#portfolio-work .portfolio-bio p").count(), 1, "The intro is one text block");
+      assert.equal(await page.locator("#portfolio-work .portfolio-bio p").count(), 3, "Role, approach and contact are real paragraphs");
       assert.equal(await page.locator("#portfolio-work").getByRole("link", { name: "Get in touch", exact: true }).getAttribute("href"), "mailto:info@fennell.cv");
       assert.equal(await page.locator(".feed-project-heading, .homepage-card details, .portfolio-agent-entry").count(), 0);
       const geometry = await page.evaluate(() => {
@@ -68,10 +68,12 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await surface(bot), "rgb(255, 255, 255)");
       assert.equal(await surface(nav.locator(".header-fill")), "rgb(246, 248, 250)");
       assert.equal(geometry.bio, mobile ? width - 24 : 592);
-      const intro = page.locator(".portfolio-bio p");
-      const introParts = (await intro.innerText()).split("\n\n");
+      const intro = page.locator(".portfolio-bio");
+      const introParts = await intro.locator("p").allInnerTexts();
       assert.match(introParts[1], /^I’m a minimalist\. I thrive on .*novel interaction patterns\.$/);
       assert.equal(introParts.length, 3, "Role, approach and contact");
+      // Body copy wraps with pretty where the engine supports it; older WebKit falls back to normal wrapping.
+      if (await page.evaluate(() => CSS.supports("text-wrap", "pretty"))) assert.deepEqual(await page.locator(".portfolio-bio p, .portfolio-quote p").evaluateAll(nodes => [...new Set(nodes.map(node => getComputedStyle(node).textWrapStyle))]), ["pretty"]);
       assert.equal(await intro.locator('a[href*="cosmos.so"]').count(), 0, "Home no longer lists the collections");
       assert.equal(await page.locator(".homepage-card").count(), 11);
       assert.equal(await page.locator(".feed-projects > *").count(), 11);
@@ -114,17 +116,18 @@ for (const engine of [chromium, webkit]) {
       const metrics = await page.evaluate(() => {
         const box = selector => document.querySelector(selector).getBoundingClientRect();
         const cards = [...document.querySelectorAll(".homepage-card")].map(node => node.getBoundingClientRect());
-        const quote = box(".portfolio-quote"), quoteText = box(".portfolio-quote p"), intro = box(".portfolio-bio");
+        const quote = box(".portfolio-quote"), quoteText = (() => { const range = document.createRange(); range.selectNodeContents(document.querySelector(".portfolio-quote")); return range.getBoundingClientRect(); })(), intro = box(".portfolio-bio");
         const contacts = box(".homepage-contact"), player = box(".portfolio-player"), footer = box(".portfolio-footer-row");
-        const range = document.createRange(); range.selectNodeContents(document.querySelector(".portfolio-bio p"));
-        const lines = [...new Set([...range.getClientRects()].filter(rect => rect.width > 0).map(rect => Math.round(rect.top)))].sort((a, b) => a - b);
+        // Text lines only: a range over the wrapper would also return each paragraph's own box.
+        const lines = [...new Set([...document.querySelectorAll(".portfolio-bio p")].flatMap(paragraph => { const range = document.createRange(); range.selectNodeContents(paragraph); return [...range.getClientRects()]; }).filter(rect => rect.width > 0).map(rect => Math.round(rect.top)))].sort((a, b) => a - b);
         return {
           intro: lines.slice(1).map((top, index) => top - lines[index]),
           quoteText: [quoteText.left - quote.left, quote.right - quoteText.right, quoteText.top - quote.top, quote.bottom - quoteText.bottom],
           quoteFill: getComputedStyle(document.querySelector(".portfolio-quote")).backgroundColor,
           projectGaps: cards.slice(1).map((card, index) => card.top - cards[index].bottom),
           insets: [quote.left - cards[0].left, cards[0].right - quote.right],
-          end: [quote.top - cards.at(-1).bottom, contacts.top - quote.bottom, player.top - contacts.bottom, footer.top - player.bottom],
+          quoteGap: quote.top - cards.at(-1).bottom,
+          end: [contacts.top - quote.bottom, player.top - contacts.bottom, footer.top - player.bottom],
           player: player.width,
         };
       });
@@ -138,10 +141,12 @@ for (const engine of [chromium, webkit]) {
       assert.ok(metrics.quoteText[1] >= 12);
       assert.equal(metrics.quoteFill, "rgb(246, 248, 250)");
       assert.deepEqual(metrics.insets, [0, 0]);
-      assert.deepEqual(metrics.end, Array(4).fill(mobile ? 32 : 44));
+      // The quote closes the project list with the same gap the projects use, then a section gap to the contacts.
+      assert.equal(metrics.quoteGap, mobile ? 4 : 8);
+      assert.deepEqual(metrics.end, Array(3).fill(mobile ? 32 : 44));
       assert.equal(metrics.player, mobile ? width - 24 : 640);
       await checkBar(await page.evaluate(() => scrollY), true);
-      assert.match((await quote.innerText()).trim(), /^.+\n\n(Dieter Rams|John Pawson|Naoto Fukasawa|Kenya Hara|Shiro Kuramata|Jasper Morrison|Michael Anastassiades)(, \d{4})?$/);
+      assert.match((await quote.innerText()).trim(), /^.+\n+(Dieter Rams|John Pawson|Naoto Fukasawa|Kenya Hara|Shiro Kuramata|Jasper Morrison|Michael Anastassiades)(, \d{4})?$/);
       await page.waitForTimeout(500);
       await shot("references");
       // A short viewport lets the final project scroll fully past the bar.

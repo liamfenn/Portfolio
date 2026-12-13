@@ -16,8 +16,6 @@ type Experiments = {
   setFullWidthBar: Dispatch<SetStateAction<boolean>>;
   pageHairlines: boolean;
   setPageHairlines: Dispatch<SetStateAction<boolean>>;
-  quoteUnderWork: boolean;
-  setQuoteUnderWork: Dispatch<SetStateAction<boolean>>;
   paletteLabOpen: boolean;
   setPaletteLabOpen: Dispatch<SetStateAction<boolean>>;
   skeletonPreviewEnabled: boolean;
@@ -30,7 +28,6 @@ const ExperimentsContext = createContext<Experiments>({
   botColorMode: "inverted", setBotColorMode: () => {},
   fullWidthBar: false, setFullWidthBar: () => {},
   pageHairlines: true, setPageHairlines: () => {},
-  quoteUnderWork: false, setQuoteUnderWork: () => {},
   paletteLabOpen: false, setPaletteLabOpen: () => {},
   skeletonPreviewEnabled: false, setSkeletonPreviewEnabled: () => {},
   safariEdgeTestEnabled: false, setSafariEdgeTestEnabled: () => {},
@@ -42,11 +39,10 @@ export function PortfolioExperiments({ children }: { children: ReactNode }) {
   const [botColorMode, setBotColorMode] = useState<BotColorMode>("inverted");
   const [fullWidthBar, setFullWidthBar] = useState(false);
   const [pageHairlines, setPageHairlines] = useState(true);
-  const [quoteUnderWork, setQuoteUnderWork] = useState(false);
   const [paletteLabOpen, setPaletteLabOpen] = useState(false);
   const [skeletonPreviewEnabled, setSkeletonPreviewEnabled] = useState(false);
   const [safariEdgeTestEnabled, setSafariEdgeTestEnabled] = useState(false);
-  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, fullWidthBar, setFullWidthBar, pageHairlines, setPageHairlines, quoteUnderWork, setQuoteUnderWork, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
+  return <ExperimentsContext.Provider value={{ pageTransitionMode, setPageTransitionMode, botColorMode, setBotColorMode, fullWidthBar, setFullWidthBar, pageHairlines, setPageHairlines, paletteLabOpen, setPaletteLabOpen, skeletonPreviewEnabled, setSkeletonPreviewEnabled, safariEdgeTestEnabled, setSafariEdgeTestEnabled }}>
     {children}
   </ExperimentsContext.Provider>;
 }

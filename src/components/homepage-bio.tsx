@@ -46,12 +46,10 @@ function bioText(parts: PortfolioBioPart[]) {
 }
 
 export function HomepageBio() {
-  // One text block: blank lines separate the parts, so every gap is exactly one line of body leading.
+  // Real paragraphs, one line of body leading apart, so text-wrap: pretty sets each rag on its own.
   return <div className="portfolio-bio text-bodySerif">
-    <p><InspectableText>
-      {bioText(portfolioBioParts())}<br /><br />
-      {bioText(PORTFOLIO_INTRO_PARTS)}<br /><br />
-      Questions? <BioLink href={`mailto:${PORTFOLIO_PROFILE.email}`}>Get in touch</BioLink>
-    </InspectableText></p>
+    <p><InspectableText>{bioText(portfolioBioParts())}</InspectableText></p>
+    <p><InspectableText>{bioText(PORTFOLIO_INTRO_PARTS)}</InspectableText></p>
+    <p><InspectableText>Questions? <BioLink href={`mailto:${PORTFOLIO_PROFILE.email}`}>Get in touch</BioLink></InspectableText></p>
   </div>;
 }

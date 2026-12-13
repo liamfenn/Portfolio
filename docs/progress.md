@@ -5,6 +5,15 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Quote closes the project list (2026-12-13)**
+- Per Figma 772:16129, the quote now follows the last project with the feed gap (8px desktop, 4px mobile), so it reads as the list's last item. The section gap to the contacts is unchanged. It still renders after the `<ul>` rather than as a list item, so project counts, sorting and paging are untouched. Removed the Quote debug toggle and `--portfolio-quote-lead`.
+
+**Text wrapping (2026-12-13)**
+- Body copy on Home wraps with `text-wrap: pretty`. The intro is back to three real paragraphs, each one line of body leading after the last, so `pretty` sets each rag on its own; a single block split by `<br>` is what made it stack lines before. The visible rhythm is unchanged: 20px on desktop and 18px on mobile, with 40px/36px between parts.
+- The quote text is its own paragraph with `pretty`. The attribution is a `<figcaption>` one line of leading below.
+- The Agents page and UI labels keep the browser default. The Agents page reads like an editor whose line numbers count wrapped rows. `balance` isn't used, because no heading currently wraps.
+- Removed the inert `text-wrap: wrap` on the intro container. The playwright WebKit build doesn't support `pretty` yet and falls back to normal wrapping, so the navigation check asserts `pretty` only where `CSS.supports` says so.
+
 **Mobile breakpoint at 640px (2026-12-13)**
 - The mobile layout now applies at 640px and below, not 767px. Every media query, `matchMedia` call and image `sizes` hint moved from 767/768 to 640/641, and so did the check scripts' mobile tests. CSS can't read a custom property in a media query, so the number is repeated in each place. Between 641px and 664px the desktop frame sits inside 12px page gutters until it reaches 640px. Checked at 393, 640, 641 and 720px in Chrome and WebKit, with no overflow.
 
