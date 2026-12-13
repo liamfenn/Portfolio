@@ -5,6 +5,11 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Header crossfade, Agents home link and player gap (2026-12-12)**
+- Fixed the flicker in the header morph. The name finished fading out halfway through and the company only started fading in there. Because the ease is fastest at that point, the bar had no text for a frame or two. The two labels now crossfade with opacities that add up to 1, and each blurs as it leaves. Per-frame sampling in Chromium and WebKit found no blank frames. The header effects check now asserts the complementary crossfade, replacing the earlier rule that the labels never overlap.
+- The `liam.md` home link on Agents now uses the shared color glitch on hover and keyboard focus.
+- The gap between track title and artist in the player is now 4px (`--portfolio-control-gap`, previously 3px).
+
 **Linked design influences (2026-12-12)**
 - Updated Home from Figma 761:15013 with links to John Pawson and Naoto Fukasawa. Kept the requested “to emerge” ending. Both bio paragraphs use the same link styling and behavior, and the profile JSON intro comes from the linked text.
 - Verified the desktop and mobile rendering in WebKit with JavaScript disabled, including both official URLs and text parity with the profile export. Added browser assertions for the links and copy. All 130 unit tests, TypeScript, touched-file lint and production build passed.
