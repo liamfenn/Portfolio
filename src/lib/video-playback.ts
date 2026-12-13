@@ -43,7 +43,7 @@ type Connection = EventTarget & { saveData?: boolean; effectiveType?: string };
 class VideoPlayback {
   private entries = new Map<Element, Entry>();
   private motion = matchMedia("(prefers-reduced-motion: reduce)");
-  private mobile = matchMedia("(max-width: 767px)");
+  private mobile = matchMedia("(max-width: 640px)");
   private connection = (navigator as Navigator & { connection?: Connection }).connection;
   private frame = 0;
   private active = true;

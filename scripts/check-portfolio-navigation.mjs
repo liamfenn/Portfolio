@@ -16,7 +16,7 @@ for (const engine of [chromium, webkit]) {
       page.on("pageerror", error => errors.push(error.message));
       await page.goto(`${origin}/?inspect=off`);
       await page.evaluate(() => document.fonts.ready);
-      const mobile = width < 768;
+      const mobile = width <= 640;
       const shot = name => page.screenshot({ path: `/tmp/portfolio-${name}-${engine.name()}-${width}.png` });
       const settle = () => page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
       await page.waitForTimeout(300);
@@ -173,9 +173,10 @@ for (const engine of [chromium, webkit]) {
       await checkBar(1, false);
       await checkBar(0, false);
       if (!mobile) {
-        for (const boundary of [767, 768, width]) {
+        // Either side of the 640px breakpoint, the Agents bar keeps 12px gutters until the frame reaches 640px.
+        for (const boundary of [640, 641, width]) {
           await page.setViewportSize({ width: boundary, height: 852 });
-          assert.equal((await nav.boundingBox()).width, boundary < 768 ? boundary - 24 : 640);
+          assert.equal((await nav.boundingBox()).width, Math.min(boundary - 24, 640));
         }
       }
       if (mobile) await swipe(100, 290);

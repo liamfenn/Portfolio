@@ -10,7 +10,7 @@ const origin = process.argv[2] ?? "http://localhost:3100";
 const fixture = process.env.FOCUS_VIDEO_FIXTURE ? await readFile(process.env.FOCUS_VIDEO_FIXTURE) : null;
 try {
   for (const width of [1440, 393]) {
-    const mobile = width < 768;
+    const mobile = width <= 640;
     const context = await browser.newContext({ viewport: { width, height: mobile ? 852 : 1024 }, deviceScaleFactor: 2, isMobile: mobile, hasTouch: mobile });
     const page = await context.newPage();
     if (fixture) await page.route(/\.mp4(?:\?|$)/, route => route.fulfill({ status: 200, contentType: "video/webm", body: fixture }));

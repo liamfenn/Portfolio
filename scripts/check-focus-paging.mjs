@@ -8,7 +8,7 @@ const engine = process.env.FOCUS_BROWSER === "webkit" ? webkit : chromium;
 const browser = await engine.launch({ headless: true, ...(engine === chromium && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 try {
   for (const width of engine === webkit ? [1440] : [1440, 393]) {
-    const mobile = width < 768;
+    const mobile = width <= 640;
     const page = await browser.newPage({ viewport: { width, height: mobile ? 650 : 1024 }, isMobile: mobile, hasTouch: mobile });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));

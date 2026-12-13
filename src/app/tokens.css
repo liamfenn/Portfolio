@@ -252,6 +252,6 @@ body {
   --scroll-top-ease: var(--header-scroll-ease);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   :root { --glyph-side-entry-share: 1; }
 }

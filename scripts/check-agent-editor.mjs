@@ -38,7 +38,7 @@ for (const engine of [chromium, webkit]) {
       const appearance = await page.locator(".agent-document").evaluate(node => {
         const row = node.querySelector(".agent-row");
         const frame = node.closest(".portfolio-v4"), edge = getComputedStyle(frame, "::before");
-        if (innerWidth >= 768 && (Math.abs(parseFloat(edge.height) - frame.getBoundingClientRect().height) > 1 || edge.top !== "0px")) throw Error("Hairlines must extend from the page top to its bottom");
+        if (innerWidth > 640 && (Math.abs(parseFloat(edge.height) - frame.getBoundingClientRect().height) > 1 || edge.top !== "0px")) throw Error("Hairlines must extend from the page top to its bottom");
         return { border: edge.content === "none" ? "0px" : edge.width, borderColor: edge.backgroundColor, hover: getComputedStyle(row).backgroundColor, gutter: getComputedStyle(node.querySelector(".agent-row-number")).display };
       });
       assert.equal(appearance.gutter, "block");

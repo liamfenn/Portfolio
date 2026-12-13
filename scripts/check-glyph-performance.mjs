@@ -70,7 +70,7 @@ try {
     await hidden(false);
     await page.locator("video").first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(1500);
-    if (process.env.GLYPH_LAB && width < 768) {
+    if (process.env.GLYPH_LAB && width <= 640) {
       await page.locator(".project-grid").evaluate(grid => grid.style.setProperty("--project-mobile-columns", "2"));
       if (engine === webkit) await page.waitForFunction(() => [...document.querySelectorAll("video")].filter(video => !video.paused && video.currentTime > 0).length > 4);
     }
@@ -82,7 +82,7 @@ try {
       });
       const expected = mobile ? visible.length : Math.min(4, visible.length);
       return expected > 0 && visible.filter(video => !video.paused && video.currentTime > 0 && video.dataset.frameReady === "true").length === expected;
-    }, width < 768);
+    }, width <= 640);
     const before = await page.locator("video").evaluateAll(videos => videos.map(video => video.currentTime));
     await page.mouse.move(width / 2, 400);
     await page.mouse.move(width / 2 + 80, 500, { steps: 8 });

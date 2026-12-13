@@ -5,6 +5,9 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Mobile breakpoint at 640px (2026-12-13)**
+- The mobile layout now applies at 640px and below, not 767px. Every media query, `matchMedia` call and image `sizes` hint moved from 767/768 to 640/641, and so did the check scripts' mobile tests. CSS can't read a custom property in a media query, so the number is repeated in each place. Between 641px and 664px the desktop frame sits inside 12px page gutters until it reaches 640px. Checked at 393, 640, 641 and 720px in Chrome and WebKit, with no overflow.
+
 **References paragraph removed from Home (2026-12-13)**
 - The Home intro is back to role, approach and "Questions? Get in touch". The references sentence and its inline Cosmos links are gone from Home, along with `PORTFOLIO_REFERENCE_PARTS` and the `inIntro` flag. The agent reader and exports still have the references paragraph and all five collections.
 

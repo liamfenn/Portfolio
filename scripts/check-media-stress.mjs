@@ -87,7 +87,7 @@ try {
     check.equal(result.skeletonAfterReady, 0, "a clip that already played must not show its skeleton again");
     check.equal(result.ghost, 0, "an unrevealed video must not show beneath a transparent poster");
     // Desktop tiles play real alpha, so focusing never swaps formats; phones play the composited H.264 copy.
-    check.ok(result.alphaFormats.every(format => format === null || (width >= 768 ? /^(hevcAlpha|webmAlpha)$/.test(format) : format === "h264")), `alpha tiles at ${width}px: ${result.alphaFormats}`);
+    check.ok(result.alphaFormats.every(format => format === null || (width > 640 ? /^(hevcAlpha|webmAlpha)$/.test(format) : format === "h264")), `alpha tiles at ${width}px: ${result.alphaFormats}`);
     check.ok(result.visiblePlaying.every(Boolean), "visible clips play after repeated passes");
 
     // A background tab pauses but keeps its sources.
@@ -100,7 +100,7 @@ try {
     await page.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event("visibilitychange")); });
     await page.waitForFunction(() => [...document.querySelectorAll(".homepage-project-media video")].some(video => !video.paused));
 
-    if (width >= 768) {
+    if (width > 640) {
       // Desktop focus raises real alpha above the header.
       const tile = page.locator("button:has(.homepage-project-media[data-media-alpha])").first();
       await tile.scrollIntoViewIfNeeded();

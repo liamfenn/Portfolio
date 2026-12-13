@@ -6,7 +6,7 @@ const origin = process.argv[2] ?? "http://localhost:3113";
 const browser = await webkit.launch();
 try {
   for (const width of [393, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 2, isMobile: width < 768, hasTouch: width < 768 });
+    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 2, isMobile: width <= 640, hasTouch: width <= 640 });
     const errors = [];
     // The dev-only Agentation overlay polls its own local server, unrelated to media.
     page.on("pageerror", error => { if (!error.message.includes("localhost:4747")) errors.push(error.message); });

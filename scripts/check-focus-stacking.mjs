@@ -9,7 +9,7 @@ const browser = await engine.launch({ headless: true, ...(engine === chromium &&
 try {
   for (const width of [1440, 393]) {
     for (const scenario of ["menus", "globe"]) {
-      const page = await browser.newPage({ viewport: { width, height: 650 }, isMobile: width < 768, hasTouch: width < 768 });
+      const page = await browser.newPage({ viewport: { width, height: 650 }, isMobile: width <= 640, hasTouch: width <= 640 });
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       await page.goto(`${origin}/?inspect=off&projects=focus`);

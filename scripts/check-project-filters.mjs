@@ -13,7 +13,7 @@ for (const engine of [webkit, chromium]) {
   const browser = await engine.launch({ headless: true, ...(engine === chromium ? { channel: "chrome" } : {}) });
   try {
     for (const width of [393, 1440]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 2, isMobile: width < 768, hasTouch: width < 768 });
+      const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 2, isMobile: width <= 640, hasTouch: width <= 640 });
       page.setDefaultTimeout(30_000);
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
@@ -44,7 +44,7 @@ for (const engine of [webkit, chromium]) {
         await page.waitForFunction(() => [...document.querySelectorAll(".feed-projects > li[hidden] video")].every(video => video.paused));
         assert.equal(await page.locator("[data-video-reorder], [data-reorder-hold]").count(), 0);
       };
-      const activate = async () => width < 768 ? control.tap() : control.click();
+      const activate = async () => width <= 640 ? control.tap() : control.click();
       await checkGroup("All");
       for (let cycle = 0; cycle < 2; cycle++) {
         for (const label of ["Shop", "Other", "All"]) {

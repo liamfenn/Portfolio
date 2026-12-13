@@ -40,7 +40,7 @@
 .not-found-home::before { content: ""; position: absolute; top: 50%; left: 50%; width: 100%; min-width: var(--portfolio-hit-size); height: var(--portfolio-hit-size); transform: translate(-50%, -50%); }
 .not-found-page .glyph-globe-row { flex: none; min-height: var(--portfolio-hit-size); margin-top: 0; }
 
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .not-found-page.portfolio-v4 {
     --portfolio-control-size: var(--portfolio-control-mobile-size);
     padding: var(--header-mobile-top) var(--content-padding-mobile) var(--portfolio-mobile-bottom);

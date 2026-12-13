@@ -71,7 +71,7 @@ html[data-text-size-preview] { --type-size-reduction: var(--type-preview-size-re
 html[data-type-preview="sans"] .text-bodySerif { font: var(--type-bodySans); letter-spacing: var(--tracking-ui); }
 html[data-type-preview="sans"] .text-captionSerif { font: var(--type-captionSans); letter-spacing: var(--tracking-ui); }
 
-@media (min-width: 768px) {
+@media (min-width: 641px) {
   html[data-bottom-space-preview="expanded"] .portfolio-v3 {
     padding-bottom: calc(var(--content-padding) * 2);
   }
@@ -114,7 +114,7 @@ html[data-type-preview="sans"] .text-captionSerif { font: var(--type-captionSans
   white-space: nowrap;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .design-inspector { right: 12px; bottom: 12px; flex-wrap: wrap; gap: 6px 8px; padding: 8px; }
   .design-inspector-mode { flex-basis: 100%; min-width: 0; padding-inline: 6px; }
   .design-inspector-controls { flex-wrap: wrap; gap: 2px; }

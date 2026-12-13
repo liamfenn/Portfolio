@@ -7,12 +7,12 @@ for (const engine of [chromium, webkit]) {
   const browser = await engine.launch({ headless: true, ...(engine === chromium ? { channel: "chrome" } : {}) });
   try {
     for (const width of [1440, 393]) {
-      const page = await browser.newPage({ viewport: { width, height: width < 768 ? 500 : 650 }, isMobile: width < 768, hasTouch: width < 768 });
+      const page = await browser.newPage({ viewport: { width, height: width <= 640 ? 500 : 650 }, isMobile: width <= 640, hasTouch: width <= 640 });
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       await page.goto(`${origin}/?inspect=off`, { waitUntil: "domcontentloaded" });
       // Playwright cannot send wheel input to mobile WebKit; exercise its native scroll container directly.
-      const scroll = delta => engine === webkit && width < 768
+      const scroll = delta => engine === webkit && width <= 640
         ? page.locator(".project-focus-scroll").evaluate((node, amount) => node.scrollBy(0, amount), delta)
         : page.mouse.wheel(0, delta);
       const pageOverscroll = await page.evaluate(() => [document.documentElement, document.body].map(node => getComputedStyle(node).overscrollBehaviorY));
@@ -47,7 +47,7 @@ for (const engine of [chromium, webkit]) {
       await page.keyboard.press("Escape");
       await page.getByRole("dialog").waitFor({ state: "detached" });
       assert.deepEqual(await page.evaluate(() => [document.documentElement, document.body].map(node => getComputedStyle(node).overscrollBehaviorY)), pageOverscroll);
-      await page.setViewportSize({ width, height: width < 768 ? 500 : 650 });
+      await page.setViewportSize({ width, height: width <= 640 ? 500 : 650 });
       console.log(JSON.stringify({ browser: engine.name(), width, fittingContent: true, overscrollDisabled: engine === chromium, pagePolicyRestored: true }));
       for (const reduced of [false, true]) {
         await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });

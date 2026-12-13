@@ -21,7 +21,7 @@ body {
 .text-bodySans,
 .text-captionSans { letter-spacing: var(--tracking-ui); }
 
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   body {
     --type-body-size: calc(var(--text-body-mobile) - var(--type-size-reduction, 0px));
     --type-caption-size: calc(var(--text-caption-mobile) - var(--type-size-reduction, 0px));

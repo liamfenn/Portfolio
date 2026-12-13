@@ -49,7 +49,7 @@
   z-index: var(--portfolio-header-layer); width: calc(100% - var(--content-padding-mobile) * 2); max-width: var(--portfolio-column-width); height: var(--portfolio-control-size); margin-inline: auto; pointer-events: none; background: var(--bg-fill);
   transition: --header-morph var(--header-transition), max-width var(--header-transition);
 }
-@media (min-width: 768px) {
+@media (min-width: 641px) {
   .portfolio-header[data-collapsed] { max-width: calc(var(--portfolio-column-width) - var(--header-narrow-inset)); }
 }
 .portfolio-header > :not(.header-fill) { pointer-events: auto; }
@@ -149,7 +149,7 @@
 .feed-projects > [hidden] { display: none; }
 .feed-projects { display: flex; flex-direction: column; gap: var(--portfolio-feed-gap); margin: 0; padding: 0; list-style: none; }
 
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .portfolio-v4 { max-width: none; padding: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)) 0 var(--portfolio-mobile-bottom); }
   /* Safari samples the top 4px, including transparent hit areas. Extend the 44px targets down from the bar. */
   .portfolio-header :is(.header-avatar, .header-bot, .header-identity[href])::before { inset-block: 0 auto; height: var(--portfolio-hit-size); }
@@ -185,6 +185,6 @@
 
 /* At desktop widths both paragraphs end at the right edge of the name field. */
 .portfolio-v4 .portfolio-reading { padding-inline: var(--content-padding-mobile) var(--portfolio-navigation-space); }
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .portfolio-v4 .portfolio-reading { padding-inline-end: var(--content-padding-mobile); }
 }

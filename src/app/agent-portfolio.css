@@ -35,7 +35,7 @@
 .agent-back-to-top { justify-self: end; white-space: nowrap; }
 .agent-back-to-top a { color: var(--text-primary); --inspect-color-token: text-primary; }
 .agent-footer > .agent-row:last-child .agent-row-number { align-self: center; }
-@media (min-width: 768px) {
+@media (min-width: 641px) {
   .agent-document { --agent-indent: var(--agent-row-indent); }
   .portfolio-v4:is(:has(#portfolio-md[data-active="true"]), :has(.portfolio-panels[data-page-hairlines])) { position: relative; min-height: 100svh; }
   /* Filled edges retain half-pixel geometry in Chromium, which rounds thin borders up. */
@@ -45,10 +45,10 @@
   .agent-row { grid-template-columns: var(--agent-row-gutter) minmax(0, 1fr); padding-inline: var(--content-padding-mobile); }
   .agent-row:focus-within { background: var(--bg-secondary-fill); }
 }
-@media (min-width: 768px) and (hover: hover) {
+@media (min-width: 641px) and (hover: hover) {
   .agent-row:hover { background: var(--bg-secondary-fill); }
 }
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   /* Same 12px number gap as desktop; the document padding supplies the 12px edge inset the desktop rows get from their own padding. */
   .agent-document { padding-inline: var(--content-padding-mobile); }
   .agent-project { scroll-margin-top: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)); }

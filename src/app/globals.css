@@ -41,7 +41,7 @@
     line-height: calc(var(--fallback-font-size) * 1.35) !important;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 641px) {
     body {
       --fallback-font-size: 16px;
     }
@@ -65,7 +65,7 @@
   letter-spacing: -0.12px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 641px) {
   .type-mono-responsive {
     font-size: 14px;
     letter-spacing: -0.14px;
@@ -536,7 +536,7 @@ img.loading-image-error { visibility: hidden; }
 .footer-palette i:nth-child(4) { background: #a5f3c1; }
 .footer-palette i:nth-child(5) { background: rgba(0, 0, 0, 0.08); }
 
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .portfolio-work {
     gap: 8px;
   }
@@ -729,7 +729,7 @@ body:has(.project-focus-root) .homepage-project-overlay { visibility: hidden; }
 }
 .project-card-panel.is-open h3, .project-card-panel.is-open li { opacity: 1; transition-delay: calc(var(--card-row-enter, 0) * var(--card-row-stagger, 0ms)); }
 .project-card-panel.is-open a { pointer-events: auto; }
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .project-card-panel { padding: var(--project-info-inset-mobile); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -740,10 +740,10 @@ body:has(.project-focus-root) .homepage-project-overlay { visibility: hidden; }
 .portfolio-v3 .portfolio-socials a { --inspect-color-token: text-secondary; color: var(--text-secondary); }
 .homepage-spotify { --spotify-reveal: 0px; --badge-cutout-left: 16px; --badge-cutout-right: calc(48px + var(--spotify-reveal)); --badge-cutout-depth: 16px; display: flex; position: relative; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 48px 0 0; padding: 24px var(--content-padding) var(--content-padding); }
 .homepage-spotify::before { transition: clip-path var(--motion-duration) var(--motion-ease); }
-@media (min-width: 768px) {
+@media (min-width: 641px) {
   .homepage-spotify:focus-visible { --spotify-reveal: 28px; }
 }
-@media (hover: hover) and (min-width: 768px) {
+@media (hover: hover) and (min-width: 641px) {
   .homepage-spotify:hover { --spotify-reveal: 28px; }
 }
 .homepage-album-badge { position: absolute; top: -14px; left: 18px; width: calc(28px + var(--spotify-reveal)); isolation: isolate; overflow: hidden; transition: width var(--motion-duration) var(--motion-ease); }
@@ -770,7 +770,7 @@ body:has(.project-focus-root) .homepage-project-overlay { visibility: hidden; }
 .homepage-track-time-reserve { visibility: hidden; }
 .bio-expand-word { display: inline; border: 0; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .bio-expanded-word { display: inline; }
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .portfolio-v3 { padding: 0; }
   .portfolio-v3 .portfolio-intro { width: 100%; margin-bottom: 72px; padding: 8px 12px 0; }
   .portfolio-v3 .work-toolbar { padding: 0 12px; }
@@ -795,7 +795,7 @@ body:has(.project-focus-root) .homepage-project-overlay { visibility: hidden; }
   0%, 40%, 60%, 100% { opacity: 1; }
   45%, 55% { opacity: 0; }
 }
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   .homepage-track { overflow-x: auto; scrollbar-width: none; }
   .homepage-track::-webkit-scrollbar { display: none; }
   .homepage-track.is-overflowing .homepage-track-marquee { animation: none; }
@@ -818,7 +818,7 @@ body:has(.project-focus-root) .homepage-project-overlay { visibility: hidden; }
 .homepage-project-media[data-media-alpha]:has(video[data-alpha-format="h264"]) .project-preview-poster { background: var(--bg-secondary-fill); }
 /* Beneath the media in every state: sharing its layer, this later body child covered a retained matte until the alpha frame arrived. It stays above the page backdrop by document order. */
 .project-focus-media-backdrop { display: none; position: fixed; left: 0; top: 0; transform-origin: top left; z-index: var(--project-focus-layer); background: var(--bg-secondary-fill); pointer-events: none; }
-@media (min-width: 768px) {
+@media (min-width: 641px) {
   .project-focus-media-backdrop { display: block; }
   /* A retained mobile matte stays below the bar until the first transparent desktop frame arrives. */
   .homepage-project-media[data-media-alpha][data-focus-media]:not(:has(video[data-alpha-format="h264"])) { z-index: var(--project-focus-alpha-media-layer); background: transparent; }
@@ -840,7 +840,7 @@ html:has(.project-focus-root[data-disable-overscroll]), body:has(.project-focus-
 .project-focus-panel { width: 100%; max-width: var(--project-focus-column-width); margin-inline: auto; }
 .project-focus-media-slot { position: relative; width: 100%; aspect-ratio: 1; }
 /* The native wheel target stays on the stationary scroller while the content pages inside it. */
-@media (min-width: 768px) {
+@media (min-width: 641px) {
   .project-focus-scroll > .project-focus-panel { pointer-events: none; }
   .project-focus-scroll .project-focus-details a { pointer-events: auto; }
 }
@@ -858,7 +858,7 @@ html:has(.project-focus-root[data-disable-overscroll]), body:has(.project-focus-
 .project-focus-action::before { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 100%; height: 100%; min-width: var(--project-focus-hit-size); min-height: var(--project-focus-hit-size); }
 /* Safari may treat first programmatic focus as keyboard focus even after a pointer activation. */
 .project-focus-action:focus { outline: none; }
-@media (min-width: 768px) and (hover: hover) {
+@media (min-width: 641px) and (hover: hover) {
   .project-focus-action:hover { background: var(--text-primary); --inspect-color-token: bg-secondary-fill; color: var(--bg-secondary-fill); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -866,7 +866,7 @@ html:has(.project-focus-root[data-disable-overscroll]), body:has(.project-focus-
 }
 /* Opaque samplers stay above the overlay at native fixed edges in every Safari toolbar layout. */
 .project-focus-edge, .safari-edge-test { display: none; position: fixed; left: 0; right: 0; z-index: var(--project-focus-edge-layer); pointer-events: none; }
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .project-focus-edge, .safari-edge-test { display: block; }
   .project-focus-edge-top, .safari-edge-test-top { top: 0; height: max(var(--project-focus-edge-size), var(--viewport-safe-top)); }
   .project-focus-edge-bottom, .safari-edge-test-bottom { bottom: 0; height: max(var(--project-focus-edge-size), var(--viewport-safe-bottom)); }
@@ -913,13 +913,13 @@ html:has(.project-focus-root[data-disable-overscroll]), body:has(.project-focus-
 /* Once the globe has re-formed around the returned glyphs, the ring steps aside after the globe's fade-in. */
 .glyph-exit.is-reformed > * { visibility: hidden; transition: visibility 0s var(--motion-duration); }
 /* Desktop: the globe sits in the middle of the footer's content box. */
-@media (min-width: 768px) {
+@media (min-width: 641px) {
   .portfolio-footer { position: relative; }
   .glyph-globe-row { position: absolute; inset: 0 var(--content-padding) var(--content-padding); margin: 0; align-items: center; pointer-events: none; }
   .glyph-globe { pointer-events: auto; }
 }
 /* 32px above the globe on mobile, counting the footer's own row gap. */
-@media (max-width: 767px) { .glyph-globe-row { margin-top: calc(32px - var(--footer-row-gap)); } }
+@media (max-width: 640px) { .glyph-globe-row { margin-top: calc(32px - var(--footer-row-gap)); } }
 /* Swarm letters float over the viewport; the original text keeps updating underneath with its characters masked. */
 .glyph-swarm-layer { position: fixed; inset: 0; z-index: 1500; overflow: clip; pointer-events: none; }
 .glyph-swarm-glyph { z-index: 1; position: absolute; left: 0; top: 0; display: block; white-space: pre; transform-origin: center; will-change: transform; }
@@ -981,18 +981,18 @@ html:has(.project-focus-root[data-disable-overscroll]), body:has(.project-focus-
 .palette-lab-bottom { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
 .palette-lab-bottom button { border: 0; padding: 4px 0; background: none; --inspect-color-token: text-secondary; color: var(--text-secondary); }
 .palette-lab.is-collapsed { width: 180px; }
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .palette-lab { left: 12px; bottom: 12px; width: 300px; max-width: calc(100vw - 24px); max-height: min(620px, 75dvh); }
   .palette-quiz-swatch { height: 20px; }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .homepage-card.is-expanded { grid-column: 1 / -1; }
   .homepage-project-overlay { top: var(--project-info-inset-mobile); left: var(--project-info-inset-mobile); }
 }
 
 .homepage-identity-frame { --avatar-size: 28px; position: relative; display: block; width: var(--avatar-size); height: var(--avatar-size); flex: 0 0 var(--avatar-size); }
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .homepage-identity-frame { --avatar-size: 24px; }
 }
 
@@ -1004,10 +1004,10 @@ html:has(.project-focus-root[data-disable-overscroll]), body:has(.project-focus-
 .album-artwork-flash { position: absolute; inset: 0; opacity: 0; }
 
 /* The selected footer is permanent. */
-@media (min-width: 768px) {
+@media (min-width: 641px) {
   .footer-office-name { font: inherit; letter-spacing: inherit; }
 }
-@media (max-width: 767px) {
+@media (max-width: 640px) {
   .portfolio-v3 .portfolio-footer {
     margin-top: 0;
     padding: calc(var(--content-padding) + var(--page-frame)) var(--content-padding-mobile) 0;

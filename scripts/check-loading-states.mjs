@@ -7,7 +7,7 @@ const origin = process.argv[2] ?? "http://localhost:3100";
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 try {
   for (const width of [1440, 393]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: width < 768, hasTouch: width < 768 });
+    const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: width <= 640, hasTouch: width <= 640 });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));

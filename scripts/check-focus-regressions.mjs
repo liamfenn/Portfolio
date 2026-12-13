@@ -6,7 +6,7 @@ const origin = process.argv[2] ?? "http://localhost:3102";
 const browser = await webkit.launch({ headless: true });
 try {
   for (const width of [1440, 393]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2, isMobile: width < 768, hasTouch: width < 768 });
+    const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2, isMobile: width <= 640, hasTouch: width <= 640 });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));

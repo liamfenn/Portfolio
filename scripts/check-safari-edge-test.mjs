@@ -6,7 +6,7 @@ const origin = process.argv[2] ?? "http://localhost:3100";
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 try {
   for (const width of [393, 1440]) {
-    const mobile = width < 768;
+    const mobile = width <= 640;
     const page = await browser.newPage({ viewport: { width, height: 650 }, isMobile: mobile, hasTouch: mobile });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));

@@ -39,7 +39,7 @@ The older frame/grid rules below apply to secondary pages and retained v3 compon
 
 - **Page frame:** 8px around the page (`--page-frame`); text sections add 16px inside it
   (`--content-padding`), or 12px on mobile.
-- **Breakpoint:** 768px. Mobile is a real layout, not a squeezed desktop: check both.
+- **Breakpoint:** 640px (mobile is 640px and narrower, desktop 641px and up), matching the desktop frame. Mobile is a real layout, not a squeezed desktop: check both.
 - **Section rhythm:** large steps between sections (96 / 72 / 48 / 32px), small gaps inside them (2–16px).
 - **Alignment is deliberate.** Menus line up with what they extend: the sort options with the current sort
   text, the grid options with the label's right edge. Measure alignment; don't eyeball it.

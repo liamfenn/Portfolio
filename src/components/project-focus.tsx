@@ -234,7 +234,7 @@ export function ProjectFocus({ selection, neighbors, onClose, onClosing, onNavig
   // Vertical swipes belong to native scrolling, which cancels pointer events, so this listens to touches.
   useLayoutEffect(() => {
     const scroller = scrollRef.current!;
-    const mobile = matchMedia("(max-width: 767px)");
+    const mobile = matchMedia("(max-width: 640px)");
     let start: { x: number; y: number; scrollTop: number } | null = null;
     const touchStart = (event: TouchEvent) => {
       const touch = event.touches[0];

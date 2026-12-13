@@ -6,7 +6,7 @@ const origin = process.argv[2] ?? "http://localhost:3115";
 const browser = await webkit.launch();
 try {
   for (const width of [393, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 2, isMobile: width < 768, hasTouch: width < 768 });
+    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 2, isMobile: width <= 640, hasTouch: width <= 640 });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(`${origin}/?inspect=off&projects=focus`);
@@ -115,7 +115,7 @@ try {
       await settledVideo();
     }
     assert.ok(await page.evaluate(() => window.__mediaMoves === 0 && window.__sources.every(({ media, parent }) => media.parentElement === parent)));
-    await page.setViewportSize({ width: width < 768 ? 430 : 1280, height: 850 });
+    await page.setViewportSize({ width: width <= 640 ? 430 : 1280, height: 850 });
     await page.waitForFunction(() => {
       const media = document.querySelector('[data-focus-media="current"]').getBoundingClientRect();
       const slot = document.querySelector(".project-focus-scroll .project-focus-media-slot").getBoundingClientRect();
@@ -125,7 +125,7 @@ try {
     await page.screenshot({ path: `/tmp/stable-focus-${width}.png` });
     await page.getByRole("button", { name: "Close", exact: true }).click();
     await page.waitForFunction(() => document.querySelector(".project-focus-root")?.dataset.exit === "media");
-    await page.setViewportSize({ width: width < 768 ? 393 : 1440, height: 900 });
+    await page.setViewportSize({ width: width <= 640 ? 393 : 1440, height: 900 });
     await page.getByRole("dialog").waitFor({ state: "detached" });
     assert.equal(await page.locator("[data-focus-media]").count(), 0);
     await tile.click(); await settledVideo();

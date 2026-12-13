@@ -34,7 +34,7 @@ export function ProjectPreviewVideo({ asset, priority = false }: { asset: Portfo
     <img ref={posterAttachImage} onLoad={posterOnLoad} onError={posterOnError}
       className={`project-preview-poster${posterFailed ? " loading-image-error" : ""}`} crossOrigin="anonymous" src={mediaUrl(asset.poster)}
       srcSet={asset.posters?.map(poster => `${mediaUrl(poster.src)} ${poster.width}w`).join(", ")}
-      sizes="auto, (max-width: 767px) 100vw, 33vw" width={asset.width} height={asset.height}
+      sizes="auto, (max-width: 640px) 100vw, 33vw" width={asset.width} height={asset.height}
       alt="" aria-hidden="true" loading="lazy" decoding="async" />
   </span>;
 }

@@ -38,7 +38,7 @@ try {
     // Visible clips plus VIDEO_POLICY.upcoming (2) tiles ahead of the scroll.
     assert.ok(initial.filter(video => video.src).length <= visible + 2);
     assert.ok(initial.some(video => !video.src));
-    if (width < 768) {
+    if (width <= 640) {
       await page.locator(".project-grid").evaluate(grid => grid.style.setProperty("--project-mobile-columns", "2"));
       await page.waitForFunction(() => {
         const visible = [...document.querySelectorAll("video")].filter(video => {
@@ -54,7 +54,7 @@ try {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.waitForFunction(() => document.querySelector('video[data-frame-ready="true"]'));
     await page.getByRole("button", { name: "6 columns", exact: true }).click();
-    if (width >= 768) {
+    if (width > 640) {
       await page.waitForFunction(() => {
         const visible = [...document.querySelectorAll("video")].filter(video => {
           const box = video.getBoundingClientRect();
@@ -70,7 +70,7 @@ try {
     await page.getByRole("button", { name: "1 columns", exact: true }).click();
     const last = page.locator("video").last();
     await last.scrollIntoViewIfNeeded();
-    await page.waitForFunction(expected => document.querySelectorAll("video")[11].videoWidth === expected && document.querySelectorAll("video")[11].dataset.frameReady === "true", width < 768 ? 800 : 1600);
+    await page.waitForFunction(expected => document.querySelectorAll("video")[11].videoWidth === expected && document.querySelectorAll("video")[11].dataset.frameReady === "true", width <= 640 ? 800 : 1600);
     await page.waitForTimeout(16_000);
     // Loaded clips stay attached while offscreen (up to VIDEO_POLICY.retain), so returning never reloads.
     // A load interrupted by the column change may release, so allow one.

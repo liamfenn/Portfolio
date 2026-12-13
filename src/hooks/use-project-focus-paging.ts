@@ -82,7 +82,7 @@ export function useProjectFocusPaging({ rootRef, pagesRef, scrollRef, selection,
     const remaining = Math.max(0, 1 - Math.abs(outgoing.offset) / outgoing.width);
     const options = { duration: reduced ? 0 : Math.max(minimum, duration * remaining), easing: `cubic-bezier(${tokens.getPropertyValue("--project-focus-ease").trim()})`, fill: "both" as const };
     // Keep the desktop wheel's scroll container stationary, including its native scrolling layer.
-    const desktop = matchMedia("(min-width: 768px)").matches;
+    const desktop = matchMedia("(min-width: 641px)").matches;
     const incomingTarget = desktop ? scrollRef.current!.querySelector<HTMLElement>(".project-focus-panel")! : scrollRef.current!;
     const outgoingTarget = desktop ? outgoing.snapshot.querySelector<HTMLElement>(".project-focus-panel")! : outgoing.snapshot;
     const incomingMedia = current.current.selection.trigger.querySelector<HTMLElement>(".homepage-project-media")!;
@@ -108,7 +108,7 @@ export function useProjectFocusPaging({ rootRef, pagesRef, scrollRef, selection,
 
   useLayoutEffect(() => {
     const root = rootRef.current!, scroller = scrollRef.current!;
-    const mobile = matchMedia("(max-width: 767px)"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = matchMedia("(max-width: 640px)"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const slop = () => parseFloat(getComputedStyle(root).getPropertyValue("--page-frame"));
     const reset = () => {
       const moving = gesture.current;
