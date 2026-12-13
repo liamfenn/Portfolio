@@ -24,6 +24,11 @@
 .portfolio-collection-copy { display: flex; align-items: center; flex: 1; min-width: 0; gap: var(--player-track-mobile-gap); padding-left: var(--portfolio-panel-padding); }
 .portfolio-collection-title { flex: 1; color: var(--text-primary); --inspect-color-token: text-primary; }
 .portfolio-collection-count { color: var(--text-muted); --inspect-color-token: text-muted; }
+/* Debug layout (767:15581): flush rows with alternate fills. Touching rows can't each hold a 44px target without overlapping, so hits match the row. */
+[data-collections-layout="striped"] .portfolio-collections { gap: 0; padding-inline: 0; }
+[data-collections-layout="striped"] .portfolio-collections a::before { inset-block: 0; }
+[data-collections-layout="striped"] .portfolio-collection-copy { align-self: stretch; padding-right: var(--content-padding-mobile); }
+[data-collections-layout="striped"] .portfolio-collections li:nth-child(even) .portfolio-collection-copy { background: var(--bg-secondary-fill); }
 .portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-section-gap); padding: 0 var(--content-padding-mobile); }
 .portfolio-v4 .footer-office-name { font: inherit; letter-spacing: inherit; }
 .portfolio-v4 .glyph-globe-row {

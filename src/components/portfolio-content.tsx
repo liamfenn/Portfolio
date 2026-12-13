@@ -18,7 +18,7 @@ function PortfolioPanel({ tab, active, children }: { tab: PortfolioTab; active: 
 }
 
 export function PortfolioContent({ work, markdown }: { work: ReactNode; markdown: ReactNode }) {
-  const { pageTransitionMode, pageHairlines } = usePortfolioExperiments();
+  const { pageTransitionMode, pageHairlines, stripedCollections } = usePortfolioExperiments();
   const tab = tabForPath(usePathname());
   const reducedMotion = useReducedMotionPreference();
   const panels = useRef<HTMLDivElement>(null);
@@ -50,7 +50,7 @@ export function PortfolioContent({ work, markdown }: { work: ReactNode; markdown
   }, [transition, pageTransitionMode, finishPhase]);
   return <>
     <PortfolioHeader tab={tab} />
-    <div ref={panels} className="portfolio-panels" data-page-hairlines={pageHairlines || undefined} inert={transition.phase === "exit"} data-direction={tab === "md" ? "next" : "previous"} data-phase={transition.phase} data-transition-mode={pageTransitionMode}
+    <div ref={panels} className="portfolio-panels" data-page-hairlines={pageHairlines || undefined} data-collections-layout={stripedCollections ? "striped" : undefined} inert={transition.phase === "exit"} data-direction={tab === "md" ? "next" : "previous"} data-phase={transition.phase} data-transition-mode={pageTransitionMode}
       onAnimationEnd={event => {
         if (event.target instanceof Element && event.target.matches('.portfolio-panel[data-active="true"]')) finishPhase(transition.phase, transition.tab);
       }}>

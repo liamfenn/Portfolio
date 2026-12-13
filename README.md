@@ -115,6 +115,7 @@ It works on the homepage and the palette lab:
 - **Theme** cycles System, Dark and Light, with no persistent visitor setting or public toggle.
 - **Bot colors** previews changing palette eyes on the page/selected surface (default), white eyes on a fixed palette background, or white eyes on a changing palette background. The rejected mono-tab experiment has been removed.
 - **Full-width bar** keeps the desktop header at 640px on both pages. By default it narrows to 592px when project media reaches it on Home or when Agents scrolls. The toggle leaves the project label and date behavior intact and resets on reload.
+- **Collections** switches the Cosmos list between Inset (default: 12px side insets and gaps between rows) and Striped (Figma 767:15581): full-width touching rows with the secondary fill on every other row. Striped hit areas match the row height rather than 44px, because touching rows can't hold 44px targets without overlapping. It applies on desktop and mobile and resets on reload.
 - **Extra bottom space** in the avatar menu sets desktop page bottom padding to 32px instead of 8px
   (48px below the footer content instead of 24px).
   It starts off on each page load and does not affect mobile.

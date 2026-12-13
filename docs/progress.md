@@ -5,6 +5,10 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Striped collections toggle (2026-12-12)**
+- Added a Collections debug toggle for the inspiration layout in Figma 767:15581. In this layout the rows run the full width of the frame with no gaps and the secondary fill on rows two and four. The copy keeps 10px/12px padding and the 18px gap below the paragraph. Inset remains the default. The design's #f7f8fa fill maps to `--bg-secondary-fill` (#f6f8fa). The frame's attire and interiors counts are swapped, so the corrected December 10 counts stay.
+- Striped hit areas match the 32px rows (28px on mobile) to avoid overlapping targets. Chromium and WebKit measurements at 1440px and 393px matched the frame.
+
 **Header crossfade, Agents home link and player gap (2026-12-12)**
 - Fixed the flicker in the header morph. The name finished fading out halfway through and the company only started fading in there. Because the ease is fastest at that point, the bar had no text for a frame or two. The two labels now crossfade with opacities that add up to 1, and each blurs as it leaves. Per-frame sampling in Chromium and WebKit found no blank frames. The header effects check now asserts the complementary crossfade, replacing the earlier rule that the labels never overlap.
 - The `liam.md` home link on Agents now uses the shared color glitch on hover and keyboard focus.
