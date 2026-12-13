@@ -70,6 +70,23 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await page.locator(".homepage-card").count(), 11);
       assert.equal(await page.locator(".feed-projects > *").count(), 11);
       assert.equal(await page.locator(".portfolio-feed + .portfolio-inspiration + .portfolio-endmatter").count(), 1);
+      const checkMobileEdge = async () => {
+        if (!mobile) return;
+        const edge = await nav.evaluate(bar => {
+          const bounds = bar.getBoundingClientRect();
+          const controls = [...bar.querySelectorAll(".header-avatar, .header-home, .header-bot, .header-company[href]")]
+            .filter(node => !node.closest("[inert]"));
+          return controls.map(node => {
+            const box = node.getBoundingClientRect();
+            const target = getComputedStyle(node, "::before");
+            const hit = document.elementFromPoint(box.left + box.width / 2, bounds.top - 1);
+            return [bounds.top, box.top + parseFloat(target.top), parseFloat(target.height), bar.contains(hit)];
+          });
+        });
+        assert.ok(edge.length);
+        for (const target of edge) assert.deepEqual(target, [5, 5, 44, false]);
+      };
+      await checkMobileEdge();
       await shot("intro");
       const checkBar = async (top, collapsed) => {
         await page.evaluate(y => scrollTo({ top: y, behavior: "instant" }), top);
@@ -83,6 +100,7 @@ for (const engine of [chromium, webkit]) {
       await checkBar(gridStart - 1, false);
       await checkBar(gridStart, true);
       assert.ok(await nav.locator(".header-period").isVisible());
+      await checkMobileEdge();
       await shot("work-collapsed");
       await checkBar(gridStart - 1, false);
       const inspiration = page.locator(".portfolio-inspiration");
@@ -159,6 +177,7 @@ for (const engine of [chromium, webkit]) {
       await checkBar(250, true);
       assert.equal(await bot.getAttribute("aria-current"), "page");
       assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
+      await checkMobileEdge();
       await shot("reader-collapsed");
       await activate(home);
       await page.waitForURL(`${origin}/`);

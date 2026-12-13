@@ -157,7 +157,8 @@
 @media (max-width: 767px) {
   .portfolio-v4 { max-width: none; padding: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)) 0 var(--portfolio-mobile-bottom); }
   .portfolio-inspiration { --portfolio-control-size: var(--portfolio-control-mobile-size); }
-  /* Safari tints its top area from opaque fixed elements near the edge. At 4px below the safe area it pulls the bar's gray; 5px, tested on an iPhone, stays clear. */
+  /* Safari samples the top 4px, including transparent hit areas. Extend the 44px targets down from the bar. */
+  .portfolio-header :is(.header-avatar, .header-home, .header-bot, .header-company[href])::before { inset-block: 0 auto; height: var(--portfolio-hit-size); }
   .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); max-width: none; top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }
   .portfolio-player { --portfolio-control-size: var(--portfolio-control-mobile-size); --player-track-gap: var(--player-track-mobile-gap); width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
   .portfolio-feed { margin-top: var(--portfolio-mobile-section-gap); }

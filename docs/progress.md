@@ -5,6 +5,10 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Mobile Safari top edge (2026-12-12)**
+- Reproduced the solid white cutoff on Agents in iPhone 18 Pro Simulator Safari (iOS 27.2). The Home link’s transparent tap area extended 8px above the visible bar and reached the top center of the viewport. Mobile header targets now start with the visible bar and extend downward to keep their 44px height. The 5px top offset and desktop layout stay unchanged.
+- Confirmed native blur on the intro, project media and Agents across scroll positions and navigation in Simulator Safari. Physical hardware remains unverified. Added Chromium and WebKit checks for hit geometry and the clear top edge. All 130 unit tests, TypeScript, touched-file lint, navigation checks and production build passed.
+
 **References after work (2026-12-12)**
 - Home now keeps all eleven projects together. The references paragraph and Cosmos links follow the last project before contacts, the music player and footer. Used the 18px paragraph-to-list gap in 765:15353 and kept the corrected collection counts from December 10.
 - The navigation check measures each project gap, all four section gaps (44px desktop, 32px mobile), the 12px gutters, cover sizes, link destinations and the header at both ends of the grid. Chromium and WebKit passed at 1440px and 393px. Unit tests, TypeScript, touched-file lint and the production build passed.
