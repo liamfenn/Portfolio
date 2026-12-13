@@ -68,7 +68,8 @@ for (const engine of [chromium, webkit]) {
       assert.equal(geometry.bio, mobile ? width - 24 : 592);
       assert.match(await page.locator(".portfolio-bio p").nth(1).innerText(), /^I’m a minimalist\..*novel interaction patterns to emerge\.$/);
       assert.equal(await page.locator(".homepage-card").count(), 11);
-      assert.equal(await page.locator(".feed-projects > .portfolio-inspiration:nth-child(5) + .homepage-card").count(), 1);
+      assert.equal(await page.locator(".feed-projects > *").count(), 11);
+      assert.equal(await page.locator(".portfolio-feed + .portfolio-inspiration + .portfolio-endmatter").count(), 1);
       await shot("intro");
       const checkBar = async (top, collapsed) => {
         await page.evaluate(y => scrollTo({ top: y, behavior: "instant" }), top);
@@ -98,26 +99,33 @@ for (const engine of [chromium, webkit]) {
           intro: [paragraphs[1].top - paragraphs[0].bottom, paragraphs[2].top - paragraphs[1].bottom],
           copyInsets: [copy.left + parseFloat(getComputedStyle(document.querySelector(".portfolio-inspiration p")).paddingLeft) - intro.left,
             copy.right - parseFloat(getComputedStyle(document.querySelector(".portfolio-inspiration p")).paddingRight) - intro.right],
-          collection: [copy.top - cards[3].bottom, rows[0].top - copy.bottom, rows[1].top - rows[0].bottom, cards[4].top - rows.at(-1).bottom],
+          projectGaps: cards.slice(1).map((card, index) => card.top - cards[index].bottom),
+          collection: [rows[0].top - copy.bottom, ...rows.slice(1).map((row, index) => row.top - rows[index].bottom)],
           covers: [...document.querySelectorAll(".portfolio-collection-image img")].map(img => [img.width, img.height]),
           insets: [rows[0].left - cards[0].left, cards[0].right - rows[0].right],
-          end: [contacts.top - cards.at(-1).bottom, player.top - contacts.bottom, footer.top - player.bottom],
+          end: [copy.top - cards.at(-1).bottom, contacts.top - rows.at(-1).bottom, player.top - contacts.bottom, footer.top - player.bottom],
           player: player.width,
         };
       });
       assert.deepEqual(metrics.intro, [16, mobile ? 18 : 20]);
       assert.deepEqual(metrics.copyInsets, [0, 0]);
-      assert.deepEqual(metrics.collection, mobile ? [16, 16, 4, 16] : [20, 18, 4, 20]);
+      assert.deepEqual(metrics.projectGaps, Array(10).fill(mobile ? 4 : 8));
+      assert.deepEqual(metrics.collection, [18, 4, 4, 4, 4]);
       assert.deepEqual(metrics.covers, Array(5).fill(mobile ? [28, 28] : [32, 32]));
       assert.deepEqual(metrics.insets, [12, 12]);
-      assert.deepEqual(metrics.end, Array(3).fill(mobile ? 32 : 44));
+      assert.deepEqual(metrics.end, Array(4).fill(mobile ? 32 : 44));
       assert.equal(metrics.player, mobile ? width - 24 : 640);
       await checkBar(await page.evaluate(() => scrollY), true);
       assert.deepEqual(await inspiration.locator("a").evaluateAll(links => links.map(link => new URL(link.href).pathname)),
         ["gfx", "attire", "objects", "interiors1", "interface"].map(name => "/notliam/" + name));
       await page.waitForTimeout(500);
       await shot("references");
-      await checkBar(await inspiration.evaluate(node => node.getBoundingClientRect().top + scrollY), false);
+      // A short viewport lets the final project scroll fully past the bar.
+      await page.setViewportSize({ width, height: 480 });
+      const gridEnd = await nav.evaluate(node => document.querySelector(".feed-projects").getBoundingClientRect().bottom - node.getBoundingClientRect().bottom + scrollY);
+      await checkBar(gridEnd - 1, true);
+      await checkBar(gridEnd, false);
+      await page.setViewportSize({ width, height: 852 });
       await page.evaluate(() => scrollTo(0, 0));
       await page.waitForTimeout(400);
       await page.evaluate(() => { window.__media = [...document.querySelectorAll(".homepage-project-media")]; });

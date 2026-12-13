@@ -44,7 +44,7 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
       const line = bar.getBoundingClientRect().bottom;
       let project = null;
       if (!agent && feed.getBoundingClientRect().bottom > line) {
-        // Keep the previous label across small gaps, but clear it over the collections.
+        // Keep the previous label across the gaps between projects.
         for (const item of items) {
           if (item.getBoundingClientRect().top > line) break;
           project = PROJECTS.find(project => project.id === item.dataset.projectId) ?? null;

@@ -5,6 +5,10 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**References after work (2026-12-12)**
+- Home now keeps all eleven projects together. The references paragraph and Cosmos links follow the last project before contacts, the music player and footer. Used the 18px paragraph-to-list gap in 765:15353 and kept the corrected collection counts from December 10.
+- The navigation check measures each project gap, all four section gaps (44px desktop, 32px mobile), the 12px gutters, cover sizes, link destinations and the header at both ends of the grid. Chromium and WebKit passed at 1440px and 393px. Unit tests, TypeScript, touched-file lint and the production build passed.
+
 **Header motion (2026-12-12)**
 - The bar uses the shared 300ms timing on Home and Agents. On Home, one reversible transition moves the fill and label together, fades out the portrait and bot, then reveals the company. The name clears the portrait even when scrolling back halfway through the transition.
 - The date fades in over 180ms after the bar settles and fades out on return. Text scrambles only between projects. Collapse thresholds, widths and mobile gutters stay the same.

@@ -9,12 +9,12 @@
 .portfolio-v4 .portfolio-bio { width: 100%; max-width: none; text-wrap: wrap; }
 .portfolio-v4 .portfolio-bio p + p { margin-top: var(--portfolio-paragraph-gap); }
 .portfolio-v4 .portfolio-bio p:last-child { margin-top: var(--type-body-leading); }
-.portfolio-v4 .homepage-contact { margin-top: var(--portfolio-section-gap); }
+.portfolio-inspiration, .portfolio-v4 .homepage-contact { margin-top: var(--portfolio-section-gap); }
 .portfolio-v4 .homepage-contact, .portfolio-v4 .portfolio-socials { display: flex; flex-direction: column; gap: var(--project-info-gap); }
 .portfolio-v4 .homepage-contact a { width: 50%; }
 .portfolio-v4 .portfolio-socials a { color: var(--text-secondary); --inspect-color-token: text-secondary; }
 .portfolio-endmatter { padding-inline: var(--content-padding-mobile); }
-.portfolio-inspiration { display: flex; flex-direction: column; gap: var(--portfolio-collection-gap); padding-block: var(--content-padding-mobile); }
+.portfolio-inspiration { display: flex; flex-direction: column; gap: var(--portfolio-collection-gap); }
 .portfolio-inspiration > p { margin: 0; color: var(--text-secondary); --inspect-color-token: text-secondary; }
 .portfolio-collections { display: flex; flex-direction: column; gap: var(--portfolio-mobile-feed-gap); margin: 0; padding-inline: var(--content-padding-mobile); list-style: none; }
 .portfolio-collections a { position: relative; display: flex; align-items: center; min-height: var(--portfolio-control-size); }
@@ -156,13 +156,13 @@
 
 @media (max-width: 767px) {
   .portfolio-v4 { max-width: none; padding: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)) 0 var(--portfolio-mobile-bottom); }
-  .portfolio-inspiration { --portfolio-control-size: var(--portfolio-control-mobile-size); gap: var(--portfolio-paragraph-gap); }
+  .portfolio-inspiration { --portfolio-control-size: var(--portfolio-control-mobile-size); }
   /* Safari tints its top area from opaque fixed elements near the edge. At 4px below the safe area it pulls the bar's gray; 5px, tested on an iPhone, stays clear. */
   .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); max-width: none; top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }
   .portfolio-player { --portfolio-control-size: var(--portfolio-control-mobile-size); --player-track-gap: var(--player-track-mobile-gap); width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
   .portfolio-feed { margin-top: var(--portfolio-mobile-section-gap); }
   .feed-projects { gap: var(--portfolio-mobile-feed-gap); }
-  .portfolio-v4 .homepage-contact { margin-top: var(--portfolio-mobile-section-gap); }
+  .portfolio-inspiration, .portfolio-v4 .homepage-contact { margin-top: var(--portfolio-mobile-section-gap); }
   .portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-mobile-section-gap); padding: 0 var(--content-padding-mobile); }
 }
 @media (prefers-reduced-motion: reduce) {
