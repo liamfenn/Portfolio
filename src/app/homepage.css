@@ -15,6 +15,8 @@
 /* A designer quote (770:15840) sits where the collections were; the fill spans the frame (full-bleed on mobile) and the text keeps the 12px reading inset. */
 .portfolio-quote { margin: 0; padding: var(--content-padding-mobile); background: var(--bg-secondary-fill); color: var(--text-secondary); --inspect-color-token: text-secondary; }
 .portfolio-quote p { margin: 0; }
+/* Debug layout (772:16167): the quote joins the last project with no gap, sharing its fill. */
+.portfolio-v4 [data-quote-under-work] .portfolio-quote { margin-top: 0; padding-top: var(--portfolio-quote-lead); }
 /* The marks are part of the quote's look (770:15840): single curly quotes, nothing nested. */
 .portfolio-quote q { quotes: "‘" "’"; }
 .portfolio-quote-attribution { font-style: normal; color: var(--text-muted); --inspect-color-token: text-muted; }

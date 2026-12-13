@@ -5,6 +5,9 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Quote placement toggle (2026-12-13)**
+- Added a "Quote: Separate / Under work" inspector toggle (Figma 772:16167). Under work drops the gap after the last project so the quote shares the card's fill, with 32px above the text and 12px on the other sides. The section gap to the contacts is unchanged. It's a `data-quote-under-work` attribute on `.portfolio-panels`. The 32px is a new token, `--portfolio-quote-lead`, aliased to `--portfolio-mobile-section-gap`, because no existing token has the role of space above a caption. Checked both states at desktop and mobile in Chrome and WebKit.
+
 **Quote block layout and a larger quote set (2026-12-13)**
 - Following the updated 770:15840, the quote is now the quote text, a blank line, then the attribution in `--text-muted` with no dash. It's marked up as `<q>` (single curly marks) and `<cite>` in one paragraph. The block is full-bleed on mobile.
 - The set grew to 24 quotes, three or four per designer, mostly on restraint, the essential and the ordinary, with a few more abstract lines (Kuramata on floating and glass, Fukasawa's "I see the world as still incomplete"). Every line is verbatim from the page in its `source` field. Years are left off where the page gives none. The list is ordered so consecutive loads, including the wrap back to the start, always change designer, and a unit test enforces that. Pawson's Architizer line is dated 1996, per Liam.

@@ -114,6 +114,7 @@ It works on the homepage and the palette lab:
 - **Page transition** chooses shrink / fade / blur (default) or slide alone, with no combined mode.
 - **Theme** cycles System, Dark and Light, with no persistent visitor setting or public toggle.
 - **Bot colors** previews changing palette eyes on the page/selected surface (default), white eyes on a fixed palette background, or white eyes on a changing palette background. The rejected mono-tab experiment has been removed.
+- **Quote** moves the designer quote between Separate (default: its own block 44px/32px after the work) and Under work (Figma 772:16167): joined to the last project with no gap, sharing its fill, with 32px above the text (`--portfolio-quote-lead`). Resets to Separate on reload.
 - **Full-width bar** keeps the desktop header at 640px on both pages. By default it narrows to 592px when project media reaches it on Home. Agents always stays at full width. The toggle leaves the project label and date behavior intact and resets on reload.
 - **Extra bottom space** in the avatar menu sets desktop page bottom padding to 32px instead of 8px
   (48px below the footer content instead of 24px).

@@ -201,6 +201,8 @@ body {
   --portfolio-sort-gap: 6px;
   --portfolio-sort-inset: 4px;
   --portfolio-mobile-section-gap: 32px;
+  /* Space above a quote attached to the last project (772:16164), so it reads as a caption to the whole feed rather than the card. */
+  --portfolio-quote-lead: var(--portfolio-mobile-section-gap);
   --portfolio-mobile-feed-top: 0px;
   --portfolio-mobile-feed-gap: 4px;
 }
