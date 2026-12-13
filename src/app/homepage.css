@@ -67,7 +67,7 @@
 }
 .portfolio-header > :not(.header-fill) { pointer-events: auto; }
 /* Hold the bar's own background until the fill has taken over; fading both at once let a quarter of the media flash through. Reversals restore it at once. */
-.portfolio-header.is-condensed {
+.portfolio-header.is-over-images {
   --header-morph: 1; background: transparent;
   transition: --header-morph var(--header-transition), max-width var(--header-transition), background-color var(--header-period-duration) var(--motion-ease) var(--header-morph-duration);
 }
@@ -76,7 +76,7 @@
   background: var(--bg-secondary-fill); pointer-events: none;
   transition: background-color var(--header-transition), backdrop-filter var(--header-transition);
 }
-.portfolio-header.is-condensed .header-fill { background: var(--header-translucent-fill); -webkit-backdrop-filter: blur(var(--header-translucent-blur)); backdrop-filter: blur(var(--header-translucent-blur)); }
+.portfolio-header.is-over-images .header-fill { background: var(--header-translucent-fill); -webkit-backdrop-filter: blur(var(--header-translucent-blur)); backdrop-filter: blur(var(--header-translucent-blur)); }
 .header-avatar { position: absolute; z-index: 2; top: 0; left: 0; display: flex; width: var(--portfolio-control-size); height: var(--portfolio-control-size); border: 0; padding: 0; background: transparent; }
 .portfolio-header :is(.header-avatar, .header-bot) {
   /* The bot link must not add the site-wide hover fade to the shared motion. */
@@ -86,7 +86,7 @@
   filter: blur(calc(var(--header-pop-blur) * var(--header-controls-out)));
 }
 .header-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.portfolio-header.is-condensed :is(.header-avatar, .header-bot) { visibility: hidden; pointer-events: none; transition: visibility 0s var(--header-morph-duration); }
+.portfolio-header.is-over-images :is(.header-avatar, .header-bot) { visibility: hidden; pointer-events: none; transition: visibility 0s var(--header-morph-duration); }
 .header-avatar::before, .header-bot::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
 .portfolio-header .header-label {
   position: absolute; z-index: 1; top: 0; left: calc(var(--header-leading) + var(--portfolio-panel-padding));
@@ -98,12 +98,8 @@
 /* Overlap the labels: back-to-back fades leave the bar blank for a frame where the curve is fastest. */
 .header-name { opacity: var(--header-identity); filter: blur(calc(var(--header-label-blur) * var(--header-morph))); }
 .header-project { height: 100%; opacity: var(--header-morph); filter: blur(calc(var(--header-label-blur) * var(--header-identity))); }
-.header-company[href], .header-copy { pointer-events: auto; position: relative; display: flex; align-items: center; height: 100%; }
-.header-copy { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
-:is(.header-company[href], .header-copy)::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
-/* Agents keeps its name and fills the condensed bar with the identity field's gray instead of turning translucent. */
-.portfolio-header[data-agent-page] .header-name { opacity: 1; filter: none; }
-.portfolio-header[data-agent-page].is-condensed .header-fill { background: var(--bg-secondary-solid-fill); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.header-company[href] { pointer-events: auto; position: relative; display: flex; align-items: center; height: 100%; }
+.header-company[href]::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
 .header-bot { position: relative; grid-column: 2; grid-row: 1; width: var(--portfolio-control-size); height: var(--portfolio-control-size); background: var(--bg-fill); }
 .header-bot[data-selected] { background: var(--bg-secondary-fill); }
 .header-bot::before { inset-inline-start: calc(-1 * var(--portfolio-tab-gap)); width: var(--portfolio-hit-size); }
@@ -117,7 +113,7 @@
   transition-duration: var(--portfolio-content-exit-duration);
   transition-timing-function: var(--motion-ease);
 }
-.portfolio-header.is-condensed .header-period {
+.portfolio-header.is-over-images .header-period {
   opacity: 1; transform: none; filter: none;
   transition-duration: var(--header-period-duration);
   transition-delay: var(--header-morph-duration);
@@ -173,7 +169,7 @@
   .portfolio-v4 { max-width: none; padding: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)) 0 var(--portfolio-mobile-bottom); }
   .portfolio-inspiration { --portfolio-control-size: var(--portfolio-control-mobile-size); }
   /* Safari samples the top 4px, including transparent hit areas. Extend the 44px targets down from the bar. */
-  .portfolio-header :is(.header-avatar, .header-bot, .header-company[href], .header-copy)::before { inset-block: 0 auto; height: var(--portfolio-hit-size); }
+  .portfolio-header :is(.header-avatar, .header-bot, .header-company[href])::before { inset-block: 0 auto; height: var(--portfolio-hit-size); }
   .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); max-width: none; top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }
   .portfolio-player { --portfolio-control-size: var(--portfolio-control-mobile-size); --player-track-gap: var(--player-track-mobile-gap); width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
   .portfolio-feed { margin-top: var(--portfolio-mobile-section-gap); }
@@ -183,7 +179,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-v4 *, .portfolio-v4 *::before, .portfolio-v4 *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
-  .portfolio-header.is-condensed :is(.header-period, .header-avatar, .header-bot) { transition-delay: 0s; }
+  .portfolio-header.is-over-images :is(.header-period, .header-avatar, .header-bot) { transition-delay: 0s; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,6 +5,9 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Static Agents header (2026-12-12)**
+- Agents no longer narrows or condenses its header on scroll. It keeps the portrait, the gray `liam.md` field and the selected bot, so the bot is always available to flip back home. Removed the header Copy action, since agents read `/llms-full.txt` directly. The hidden in-document Copy .md stays, with the Safari `ClipboardItem` fix. Only Home over project media uses the condensed bar again, so `is-condensed` and `data-agent-page` were folded back into `is-over-images` and removed.
+
 **Bot toggle, header flicker and collection gap (2026-12-12)**
 - Applied Figma 769:15663. The bot now toggles between Home and Agents. It links to wherever it leads and is named for that destination, and `data-selected` gives it the gray fill on Agents (replacing `aria-current`). Agents now uses the Home header layout: portrait, gray identity field and bot. The single persistent label scrambles between “Liam Fennell” and `liam.md` and is no longer a link. When Agents scrolls, the condensed bar uses `--bg-secondary-solid-fill`, as in the frame, instead of the translucent white.
 - Fixed the remaining morph flicker, which was most visible in dark mode. The bar's background faded out while the translucent fill faded in, so coverage dropped to 75% partway through and bright media flashed through. The background now holds through the morph and fades over 180ms afterwards. Coverage stays at 100% until it eases to 94%, and reversals restore it at once. The label crossfade now blurs 1px (`--header-label-blur`, aliasing `--portfolio-tab-blur`) instead of 3px.

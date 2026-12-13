@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { InspectableText } from "@/components/design-inspector";
 
-/** Copy the full Markdown export; shared by the document actions and the scrolled Agents bar. */
-export async function copyPortfolioMarkdown() {
+async function copyPortfolioMarkdown() {
   const markdown = fetch("/llms-full.txt").then(async response => {
     if (!response.ok) throw new Error("Markdown unavailable");
     return new Blob([await response.text()], { type: "text/plain" });

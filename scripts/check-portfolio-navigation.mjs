@@ -171,7 +171,7 @@ for (const engine of [chromium, webkit]) {
       assert.equal((await page.locator(".agent-document").boundingBox()).width, mobile ? width : 640);
       assert.equal((await nav.boundingBox()).width, metrics.player);
       await shot("reader");
-      await checkBar(1, true);
+      await checkBar(1, false);
       await checkBar(0, false);
       if (!mobile) {
         for (const boundary of [767, 768, width]) {
@@ -183,26 +183,16 @@ for (const engine of [chromium, webkit]) {
       await page.keyboard.press("ArrowLeft");
       await page.waitForTimeout(300);
       assert.equal(new URL(page.url()).pathname, "/agents");
-      await checkBar(250, true);
-      // Scrolled Agents condenses like Home over media: controls hide and Copy takes the date slot.
-      const condensed = await nav.evaluate(async bar => {
-        // The action fades in only after the bar settles.
-        await new Promise(resolve => requestAnimationFrame(resolve));
-        await Promise.all(bar.getAnimations({ subtree: true }).map(animation => animation.finished));
-        const box = bar.getBoundingClientRect(), copy = bar.querySelector(".header-copy").getBoundingClientRect();
-        const opacity = selector => getComputedStyle(bar.querySelector(selector)).opacity;
-        return { avatar: opacity(".header-avatar"), bot: opacity(".header-bot"), copy: opacity(".header-period"),
-          label: bar.querySelector(".header-label").getBoundingClientRect().left - box.left, copyInset: box.right - copy.right };
-      });
-      assert.deepEqual({ ...condensed, label: Math.round(condensed.label), copyInset: Math.round(condensed.copyInset) }, { avatar: "0", bot: "0", copy: "1", label: 10, copyInset: 12 });
-      assert.equal(await nav.getByRole("link", { name: "Agents" }).count(), 0);
-      assert.ok(await nav.getByRole("button", { name: "Copy Markdown" }).isVisible());
-      assert.equal(await nav.locator(".header-copy [aria-hidden=true]").innerText(), "Copy");
+      // Agents keeps its resting bar while scrolling, so the bot stays reachable.
+      await checkBar(250, false);
+      const resting = await nav.evaluate(bar => ({
+        avatar: getComputedStyle(bar.querySelector(".header-avatar")).opacity, bot: getComputedStyle(bar.querySelector(".header-bot")).opacity,
+        condensed: bar.classList.contains("is-over-images"), period: getComputedStyle(bar.querySelector(".header-period")).opacity,
+      }));
+      assert.deepEqual(resting, { avatar: "1", bot: "1", condensed: false, period: "0" });
       assert.equal(await page.locator(".header-identity .sr-only").innerText(), "liam.md");
       await checkMobileEdge();
-      await shot("reader-collapsed");
-      // The bot hides while Agents is condensed, so return to the top before flipping back.
-      await checkBar(0, false);
+      await shot("reader-scrolled");
       await activate(home);
       await page.waitForURL(`${origin}/`);
       await settle();
@@ -249,9 +239,8 @@ for (const engine of [chromium, webkit]) {
     assert.equal((await debug.locator(".portfolio-header").boundingBox()).width, 640);
     await checkEdges();
     await toggle.click();
-    await barWidth(592);
-    await toggle.click();
-    await barWidth(640);
+    await debug.waitForTimeout(450);
+    assert.equal((await debug.locator(".portfolio-header").boundingBox()).width, 640, "Agents stays full width with the toggle off");
     await debug.reload();
     await debug.waitForSelector("html[data-inspector-mode]");
     await debug.keyboard.press("h");
