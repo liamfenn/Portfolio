@@ -87,6 +87,8 @@
 .header-identity[href]::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
 .header-bot { position: relative; grid-column: 2; grid-row: 1; width: var(--portfolio-control-size); height: var(--portfolio-control-size); background: var(--bg-fill); }
 .header-bot[data-selected] { background: var(--bg-secondary-fill); }
+/* The tint is translucent, so it washes the page fill rather than the gray. */
+.header-bot[data-selected]:has([data-bot-tint]) { background: var(--bg-fill); }
 .header-bot::before { inset-inline-start: calc(-1 * var(--portfolio-tab-gap)); width: var(--portfolio-hit-size); }
 .portfolio-avatar-artwork, .header-avatar .homepage-album, .header-bot .homepage-album { position: relative; display: block; width: 100%; height: 100%; }
 .portfolio-avatar-artwork[data-agent] .homepage-album { background: transparent; }

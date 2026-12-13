@@ -51,7 +51,9 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await page.locator(".header-identity .sr-only").innerText(), "liam.md");
       assert.equal(await page.locator(".agent-row-number").first().evaluate(node => getComputedStyle(node).color), await page.evaluate(() => { const probe = document.body.appendChild(Object.assign(document.createElement("span"), { style: "color: var(--text-muted)" })); const color = getComputedStyle(probe).color; probe.remove(); return color; }), "Line numbers retain the tertiary color in dark mode");
       assert.equal(await nav.locator(".header-bot").getAttribute("data-selected"), "true");
-      assert.notEqual(await nav.locator(".header-bot").evaluate(node => getComputedStyle(node).backgroundColor), await background());
+      // Dark mode swaps the gray selected fill for a low-opacity wash of the bot's eye color, drawn in its SVG.
+      assert.equal(await nav.locator(".header-bot").evaluate(node => getComputedStyle(node).backgroundColor), await background());
+      assert.match(decodeURIComponent(await nav.locator(".header-bot img").first().getAttribute("src")), /<path class="background" fill="#[0-9A-Fa-f]{6}" opacity="\.12"/);
       await page.screenshot({ path: `/tmp/portfolio-dark-agents-${engine.name()}-${width}.png` });
       // The portrait keeps the hidden debug menu reachable on Home.
       await page.goto(`${origin}/?inspect`);

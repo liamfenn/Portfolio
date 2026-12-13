@@ -197,6 +197,7 @@ body {
   --agent-bot-look-duration: 9s;
   --agent-bot-blink-duration: 5s;
   --agent-bot-hover-step: var(--link-glitch-flash-duration);
+  --agent-bot-selected-opacity: .12;
   --portfolio-panel-padding: 10px;
   --portfolio-sort-gap: 6px;
   --portfolio-sort-inset: 4px;
