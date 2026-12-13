@@ -12,12 +12,12 @@ import { PROJECTS } from "@/lib/portfolio-projects";
 import { useColorScramble } from "@/hooks/use-color-scramble";
 import { FILTER_SCRAMBLE } from "@/lib/text-scramble";
 
-function ProjectDetail({ text, className, href }: { text: string; className: string; href?: string }) {
+function ProjectDetail({ text, className, href, glitch = Boolean(href) }: { text: string; className: string; href?: string; glitch?: boolean }) {
   const reducedMotion = useReducedMotion();
   const { ref } = useColorScramble({
     ...FILTER_SCRAMBLE, text, ignore: [], playOnMount: false, speed: reducedMotion ? 0 : FILTER_SCRAMBLE.speed,
   });
-  const content = <InspectableText text={text}><span className="sr-only">{text}</span><span ref={ref} data-hover-glitch-text={href ? "" : undefined} aria-hidden="true">{text}</span></InspectableText>;
+  const content = <InspectableText text={text}><span className="sr-only">{text}</span><span ref={ref} data-hover-glitch-text={glitch ? "" : undefined} aria-hidden="true">{text}</span></InspectableText>;
   return href ? <a className={className} href={href} target="_blank" rel="noreferrer">{content}</a> : <span className={className}>{content}</span>;
 }
 
@@ -77,7 +77,7 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
     {agent ? (
       <Link className="header-home hover-surface" href="/" scroll={false} aria-label="Home">
         <span className="header-avatar"><PortfolioAvatar agent={false} /></span>
-        <span className="header-label text-bodySerif"><ProjectDetail text="liam.md" className="header-company" /></span>
+        <span className="header-label text-bodySerif"><ProjectDetail text="liam.md" className="header-company" glitch /></span>
       </Link>
     ) : <>
       <button className="header-avatar hover-surface" type="button" data-inspector-toggle aria-label="Open design controls" inert={overImages} aria-hidden={overImages}>
