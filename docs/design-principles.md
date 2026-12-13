@@ -31,9 +31,11 @@ How the site should look, move, and feel. The exact values live in `src/app/toke
 
 ## Layout and spacing
 
-The current redesign uses a centered 640px desktop media frame. Work/Info reading content sits 12px inside the resting portrait/name section of the header; a single debug toggle expands it to the full frame. Agents retains its 700px frame unless its independent debug toggle opts into the shared rule. Mobile keeps full-bleed media and deliberate reading gutters. Home retains its regular Spotify strip and footer. Info defaults to the Figma inset-content layout with its regular strip/footer; an Info-only debug toggle previews the compact collection-style Spotify row, short introduction and no Info footer. Agents retains its Markdown footer and globe. Desktop hairlines default to all three pages. Contacts and footer rows use 12px insets on both sides, and full-width player clocks use a 12px trailing inset. The header’s desktop text tabs use the shared 10px panel padding, while mobile keeps its existing tab padding. Agents retains its width with 12px row insets.
+Home and Agents share a centered 640px desktop frame with side hairlines. The intro and references start 12px inside the frame and end at the right edge of the name field. Collection rows, contacts, footer rows and desktop agent rows have 12px insets on both sides. The Spotify strip spans the frame with a 12px trailing inset. Mobile keeps full-bleed media and 12px reading gutters. Section gaps are 44px on desktop and 32px on mobile. Media gaps are 8px and 4px respectively.
 
-The resting header has a gray identity field, Work / Info and a square bot shortcut, spaced consistently by 4px. Above media it joins into a company/date bar while the portrait and tabs fade, shrink and blur away. `/agents` retains the leading portrait beside `liam.md`. Selected-tab motion is a snappy 180ms ease; page content uses a 90ms exit and 180ms entry with no overlap. Mobile keeps deliberate horizontal paging separate from native vertical scrolling. New roles live under `--portfolio-*`; the older frame/grid rules below remain relevant to secondary pages and retained v3 components.
+The resting header has a portrait, a gray identity field and a square bot link separated from the identity by 4px. Over media, the header becomes a company/date bar while the portrait and bot fade, shrink and blur away. On `/agents`, the bot takes the gray fill and the entire portrait and `liam.md` field links home. Use explicit links for navigation. Page content exits over 90ms and enters over 180ms with no overlap.
+
+The older frame/grid rules below apply to secondary pages and retained v3 components.
 
 - **Page frame:** 8px around the page (`--page-frame`); text sections add 16px inside it
   (`--content-padding`), or 12px on mobile.
@@ -42,13 +44,13 @@ The resting header has a gray identity field, Work / Info and a square bot short
 - **Alignment is deliberate.** Menus line up with what they extend: the sort options with the current sort
   text, the grid options with the label's right edge. Measure alignment; don't eyeball it.
 
-The agent reader is a textual adaptation of the current portfolio. Keep its biography, approach, collections and project facts sourced from the same data as Work/Info and the machine exports. Its numbered rows use the same logical-line rhythm at every breakpoint; mobile tightens the gutter rather than dropping numbers or adding project-only vertical spacing.
+The agent reader is a textual adaptation of the current portfolio. Keep its biography, approach, collections and project facts sourced from the same data as Home and the machine exports. Its numbered rows use the same logical-line rhythm at every breakpoint; mobile tightens the gutter rather than dropping numbers or adding project-only vertical spacing.
 
 ## Interaction
 
 - **Three hover patterns, one focus ring:**
   - text links flash a few random letters in the shared glyph palette for the duration of hover or keyboard-visible focus, capped at 60% and three letters at once; text buttons and reduced-motion/unsupported-browser links retain `--hover-dim`;
-  - menu choices darken from `--text-secondary` to `--text-primary`; the selected Work / Info tab uses `--text-primary` above its sliding gray fill;
+  - menu choices darken from `--text-secondary` to `--text-primary`,
   - surfaces (the music player, the avatar) keep full opacity, and their badges slide out instead.
   - Every link and button shares `--focus-ring`.
 - **The playful controls** (globe, exit ring) use motion instead: faster spin, a 1.12× swell, a color glitch.

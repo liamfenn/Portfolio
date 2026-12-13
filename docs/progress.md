@@ -1,9 +1,15 @@
 # Progress and goals
 
-Last updated 2026-12-11. Branch: `portfolio-v5-navigation`. Update this file when something ships, gets
+Last updated 2026-12-12. Branch: `portfolio-v5-navigation`. Update this file when something ships, gets
 decided, or gets dropped.
 
 ## Where things stand
+
+**Home and Agents (2026-12-12)**
+- Implemented the Home and selected agent frames (761:14870 and 761:14780). Both desktop pages and their headers use the same 640px frame. The bot opens Agents and the entire portrait and filename field links home. The selected bot uses the secondary fill. Removed text tabs, page swiping, global arrow navigation and the width, tab spacing and Info listening experiments.
+- Retired Info and redirected old links to Home. Home shares the profile and approach wording with the full agent reader and keeps the contact prompt. The references paragraph and five Cosmos links follow the fourth project in the existing eleven-project feed. All five covers match the Figma files. Retained the approved counts and shared type and gray roles.
+- The 592px desktop reading measure starts 12px inside the frame. Collection rows have 12px side insets and a new 18px desktop copy-to-list gap. Mobile uses 12px text gutters, 16px around the collection content, 28px covers, 32px section gaps and 4px media gaps. The mobile header aligns to the gutters through 767px.
+- Verified the build, 130 unit tests, TypeScript and touched-file lint. Chrome and WebKit checks covered desktop and mobile layout, taps and keyboard links, no-JavaScript navigation, reduced motion, theme changes, retained media, transparent video layering and the shared footer. Checked widths from 320px to 1440px including both sides of the breakpoint.
 
 **Default hairlines and complete-frame margin audit (2026-12-11)**
 - Audited the full Work (756:14536) and Info (757:14590) Figma frames, covering intro, collections, contacts, player and footer rather than only the linked paragraph.

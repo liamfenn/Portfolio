@@ -47,7 +47,7 @@ tests, the type checker, and a local `npm run build`. Liam checks the look on th
 | URL | What it does |
 | --- | --- |
 | `/` | Work feed. |
-| `/info` | Info view. |
+| `/info` | Legacy links redirect home. |
 | `/agents` | Agent reading view, opened by the header bot; `/ai` redirects here. |
 | `/llms.txt`, `/llms-full.txt`, `/profile.json` | Machine-readable portfolio exports. |
 | `/?palette-lab` | Opens the palette lab: **Colors** (the palette quiz) and **Glyphs** (swarm tuning). |
