@@ -33,8 +33,8 @@ function HeaderCopy({ active }: { active: boolean }) {
     return () => window.clearTimeout(timer);
   }, [status]);
   return <>
-    <button type="button" className="header-copy" data-hover-glitch inert={!active} onClick={async () => setStatus(await copyPortfolioMarkdown() ? "copied" : "failed")}>
-      <ProjectDetail text={status === "copied" ? "Copied" : status === "failed" ? "Copy failed" : "Copy .md"} className="header-project-period" glitch />
+    <button type="button" className="header-copy" data-hover-glitch inert={!active} aria-label="Copy Markdown" onClick={async () => setStatus(await copyPortfolioMarkdown() ? "copied" : "failed")}>
+      <ProjectDetail text={status === "copied" ? "Copied" : status === "failed" ? "Copy failed" : "Copy"} className="header-project-period" glitch />
     </button>
     <span className="sr-only" role="status" aria-live="polite">{status === "copied" ? "Markdown copied" : status === "failed" ? "Couldn’t copy. Use the raw Markdown file." : ""}</span>
   </>;

@@ -180,7 +180,7 @@ for (const engine of [chromium, webkit]) {
       await page.waitForTimeout(300);
       assert.equal(new URL(page.url()).pathname, "/agents");
       await checkBar(250, true);
-      // Scrolled Agents condenses like Home over media: controls hide and Copy .md takes the date slot.
+      // Scrolled Agents condenses like Home over media: controls hide and Copy takes the date slot.
       const condensed = await nav.evaluate(async bar => {
         // The action fades in only after the bar settles.
         await new Promise(resolve => requestAnimationFrame(resolve));
@@ -192,7 +192,8 @@ for (const engine of [chromium, webkit]) {
       });
       assert.deepEqual({ ...condensed, label: Math.round(condensed.label), copyInset: Math.round(condensed.copyInset) }, { avatar: "0", bot: "0", copy: "1", label: 10, copyInset: 12 });
       assert.equal(await nav.getByRole("link", { name: "Agents" }).count(), 0);
-      assert.ok(await nav.getByRole("button", { name: "Copy .md" }).isVisible());
+      assert.ok(await nav.getByRole("button", { name: "Copy Markdown" }).isVisible());
+      assert.equal(await nav.locator(".header-copy [aria-hidden=true]").innerText(), "Copy");
       assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
       await checkMobileEdge();
       await shot("reader-collapsed");

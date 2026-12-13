@@ -6,7 +6,7 @@ decided, or gets dropped.
 ## Where things stand
 
 **Agents scroll state (2026-12-12)**
-- Applied Figma 767:15649. When Agents scrolls, the header uses the condensed bar from Home: it narrows to 592px, the portrait and bot fade, `liam.md` slides to the 10px inset over the translucent blurred fill, and **Copy .md** fades in where Home shows the date. The button copies the full Markdown, scrambles to “Copied” for two seconds and announces the result. Home and Agents now share the `is-condensed` class. `is-over-images` stays as the Home-only marker.
+- Applied Figma 767:15649. When Agents scrolls, the header uses the condensed bar from Home: it narrows to 592px, the portrait and bot fade, `liam.md` slides to the 10px inset over the translucent blurred fill, and **Copy** fades in where Home shows the date (named “Copy Markdown” for screen readers). The button copies the full Markdown, scrambles to “Copied” for two seconds and announces the result. Home and Agents now share the `is-condensed` class. `is-over-images` stays as the Home-only marker.
 - The design's 72% white with 4px blur maps to the existing `--header-translucent-fill` (94%) and `--header-translucent-blur` (2px), so Agents matches Home. Change the tokens if Home should also be more see-through.
 - Copying now uses a pending `ClipboardItem`. Safari rejected `writeText` after the awaited fetch, which also affected the hidden in-document Copy .md. Verified the copy, the reversal and the 10px/12px insets in Chromium and WebKit at 1440px and 393px.
 
