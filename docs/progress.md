@@ -5,6 +5,9 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**References paragraph removed from Home (2026-12-13)**
+- The Home intro is back to role, approach and "Questions? Get in touch". The references sentence and its inline Cosmos links are gone from Home, along with `PORTFOLIO_REFERENCE_PARTS` and the `inIntro` flag. The agent reader and exports still have the references paragraph and all five collections.
+
 **42 designer quotes (2026-12-13)**
 - Added 18 quotes from new sources:
   - Rams: his 1976 "Design by Vitsœ" speech

@@ -52,17 +52,9 @@ export const CONTACT_LINKS = [
 
 export const COSMOS_COLLECTIONS = [
   { title: "gfx", count: "252", image: "/images/cosmos/gfx.png" },
-  { title: "attire", count: "235", image: "/images/cosmos/attire.png", inIntro: false },
+  { title: "attire", count: "235", image: "/images/cosmos/attire.png" },
   { title: "objects", count: "167", image: "/images/cosmos/objects.png" },
   { title: "interiors", count: "1.1k", image: "/images/cosmos/interiors.png", href: "https://www.cosmos.so/notliam/interiors1" },
   { title: "interface", count: "409", image: "/images/cosmos/interface.png" },
 ].map(collection => ({ ...collection, href: collection.href ?? `https://cosmos.so/notliam/${collection.title}` }));
 
-/** Home folds the collections into the intro as inline links (770:16109); attire stays in the agent reader and exports. */
-export const PORTFOLIO_REFERENCE_PARTS: PortfolioBioPart[] = [
-  { text: `${collector.slice(0, -1)}, most notably ` },
-  ...COSMOS_COLLECTIONS.filter(collection => collection.inIntro !== false).flatMap((collection, index) => [
-    ...(index ? [{ text: ", " }] : []), { text: collection.title, href: collection.href },
-  ]),
-  { text: "." },
-];

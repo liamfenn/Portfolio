@@ -71,9 +71,8 @@ for (const engine of [chromium, webkit]) {
       const intro = page.locator(".portfolio-bio p");
       const introParts = (await intro.innerText()).split("\n\n");
       assert.match(introParts[1], /^I’m a minimalist\. I thrive on .*novel interaction patterns\.$/);
-      assert.equal(introParts[2], "I believe good work starts with good references. I’m a serial collector of things that inspire me, most notably gfx, objects, interiors, interface.");
-      assert.deepEqual(await intro.locator('a[href*="cosmos.so"]').evaluateAll(links => links.map(a => [a.innerText, new URL(a.href).pathname, a.target, a.rel])),
-        [["gfx", "gfx"], ["objects", "objects"], ["interiors", "interiors1"], ["interface", "interface"]].map(([name, path]) => [name, "/notliam/" + path, "_blank", "noreferrer"]));
+      assert.equal(introParts.length, 3, "Role, approach and contact");
+      assert.equal(await intro.locator('a[href*="cosmos.so"]').count(), 0, "Home no longer lists the collections");
       assert.equal(await page.locator(".homepage-card").count(), 11);
       assert.equal(await page.locator(".feed-projects > *").count(), 11);
       assert.equal(await page.locator(".portfolio-feed + .portfolio-quote + .portfolio-endmatter").count(), 1);
@@ -132,7 +131,7 @@ for (const engine of [chromium, webkit]) {
       // Blank lines separate the intro's parts, so every step is one or two lines of body leading.
       const leading = mobile ? 18 : 20;
       assert.ok(metrics.intro.every(step => step === leading || step === leading * 2), JSON.stringify(metrics.intro));
-      assert.equal(metrics.intro.filter(step => step === leading * 2).length, 3);
+      assert.equal(metrics.intro.filter(step => step === leading * 2).length, 2);
       assert.deepEqual(metrics.projectGaps, Array(10).fill(mobile ? 4 : 8));
       // The quote's fill spans the frame on desktop and the screen on mobile, with 12px padding so its text lines up with the intro.
       assert.deepEqual(metrics.quoteText.slice(0, 1).concat(metrics.quoteText.slice(2)), [12, 12, 12]);

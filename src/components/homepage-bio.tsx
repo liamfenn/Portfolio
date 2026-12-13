@@ -3,7 +3,7 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { InspectableText } from "@/components/design-inspector";
-import { PORTFOLIO_INTRO_PARTS, PORTFOLIO_PROFILE, PORTFOLIO_REFERENCE_PARTS, portfolioBioParts, type PortfolioBioPart } from "@/lib/portfolio-profile";
+import { PORTFOLIO_INTRO_PARTS, PORTFOLIO_PROFILE, portfolioBioParts, type PortfolioBioPart } from "@/lib/portfolio-profile";
 
 export function InlineBioExpansion({ word, children }: { word: string; children?: string }) {
   const [expanded, setExpanded] = useState(false);
@@ -51,7 +51,6 @@ export function HomepageBio() {
     <p><InspectableText>
       {bioText(portfolioBioParts())}<br /><br />
       {bioText(PORTFOLIO_INTRO_PARTS)}<br /><br />
-      {bioText(PORTFOLIO_REFERENCE_PARTS)}<br /><br />
       Questions? <BioLink href={`mailto:${PORTFOLIO_PROFILE.email}`}>Get in touch</BioLink>
     </InspectableText></p>
   </div>;
