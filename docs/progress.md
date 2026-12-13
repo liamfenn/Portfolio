@@ -5,6 +5,13 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Bot toggle, header flicker and collection gap (2026-12-12)**
+- Applied Figma 769:15663. The bot now toggles between Home and Agents. It links to wherever it leads and is named for that destination, and `data-selected` gives it the gray fill on Agents (replacing `aria-current`). Agents now uses the Home header layout: portrait, gray identity field and bot. The single persistent label scrambles between “Liam Fennell” and `liam.md` and is no longer a link. When Agents scrolls, the condensed bar uses `--bg-secondary-solid-fill`, as in the frame, instead of the translucent white.
+- Fixed the remaining morph flicker, which was most visible in dark mode. The bar's background faded out while the translucent fill faded in, so coverage dropped to 75% partway through and bright media flashed through. The background now holds through the morph and fades over 180ms afterwards. Coverage stays at 100% until it eases to 94%, and reversals restore it at once. The label crossfade now blurs 1px (`--header-label-blur`, aliasing `--portfolio-tab-blur`) instead of 3px.
+- A scrambling label showed its final text for a frame before its first scramble, because React commits the new text before use-scramble draws. `useColorScramble` now restores the previous text until the scramble starts. Reduced motion is unaffected.
+- On mobile, the striped collections now keep the 12px gutters. The stripes now fill rows one, three and five instead of two and four.
+- The gap between the references paragraph and the collections is now 16px (`--portfolio-collection-gap` aliases `--portfolio-paragraph-gap`).
+
 **Agents scroll state (2026-12-12)**
 - Applied Figma 767:15649. When Agents scrolls, the header uses the condensed bar from Home: it narrows to 592px, the portrait and bot fade, `liam.md` slides to the 10px inset over the translucent blurred fill, and **Copy** fades in where Home shows the date (named “Copy Markdown” for screen readers). The button copies the full Markdown, scrambles to “Copied” for two seconds and announces the result. Home and Agents now share the `is-condensed` class. `is-over-images` stays as the Home-only marker.
 - The design's 72% white with 4px blur maps to the existing `--header-translucent-fill` (94%) and `--header-translucent-blur` (2px), so Agents matches Home. Change the tokens if Home should also be more see-through.

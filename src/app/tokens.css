@@ -238,6 +238,8 @@ body {
   --header-pop-duration: 280ms;
   --header-pop-scale: .5;
   --header-pop-blur: 3px;
+  /* The labels share the bar's full width, so they blur less than the small controls. */
+  --header-label-blur: var(--portfolio-tab-blur);
   --player-track-gap: 24px;
   --player-track-mobile-gap: 20px;
   --player-artist-gap: 6px;

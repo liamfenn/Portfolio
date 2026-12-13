@@ -95,25 +95,19 @@ export function PortfolioHeader({ tab }: { tab: PortfolioTab }) {
     data-collapsed={collapsed || undefined}
     className={`portfolio-header${condensed ? " is-condensed" : ""}${overImages ? " is-over-images" : ""}`}>
     <span className="header-fill" aria-hidden="true" />
-    {agent ? (
-      <Link className="header-home hover-surface" href="/" scroll={false} aria-label="Home">
-        <span className="header-avatar"><PortfolioAvatar agent={false} /></span>
-        <span className="header-label text-bodySerif"><ProjectDetail text="liam.md" className="header-company" glitch /></span>
-      </Link>
-    ) : <>
-      <button className="header-avatar hover-surface" type="button" data-inspector-toggle aria-label="Open design controls" inert={overImages} aria-hidden={overImages}>
-        <PortfolioAvatar agent={false} />
-      </button>
-      <div className="header-label text-bodySerif">
-        <span className="header-name" aria-hidden={overImages}><InspectableText>Liam Fennell</InspectableText></span>
-        <span className="header-project" inert={!overImages} aria-hidden={!overImages}>
-          {feedProject && <ProjectDetail text={feedProject.company} className="header-company" href={feedProject.companyHref} />}
-        </span>
-      </div>
-    </>}
-    <Link className="header-bot hover-surface" data-tab="md" href="/agents" scroll={false} aria-label="Agents"
-      aria-current={agent ? "page" : undefined} inert={condensed} aria-hidden={condensed}
-      onNavigate={() => { if (agent) window.scrollTo({ top: 0, behavior: "instant" }); }}>
+    <button className="header-avatar hover-surface" type="button" data-inspector-toggle aria-label="Open design controls" inert={condensed} aria-hidden={condensed}>
+      <PortfolioAvatar agent={false} />
+    </button>
+    <div className="header-label text-bodySerif">
+      {/* One persistent label, so flipping pages scrambles between the human and machine names. */}
+      <span className="header-name" aria-hidden={overImages}><ProjectDetail text={agent ? "liam.md" : "Liam Fennell"} className="header-identity" /></span>
+      {!agent && <span className="header-project" inert={!overImages} aria-hidden={!overImages}>
+        {feedProject && <ProjectDetail text={feedProject.company} className="header-company" href={feedProject.companyHref} />}
+      </span>}
+    </div>
+    {/* The bot flips between the two pages, so its name says where it goes. */}
+    <Link className="header-bot hover-surface" data-tab="md" href={agent ? "/" : "/agents"} scroll={false} aria-label={agent ? "Home" : "Agents"}
+      data-selected={agent || undefined} inert={condensed} aria-hidden={condensed}>
       <PortfolioAvatar agent active={agent} />
     </Link>
     <div className="header-period text-bodySans" aria-hidden={agent ? undefined : !overImages}>

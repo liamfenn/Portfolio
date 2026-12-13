@@ -135,7 +135,7 @@ for (const engine of [chromium, webkit]) {
     samples = await pop();
     assert.deepEqual(samples[0], samples[1], "Bot and avatar share every re-entry property and timing");
     assert.equal(samples[1].opacity, "1");
-    assert.equal(await page.locator(".header-name").innerText(), "Liam Fennell");
+    assert.equal(await page.locator(".header-name .sr-only").innerText(), "Liam Fennell");
 
     const alphaResults = await checkAlphaCards(page, engine.name(), "desktop");
     await page.setViewportSize({ width: 393, height: 852 });

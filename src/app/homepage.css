@@ -60,13 +60,17 @@
   display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--portfolio-tab-gap);
   position: fixed; top: calc(var(--viewport-safe-top) + var(--portfolio-top)); left: 0; right: 0;
   z-index: var(--portfolio-header-layer); width: calc(100% - var(--content-padding-mobile) * 2); max-width: var(--portfolio-column-width); height: var(--portfolio-control-size); margin-inline: auto; pointer-events: none; background: var(--bg-fill);
-  transition: --header-morph var(--header-transition), max-width var(--header-transition), background-color var(--header-transition);
+  transition: --header-morph var(--header-transition), max-width var(--header-transition);
 }
 @media (min-width: 768px) {
   .portfolio-header[data-collapsed] { max-width: calc(var(--portfolio-column-width) - var(--header-narrow-inset)); }
 }
 .portfolio-header > :not(.header-fill) { pointer-events: auto; }
-.portfolio-header.is-condensed { --header-morph: 1; background: transparent; }
+/* Hold the bar's own background until the fill has taken over; fading both at once let a quarter of the media flash through. Reversals restore it at once. */
+.portfolio-header.is-condensed {
+  --header-morph: 1; background: transparent;
+  transition: --header-morph var(--header-transition), max-width var(--header-transition), background-color var(--header-period-duration) var(--motion-ease) var(--header-morph-duration);
+}
 .header-fill {
   position: absolute; inset-block: 0; inset-inline: var(--header-leading) var(--header-trailing);
   background: var(--bg-secondary-fill); pointer-events: none;
@@ -83,7 +87,7 @@
 }
 .header-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .portfolio-header.is-condensed :is(.header-avatar, .header-bot) { visibility: hidden; pointer-events: none; transition: visibility 0s var(--header-morph-duration); }
-.header-avatar::before, .header-home::before, .header-bot::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
+.header-avatar::before, .header-bot::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
 .portfolio-header .header-label {
   position: absolute; z-index: 1; top: 0; left: calc(var(--header-leading) + var(--portfolio-panel-padding));
   right: calc(var(--header-project-action-slot) + var(--content-padding-mobile)); height: 100%;
@@ -92,17 +96,16 @@
 }
 .header-name, .header-project { grid-area: 1 / 1; justify-self: start; }
 /* Overlap the labels: back-to-back fades leave the bar blank for a frame where the curve is fastest. */
-.header-name { opacity: var(--header-identity); filter: blur(calc(var(--header-pop-blur) * var(--header-morph))); }
-.header-project { height: 100%; opacity: var(--header-morph); filter: blur(calc(var(--header-pop-blur) * var(--header-identity))); }
-.header-home .header-label { right: var(--content-padding-mobile); }
+.header-name { opacity: var(--header-identity); filter: blur(calc(var(--header-label-blur) * var(--header-morph))); }
+.header-project { height: 100%; opacity: var(--header-morph); filter: blur(calc(var(--header-label-blur) * var(--header-identity))); }
 .header-company[href], .header-copy { pointer-events: auto; position: relative; display: flex; align-items: center; height: 100%; }
 .header-copy { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
 :is(.header-company[href], .header-copy)::before { content: ""; position: absolute; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); inset-inline: 0; }
-.header-home { position: relative; grid-column: 1; grid-row: 1; }
-.portfolio-header[data-agent-page] .header-fill { background: transparent; }
-.portfolio-header[data-agent-page].is-condensed .header-fill { background: var(--header-translucent-fill); }
+/* Agents keeps its name and fills the condensed bar with the identity field's gray instead of turning translucent. */
+.portfolio-header[data-agent-page] .header-name { opacity: 1; filter: none; }
+.portfolio-header[data-agent-page].is-condensed .header-fill { background: var(--bg-secondary-solid-fill); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .header-bot { position: relative; grid-column: 2; grid-row: 1; width: var(--portfolio-control-size); height: var(--portfolio-control-size); background: var(--bg-fill); }
-.header-bot[aria-current="page"] { background: var(--bg-secondary-fill); }
+.header-bot[data-selected] { background: var(--bg-secondary-fill); }
 .header-bot::before { inset-inline-start: calc(-1 * var(--portfolio-tab-gap)); width: var(--portfolio-hit-size); }
 .portfolio-avatar-artwork, .header-avatar .homepage-album, .header-bot .homepage-album { position: relative; display: block; width: 100%; height: 100%; }
 .portfolio-avatar-artwork[data-agent] .homepage-album { background: transparent; }
@@ -170,7 +173,7 @@
   .portfolio-v4 { max-width: none; padding: calc(var(--header-mobile-top) + var(--portfolio-control-mobile-size) + var(--portfolio-mobile-section-gap)) 0 var(--portfolio-mobile-bottom); }
   .portfolio-inspiration { --portfolio-control-size: var(--portfolio-control-mobile-size); }
   /* Safari samples the top 4px, including transparent hit areas. Extend the 44px targets down from the bar. */
-  .portfolio-header :is(.header-avatar, .header-home, .header-bot, .header-company[href], .header-copy)::before { inset-block: 0 auto; height: var(--portfolio-hit-size); }
+  .portfolio-header :is(.header-avatar, .header-bot, .header-company[href], .header-copy)::before { inset-block: 0 auto; height: var(--portfolio-hit-size); }
   .portfolio-header { --portfolio-control-size: var(--portfolio-control-mobile-size); max-width: none; top: calc(var(--viewport-safe-top) + var(--header-mobile-top)); }
   .portfolio-player { --portfolio-control-size: var(--portfolio-control-mobile-size); --player-track-gap: var(--player-track-mobile-gap); width: auto; margin: var(--portfolio-mobile-section-gap) var(--content-padding-mobile) 0; }
   .portfolio-feed { margin-top: var(--portfolio-mobile-section-gap); }

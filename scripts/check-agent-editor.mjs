@@ -29,9 +29,9 @@ for (const engine of [chromium, webkit]) {
       const firstColor = await page.locator(".header-bot .portfolio-avatar-artwork").getAttribute("data-agent-color");
       assert.match(firstColor, /^#[\dA-F]{6}$/i);
       assert.ok((await page.locator(".header-bot .album-artwork-layer img").getAttribute("src")).startsWith("data:image/svg+xml,"));
-      const avatarBefore = await nav.getByRole("link", { name: "Agents", exact: true }).screenshot();
+      const avatarBefore = await nav.locator(".header-bot").screenshot();
       await page.waitForTimeout(2200);
-      const avatarAfter = await nav.getByRole("link", { name: "Agents", exact: true }).screenshot();
+      const avatarAfter = await nav.locator(".header-bot").screenshot();
       assert.equal(avatarBefore.equals(avatarAfter), false, "Bot eyes move or blink while resting");
       const row = page.locator(".agent-row").first();
       await row.hover();

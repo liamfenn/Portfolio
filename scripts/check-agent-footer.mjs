@@ -63,10 +63,15 @@ for (const engine of [chromium, webkit]) {
         await page.waitForFunction(() => !document.querySelector(".glyph-swarm-layer"), null, { timeout: 15000 });
         await footer.getByRole("button", { name: "Play with the letters", exact: true }).click();
         await footer.getByRole("button", { name: "Put the letters back", exact: true }).waitFor();
+        // The bot hides while Agents is condensed; return to the top before flipping home.
+        await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+        await page.waitForFunction(() => !document.querySelector(".portfolio-header.is-condensed"));
         await nav.getByRole("link", { name: "Home", exact: true }).press("Enter");
         await page.waitForURL(`${origin}/`);
         await page.waitForFunction(() => !document.querySelector(".glyph-swarm-layer"));
       } else {
+        await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+        await page.waitForFunction(() => !document.querySelector(".portfolio-header.is-condensed"));
         await nav.getByRole("link", { name: "Home", exact: true }).click();
         await page.waitForURL(`${origin}/`);
       }

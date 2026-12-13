@@ -32,7 +32,9 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSE
         window.__botPixelGrid = false;
         new MutationObserver(() => { if (document.querySelector('[data-tab="md"] .album-artwork-grid')) window.__botPixelGrid = true; }).observe(document.body, { childList: true, subtree: true });
       });
-      const tab = page.getByRole("link", { name: "Agents", exact: true });
+      // The bot is named for its destination, so address the element itself across both pages.
+      const tab = page.locator('[data-tab="md"]');
+      assert.equal(await page.getByRole("link", { name: "Agents", exact: true }).count(), 1);
       await tab.hover();
       await page.waitForFunction(() => document.querySelector('[data-tab="md"] [data-bot-hot]'));
       await page.waitForTimeout(100);

@@ -53,9 +53,9 @@ for (const engine of [chromium, webkit]) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
       const nav = page.getByRole("navigation", { name: "Portfolio" });
-      assert.equal(await nav.locator("a").count(), 2);
-      assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
-      assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
+      assert.equal(await nav.locator("a").count(), 1, "Only the bot links; liam.md is a label");
+      assert.equal(await nav.locator(".header-bot[data-selected]").count(), 1);
+      assert.equal(await page.locator(".header-identity .sr-only").innerText(), "liam.md");
       const style = await page.locator(".header-label").evaluate(node => ({ font: getComputedStyle(node).fontFamily }));
       assert.match(style.font, /otto/i);
       assert.match(await page.locator(".agent-document").evaluate(node => getComputedStyle(node).fontFamily), /geist/i);
@@ -125,7 +125,7 @@ for (const engine of [chromium, webkit]) {
       await page.waitForTimeout(250);
       assert.equal(await page.locator("#portfolio-md").isVisible(), true);
       await page.reload();
-      assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
+      assert.equal(await nav.locator(".header-bot[data-selected]").count(), 1);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await nav.getByRole("link", { name: "Home", exact: true }).click();
       await page.waitForURL(`${origin}/`);

@@ -60,7 +60,9 @@ for (const engine of [chromium, webkit]) {
         dispatch("touchend", end, false);
       }, [start, end]);
       const bot = nav.getByRole("link", { name: "Agents" });
+      // The bot flips pages and is named for its destination, so on Agents it is the Home link.
       const home = nav.getByRole("link", { name: "Home" });
+      const botControl = nav.locator(".header-bot");
       const activate = link => mobile ? link.tap() : link.click();
       const surface = locator => locator.evaluate(node => getComputedStyle(node).backgroundColor);
       assert.equal(await surface(bot), "rgb(255, 255, 255)");
@@ -79,7 +81,7 @@ for (const engine of [chromium, webkit]) {
         if (!mobile) return;
         const edge = await nav.evaluate(bar => {
           const bounds = bar.getBoundingClientRect();
-          const controls = [...bar.querySelectorAll(".header-avatar, .header-home, .header-bot, .header-company[href], .header-copy")]
+          const controls = [...bar.querySelectorAll(".header-avatar, .header-bot, .header-company[href], .header-copy")]
             .filter(node => !node.closest("[inert]") && node.checkVisibility({ visibilityProperty: true }));
           return controls.map(node => {
             const box = node.getBoundingClientRect();
@@ -159,11 +161,13 @@ for (const engine of [chromium, webkit]) {
       await activate(bot);
       await page.waitForURL(`${origin}/agents`);
       await settle();
-      assert.equal(await bot.getAttribute("aria-current"), "page");
-      assert.equal(await surface(bot), "rgb(246, 248, 250)");
+      assert.equal(await botControl.getAttribute("data-selected"), "true");
+      assert.equal(await botControl.getAttribute("href"), "/");
+      assert.equal(await surface(botControl), "rgb(246, 248, 250)");
       await nav.locator(".header-fill").evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)));
-      assert.equal(await surface(nav.locator(".header-fill")), "rgba(0, 0, 0, 0)");
-      assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
+      assert.equal(await surface(nav.locator(".header-fill")), "rgb(246, 248, 250)");
+      assert.equal(await page.locator(".header-identity .sr-only").innerText(), "liam.md");
+      assert.equal(await nav.locator(".header-label a").count(), 0, "liam.md is a label, not a link");
       assert.equal((await page.locator(".agent-document").boundingBox()).width, mobile ? width : 640);
       assert.equal((await nav.boundingBox()).width, metrics.player);
       await shot("reader");
@@ -194,9 +198,11 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await nav.getByRole("link", { name: "Agents" }).count(), 0);
       assert.ok(await nav.getByRole("button", { name: "Copy Markdown" }).isVisible());
       assert.equal(await nav.locator(".header-copy [aria-hidden=true]").innerText(), "Copy");
-      assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
+      assert.equal(await page.locator(".header-identity .sr-only").innerText(), "liam.md");
       await checkMobileEdge();
       await shot("reader-collapsed");
+      // The bot hides while Agents is condensed, so return to the top before flipping back.
+      await checkBar(0, false);
       await activate(home);
       await page.waitForURL(`${origin}/`);
       await settle();
@@ -204,7 +210,7 @@ for (const engine of [chromium, webkit]) {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await bot.press("Enter");
       await page.waitForURL(`${origin}/agents`);
-      await activate(home.locator(".header-avatar"));
+      await activate(home);
       await page.waitForURL(`${origin}/`);
       assert.deepEqual(errors, []);
       console.log(JSON.stringify({ browser: engine.name(), width, metrics }));
@@ -259,7 +265,7 @@ for (const engine of [chromium, webkit]) {
     await page.locator(".header-bot").click();
     await page.waitForURL(`${origin}/agents`);
     assert.ok(await page.locator("#portfolio-md").isVisible());
-    await page.locator(".header-home").click();
+    await page.locator(".header-bot").click();
     await page.waitForURL(`${origin}/`);
     assert.ok(await page.locator(".portfolio-collections").isVisible());
     await page.close();
