@@ -18,7 +18,7 @@ export function HomepageCard({ preview, priorityMedia = false }: { preview: Proj
         {preview.media?.kind === "image" && <>
           <Skeleton active={pending} />
           <Image ref={attachImage} onLoad={onLoad} onError={onError} className={failed ? "loading-image-error" : undefined}
-            src={mediaUrl(preview.media.src)} alt={preview.media.alt} unoptimized={preview.media.unoptimized} fill sizes="(max-width: 767px) 100vw, 700px" style={{ objectFit: "cover" }} />
+            src={mediaUrl(preview.media.src)} alt={preview.media.alt} unoptimized={preview.media.unoptimized} fill sizes="(max-width: 767px) 100vw, 640px" style={{ objectFit: "cover" }} />
         </>}
       </span>
     </div>

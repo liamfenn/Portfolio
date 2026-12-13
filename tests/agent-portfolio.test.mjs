@@ -63,7 +63,7 @@ test("recognized AI requests go to the reading view without redirect loops or ch
     const userAgent = `Mozilla/5.0 (compatible; ${agent}; example.com)`;
     assert.equal(isAgentUserAgent(userAgent), true);
     assert.equal(agentDestination("/", userAgent, "text/html"), "/agents");
-    assert.equal(agentDestination("/info", userAgent, "text/html"), "/agents");
+    assert.equal(agentDestination("/info", userAgent, "text/html"), null);
     assert.equal(agentDestination("/agents", userAgent, "text/html"), null);
     assert.equal(agentDestination("/ai", userAgent, "text/html"), "/agents");
     assert.equal(agentDestination("/profile.json", userAgent, "*/*"), null);
@@ -91,7 +91,7 @@ test("Markdown is UTF-8, discoverable and downloadable without changing its cont
 });
 
 
-test("agent profile and Markdown stay aligned with the complete shared Info content", () => {
+test("agent profile and Markdown stay aligned with the shared portfolio content", () => {
   const profile = agentProfile(origin), markdown = portfolioMarkdown(origin, true);
   assert.equal(profile.summary, portfolioBioParts().map(part => part.text).join(""));
   for (const part of portfolioBioParts()) if (part.href) assert.ok(markdown.includes(part.href));

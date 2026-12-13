@@ -75,25 +75,7 @@ for (const engine of [chromium, webkit]) {
     await page.goto(`${origin}/?inspect=off`);
     await page.evaluate(() => document.fonts.ready);
     await page.bringToFront();
-    const info = page.getByRole("link", { name: "Info", exact: true });
-    const work = page.getByRole("link", { name: "Work", exact: true });
-    const highlights = await page.evaluate(() => Boolean(globalThis.Highlight && CSS.highlights));
-    await info.hover();
-    if (highlights) await page.waitForFunction(() => document.querySelector('[data-tab="info"]')?.hasAttribute("data-link-glitch-active"));
-    await work.hover();
-    await page.waitForTimeout(200);
-    assert.equal(await work.getAttribute("data-link-glitch-active"), null);
-    await info.hover();
-    await info.click();
-    await page.waitForTimeout(300);
-    assert.equal(await info.getAttribute("data-hover-glitch"), null);
-    assert.equal(await info.getAttribute("data-link-glitch-active"), null);
-    await work.hover();
-    if (highlights) await page.waitForFunction(() => document.querySelector('[data-tab="work"]')?.hasAttribute("data-link-glitch-active"));
-    await work.click();
-    await page.mouse.move(0, 500);
-    await page.waitForTimeout(350);
-    const pop = () => page.evaluate(() => [".header-avatar", ".header-tabs"].map(selector => {
+    const pop = () => page.evaluate(() => [".header-avatar", ".header-bot"].map(selector => {
       const style = getComputedStyle(document.querySelector(selector));
       return { opacity: style.opacity, transform: style.transform, filter: style.filter, visibility: style.visibility, duration: style.transitionDuration, timing: style.transitionTimingFunction };
     }));
@@ -118,13 +100,13 @@ for (const engine of [chromium, webkit]) {
     assert.equal(periodFrames.at(-1).transform, "none");
     assert.equal(periodFrames.at(-1).filter, "none");
     let samples = await pop();
-    assert.deepEqual(samples[0], samples[1], "Tabs and avatar share every exit property and timing");
+    assert.deepEqual(samples[0], samples[1], "Bot and avatar share every exit property and timing");
     assert.equal(samples[1].opacity, "0");
     assert.equal(samples[1].visibility, "hidden");
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(100);
     samples = await pop();
-    assert.deepEqual(samples[0], samples[1], "Tabs and avatar share every re-entry property and timing");
+    assert.deepEqual(samples[0], samples[1], "Bot and avatar share every re-entry property and timing");
     await page.waitForTimeout(300);
     assert.equal((await pop())[1].opacity, "1");
 
@@ -138,9 +120,9 @@ for (const engine of [chromium, webkit]) {
     await page.locator(".homepage-card").first().evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().top, behavior: "instant" }));
     await page.waitForFunction(() => document.querySelector(".header-period"));
     assert.equal(await page.locator(".header-period").evaluate(node => getComputedStyle(node).animationDelay), "0s");
-    assert.equal(await page.locator(".header-tabs").evaluate(node => getComputedStyle(node).transitionDuration.split(",").every(value => value.trim() === "0s")), true);
+    assert.equal(await page.locator(".header-bot").evaluate(node => getComputedStyle(node).transitionDuration.split(",").every(value => value.trim() === "0s")), true);
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ browser: engine.name(), hover: highlights, matchingPop: true, alphaResults, mobileAlpha: true, reducedMotion: true }));
+    console.log(JSON.stringify({ browser: engine.name(), matchingPop: true, alphaResults, mobileAlpha: true, reducedMotion: true }));
     await page.close();
     for (const colorScheme of ["light", "dark"]) {
       const mobile = await browser.newPage({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme });

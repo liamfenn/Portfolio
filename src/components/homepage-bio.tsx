@@ -49,14 +49,7 @@ function BioRoleParagraph() {
 export function HomepageBio() {
   return <div className="portfolio-bio text-bodySerif">
     <BioRoleParagraph />
+    <p><InspectableText>{PORTFOLIO_PROFILE.intro}</InspectableText></p>
     <p><InspectableText>Questions? <BioLink href={`mailto:${PORTFOLIO_PROFILE.email}`}>Get in touch</BioLink></InspectableText></p>
-  </div>;
-}
-
-export function PortfolioInfoBio() {
-  return <div className="portfolio-bio text-bodySerif">
-    <BioRoleParagraph />
-    {PORTFOLIO_PROFILE.approach.map(paragraph => <p key={paragraph}><InspectableText>{paragraph}</InspectableText></p>)}
-    <p><InspectableText>{PORTFOLIO_PROFILE.references}</InspectableText></p>
   </div>;
 }

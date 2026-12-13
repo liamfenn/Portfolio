@@ -162,9 +162,8 @@ body {
 /* Centered homepage: the compact feed and expanding identity/music controls. */
 :root {
   --portfolio-column-width: 640px;
-  --portfolio-agents-column-width: 700px;
-  --header-tabs-width: calc(8ch + var(--portfolio-control-size) + var(--portfolio-panel-padding) * 4 + var(--portfolio-mobile-feed-gap) * 2);
-  --portfolio-navigation-space: calc(var(--header-tabs-width) + var(--portfolio-mobile-feed-gap));
+  --portfolio-tab-gap: var(--portfolio-mobile-feed-gap);
+  --portfolio-collection-gap: 18px;
   --type-mono-optical-scale: .94;
   --portfolio-section-gap: 44px;
   --portfolio-header-gap: var(--portfolio-section-gap);
@@ -183,8 +182,6 @@ body {
   --portfolio-hairline-layer: calc(var(--portfolio-header-layer) - 1);
   --portfolio-alpha-media-layer: calc(var(--portfolio-header-layer) + 1);
   --portfolio-control-gap: 3px;
-  --portfolio-tab-gap: var(--page-frame);
-  --portfolio-tab-padding: var(--content-padding-mobile);
   --portfolio-project-title-gap: var(--content-padding-mobile);
   --portfolio-tab-duration: var(--project-layout-duration);
   --portfolio-tab-ease: cubic-bezier(var(--project-layout-ease));
@@ -192,8 +189,6 @@ body {
   --portfolio-tab-scale: .995;
   --portfolio-tab-blur: 1px;
   --portfolio-content-exit-duration: calc(var(--portfolio-tab-duration) / 2);
-  --portfolio-markdown-tab-padding: var(--page-frame);
-  --portfolio-tabs-inner-gap: 0px;
   --agent-hairline-width: .5px;
   --agent-hairline-color: color-mix(in srgb, var(--bg-secondary-fill) 85%, var(--text-muted));
   --agent-row-gutter: calc(3ch + var(--agent-row-number-gap));
@@ -205,13 +200,16 @@ body {
   --agent-bot-look-duration: 9s;
   --agent-bot-blink-duration: 5s;
   --agent-bot-hover-step: var(--link-glitch-flash-duration);
-  --agent-bot-selected-opacity: .12;
   --portfolio-panel-padding: 10px;
   --portfolio-sort-gap: 6px;
   --portfolio-sort-inset: 4px;
   --portfolio-mobile-section-gap: 32px;
   --portfolio-mobile-feed-top: 0px;
   --portfolio-mobile-feed-gap: 4px;
+}
+
+.portfolio-v4, .portfolio-header {
+  --portfolio-navigation-space: calc(var(--portfolio-control-size) + var(--portfolio-tab-gap));
 }
 
 /* Frequent, short color flashes while a text link is hovered or keyboard-focused. */

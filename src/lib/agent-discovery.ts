@@ -15,7 +15,7 @@ export function prefersMarkdown(accept: string) {
 }
 
 export function agentDestination(pathname: string, userAgent: string, accept: string, clientNavigation = false) {
-  if (clientNavigation || !["/", "/info", "/agents", "/ai"].includes(pathname)) return null;
+  if (clientNavigation || !["/", "/agents", "/ai"].includes(pathname)) return null;
   if (prefersMarkdown(accept)) return "/llms-full.txt";
   return pathname !== "/agents" && isAgentUserAgent(userAgent) ? "/agents" : null;
 }

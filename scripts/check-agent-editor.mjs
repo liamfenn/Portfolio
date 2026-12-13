@@ -24,11 +24,11 @@ for (const engine of [chromium, webkit]) {
       const nav = page.getByRole("navigation", { name: "Portfolio" });
       await nav.getByRole("link", { name: "Agents", exact: true }).click();
       await page.waitForURL(`${origin}/agents`);
-      assert.equal(await page.locator(".header-tabs [data-tab='md'] .album-artwork-grid").count(), 0, "Bot tab changes never use the pixel grid");
+      assert.equal(await page.locator(".header-bot .album-artwork-grid").count(), 0, "Bot tab changes never use the pixel grid");
       await page.waitForTimeout(200);
-      const firstColor = await page.locator(".header-tabs [data-tab='md'] .portfolio-avatar-artwork").getAttribute("data-agent-color");
+      const firstColor = await page.locator(".header-bot .portfolio-avatar-artwork").getAttribute("data-agent-color");
       assert.match(firstColor, /^#[\dA-F]{6}$/i);
-      assert.ok((await page.locator(".header-tabs [data-tab='md'] .album-artwork-layer img").getAttribute("src")).startsWith("data:image/svg+xml,"));
+      assert.ok((await page.locator(".header-bot .album-artwork-layer img").getAttribute("src")).startsWith("data:image/svg+xml,"));
       const avatarBefore = await nav.getByRole("link", { name: "Agents", exact: true }).screenshot();
       await page.waitForTimeout(2200);
       const avatarAfter = await nav.getByRole("link", { name: "Agents", exact: true }).screenshot();
@@ -53,11 +53,11 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await page.locator(".agent-project[open]").getByRole("link", { name: "Video", exact: true }).count(), 1);
       await page.locator(".agent-project summary").first().click();
       await page.screenshot({ path: `/tmp/agent-editor-${engine.name()}-${width}.png` });
-      await page.getByRole("button", { name: "Open design controls", exact: true }).click();
+      await page.keyboard.press("h");
       const inverted = page.getByRole("button", { name: "Cycle bot colors" });
       assert.equal(await inverted.getAttribute("data-bot-colors"), "inverted");
       await page.waitForTimeout(450);
-      const eyeColor = () => page.locator(".header-tabs [data-tab='md'] .album-artwork-layer img").evaluate(img => {
+      const eyeColor = () => page.locator(".header-bot .album-artwork-layer img").evaluate(img => {
         const canvas = document.createElement("canvas"); canvas.width = canvas.height = 32;
         const context = canvas.getContext("2d"); context.drawImage(img, 0, 0, 32, 32);
         const { data } = context.getImageData(0, 0, 32, 32), counts = {};
@@ -67,17 +67,17 @@ for (const engine of [chromium, webkit]) {
         }
         return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0];
       });
-      const invertedSource = await page.locator(".header-tabs [data-tab='md'] .album-artwork-layer img").getAttribute("src");
+      const invertedSource = await page.locator(".header-bot .album-artwork-layer img").getAttribute("src");
       const firstEye = await eyeColor();
       const nextEye = await changedColor(eyeColor, firstEye);
       assert.notEqual(nextEye, firstEye, "The first blink changes the colored eyes");
       assert.notEqual(await changedColor(eyeColor, nextEye), nextEye, "The next blink changes the color again");
-      assert.equal(await page.locator(".header-tabs [data-tab='md'] .album-artwork-layer img").getAttribute("src"), invertedSource, "Blink colors animate without restarting the artwork swap");
-      assert.match(decodeURIComponent(invertedSource), /opacity="\.12"/i);
+      assert.equal(await page.locator(".header-bot .album-artwork-layer img").getAttribute("src"), invertedSource, "Blink colors animate without restarting the artwork swap");
+      assert.match(decodeURIComponent(invertedSource), /class="background" fill="none"/);
       await inverted.click();
       assert.equal(await inverted.getAttribute("data-bot-colors"), "background");
       await page.waitForTimeout(450);
-      const backgroundColor = () => page.locator(".header-tabs [data-tab='md'] .album-artwork-layer img").evaluate(img => {
+      const backgroundColor = () => page.locator(".header-bot .album-artwork-layer img").evaluate(img => {
         const canvas = document.createElement("canvas"); canvas.width = canvas.height = 32;
         const context = canvas.getContext("2d"); context.drawImage(img, 0, 0, 32, 32);
         const { data } = context.getImageData(0, 0, 32, 32);
@@ -98,20 +98,7 @@ for (const engine of [chromium, webkit]) {
       await inverted.click();
       assert.equal(await inverted.getAttribute("data-bot-colors"), "inverted");
       assert.match(await page.locator(".header-label").evaluate(node => getComputedStyle(node).fontFamily), /otto/i);
-      assert.equal(await page.getByRole("button", { name: "Use consistent 4px tab spacing" }).getAttribute("aria-pressed"), "true");
-      await page.waitForTimeout(450);
-      const gaps = await page.locator(".portfolio-header").evaluate(header => {
-        const nav = header.querySelector(".header-tabs");
-        const links = [...nav.querySelectorAll("a")];
-        const boxes = links.map(link => link.getBoundingClientRect());
-        return { gap: getComputedStyle(nav).gap,
-          probes: boxes.slice(0, -1).map((box, index) => ({ x: (box.right + boxes[index + 1].left) / 2, y: box.top + box.height / 2 })) };
-      });
-      assert.equal(gaps.gap, "4px");
-      for (const point of gaps.probes) {
-        await page.mouse.move(point.x, point.y);
-        assert.equal(await page.evaluate(({ x, y }) => Boolean(document.elementFromPoint(x, y)?.closest(".header-tabs a")), point), true, "Inter-tab space belongs to a link hit area");
-      }
+      assert.equal(await nav.evaluate(node => getComputedStyle(node).columnGap), "4px");
       const capture = async name => {
         await page.evaluate(() => {
           window.__modeFrames = [];
@@ -130,7 +117,7 @@ for (const engine of [chromium, webkit]) {
       };
       const transition = page.getByRole("button", { name: "Toggle page transition mode" });
       assert.equal(await transition.getAttribute("data-page-transition"), "surface");
-      const surface = await capture("Info");
+      const surface = await capture("Home");
       assert.ok(surface.some(frame => frame.opacity > 0 && frame.opacity < 1 && frame.scale < 1 && frame.filter !== "none"));
       assert.ok(surface.every(frame => Math.abs(frame.x) < 0.001), "Surface mode never slides");
       assert.ok(surface.every(frame => frame.visible === 1), "Page text never overlaps during the handoff");
@@ -142,32 +129,14 @@ for (const engine of [chromium, webkit]) {
       assert.ok(slide.every(frame => frame.opacity === 1 && frame.scale === 1 && frame.filter === "none"), "Slide mode has no surface effects");
       assert.ok(slide.every(frame => frame.visible === 1));
       await page.waitForTimeout(350);
-      const secondColor = await page.locator(".header-tabs [data-tab='md'] .portfolio-avatar-artwork").getAttribute("data-agent-color");
+      const secondColor = await page.locator(".header-bot .portfolio-avatar-artwork").getAttribute("data-agent-color");
       assert.notEqual(secondColor, firstColor, "Each visit picks a fresh palette color");
       await transition.click();
       assert.equal(await transition.getAttribute("data-page-transition"), "surface");
-      await page.evaluate(() => document.activeElement?.blur());
-      await page.keyboard.press("ArrowRight");
+      await nav.getByRole("link", { name: "Home", exact: true }).press("Enter");
       await page.waitForURL(`${origin}/`);
-      await page.keyboard.press("ArrowRight");
-      await page.waitForURL(`${origin}/info`);
-      await page.keyboard.press("ArrowLeft");
-      await page.waitForURL(`${origin}/`);
-      await page.keyboard.press("ArrowLeft");
-      await page.waitForURL(`${origin}/agents`);
-      await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
-      await page.evaluate(() => { const input = document.createElement('input'); input.id = 'keyboard-check'; document.body.append(input); input.focus(); });
-      await page.keyboard.press("ArrowLeft");
-      assert.equal(new URL(page.url()).pathname, "/agents", "Text editing keeps the arrow keys");
-      await page.evaluate(() => document.getElementById('keyboard-check').remove());
-      await nav.getByRole("link", { name: "Agents", exact: true }).focus();
-      await page.keyboard.press("ArrowLeft");
-      await page.waitForURL(`${origin}/info`);
-      assert.equal(await nav.getByRole("link", { name: "Info", exact: true }).evaluate(node => getComputedStyle(node).outlineStyle), "none", "Arrow switching suppresses the tab focus border");
-      await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
       await page.keyboard.press("Tab");
       const markdownTab = nav.getByRole("link", { name: "Agents", exact: true });
-      assert.equal(await nav.getAttribute("data-arrow-focus"), null, "Tab clears arrow-only focus suppression");
       // WebKit's default preference skips links; Option-Tab establishes native keyboard focus there.
       if (engine === webkit) await page.keyboard.press("Alt+Tab");
       await markdownTab.focus();
@@ -175,15 +144,15 @@ for (const engine of [chromium, webkit]) {
       await page.keyboard.press("Enter");
       await page.waitForURL(`${origin}/agents`);
       await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
-      const currentColor = await page.locator(".header-tabs [data-tab='md'] .portfolio-avatar-artwork").getAttribute("data-agent-color");
+      const currentColor = await page.locator(".header-bot .portfolio-avatar-artwork").getAttribute("data-agent-color");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.waitForTimeout(350);
-      const botSource = await page.locator(".header-tabs [data-tab='md'] .album-artwork-layer img").getAttribute("src");
+      const botSource = await page.locator(".header-bot .album-artwork-layer img").getAttribute("src");
       assert.equal(decodeURIComponent(botSource).includes("@keyframes"), false, "Reduced motion uses a still face");
-      assert.equal(await page.locator(".header-tabs [data-tab='md'] .portfolio-avatar-artwork").getAttribute("data-agent-color"), currentColor);
+      assert.equal(await page.locator(".header-bot .portfolio-avatar-artwork").getAttribute("data-agent-color"), currentColor);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       assert.deepEqual(errors, []);
-      console.log(JSON.stringify({ browser: engine.name(), width, appearance, avatarSwapAndMotion: true, randomVisits: true, nesting: true, debugModes: true, gapHitAreas: true, reducedMotion: true }));
+      console.log(JSON.stringify({ browser: engine.name(), width, appearance, avatarSwapAndMotion: true, randomVisits: true, nesting: true, debugModes: true, headerGap: true, reducedMotion: true }));
       await page.close();
     }
   } finally { await browser.close(); }

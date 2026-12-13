@@ -53,7 +53,7 @@ for (const engine of [chromium, webkit]) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
       const nav = page.getByRole("navigation", { name: "Portfolio" });
-      assert.equal(await nav.locator("a").count(), 3);
+      assert.equal(await nav.locator("a").count(), 2);
       assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
       assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
       const style = await page.locator(".header-label").evaluate(node => ({ font: getComputedStyle(node).fontFamily }));
@@ -101,7 +101,7 @@ for (const engine of [chromium, webkit]) {
       await page.evaluate(() => {
         window.__panelFrames = [];
         const sample = () => {
-          const node = document.querySelector('#portfolio-info[data-active="true"]:not([hidden])');
+          const node = document.querySelector('#portfolio-work[data-active="true"]:not([hidden])');
           if (node) {
             const style = getComputedStyle(node);
             window.__panelFrames.push({ opacity: Number(style.opacity), scale: new DOMMatrixReadOnly(style.transform).a, filter: style.filter });
@@ -110,22 +110,16 @@ for (const engine of [chromium, webkit]) {
         };
         sample();
       });
-      await nav.getByRole("link", { name: "Info", exact: true }).click();
-      await page.waitForURL(`${origin}/info`);
-      await page.waitForTimeout(250);
-      assert.equal(await page.locator("#portfolio-info").isVisible(), true);
-      assert.equal(await page.locator("#portfolio-info .portfolio-bio p").first().innerText(), manifest.summary);
-      for (const paragraph of manifest.approach) assert.equal(await page.locator("#portfolio-info").getByText(paragraph, { exact: true }).isVisible(), true);
-      const frames = await page.evaluate(() => { cancelAnimationFrame(window.__panelFrame); return window.__panelFrames; });
-      assert.ok(frames.some(frame => frame.opacity > 0 && frame.opacity < 1 && frame.scale < 1 && frame.filter !== "none"), "Content fades, shrinks and unblurs in the default mode");
-      await nav.getByRole("link", { name: "Work", exact: true }).click();
+      await nav.getByRole("link", { name: "Home", exact: true }).click();
       await page.waitForURL(`${origin}/`);
       await page.waitForTimeout(250);
       assert.equal(await page.locator("#portfolio-work").isVisible(), true);
+      assert.equal(await page.locator("#portfolio-work .portfolio-bio p").first().innerText(), manifest.summary);
+      assert.equal(await page.locator(".portfolio-inspiration p").innerText(), manifest.references);
+      const frames = await page.evaluate(() => { cancelAnimationFrame(window.__panelFrame); return window.__panelFrames; });
+      assert.ok(frames.some(frame => frame.opacity > 0 && frame.opacity < 1 && frame.scale < 1 && frame.filter !== "none"), "Content fades, shrinks and unblurs in the default mode");
       assert.equal(await page.evaluate(() => window.__documentToken), "retained");
       assert.equal(await page.evaluate(() => window.__media.every((node, index) => node === document.querySelectorAll(".homepage-project-media")[index])), true);
-      await page.goBack();
-      await page.waitForURL(`${origin}/info`);
       await page.goBack();
       await page.waitForURL(`${origin}/agents?inspect=off`);
       await page.waitForTimeout(250);
@@ -133,19 +127,19 @@ for (const engine of [chromium, webkit]) {
       await page.reload();
       assert.equal(await nav.locator('[aria-current="page"]').count(), 1);
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await nav.getByRole("link", { name: "Info", exact: true }).click();
-      await page.waitForURL(`${origin}/info`);
-      assert.equal(await page.locator("#portfolio-info").evaluate(node => getComputedStyle(node).animationDuration), "0s");
+      await nav.getByRole("link", { name: "Home", exact: true }).click();
+      await page.waitForURL(`${origin}/`);
+      assert.equal(await page.locator("#portfolio-work").evaluate(node => getComputedStyle(node).animationDuration), "0s");
       assert.deepEqual(errors, []);
       console.log(JSON.stringify({ browser: engine.name(), width, routes: true, font: style, clipboardAndDownload: true, historyAndReload: true, retainedMedia: true, reducedMotion: true }));
       await context.close();
     }
     const noJs = await browser.newContext({ javaScriptEnabled: false });
     const page = await noJs.newPage();
-    for (const [path, panel] of [["/agents", "md"], ["/info", "info"], ["/", "work"]]) {
+    for (const [path, panel] of [["/agents", "md"], ["/", "work"]]) {
       await page.goto(`${origin}${path}`);
       assert.equal(await page.locator(`#portfolio-${panel}`).isVisible(), true, `Server renders ${path} without JavaScript`);
-      assert.equal(await page.locator(".header-tabs a").count(), 3);
+      assert.equal(await page.locator(".header-bot").count(), 1);
     }
     await noJs.close();
   } finally { await browser.close(); }

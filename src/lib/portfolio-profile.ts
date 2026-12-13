@@ -1,3 +1,6 @@
+const systems = "I thrive on working in tight, simple systems that make ideas easier to explore.";
+const mobile = "I’m especially drawn to mobile, where constraints force simplicity and leave room for novel interaction patterns.";
+
 export const PORTFOLIO_PROFILE = {
   name: "Liam Fennell",
   title: "Staff Product Designer",
@@ -10,9 +13,10 @@ export const PORTFOLIO_PROFILE = {
   timezone: "America/New_York",
   website: "https://www.fennell.cv",
   email: "info@fennell.cv",
+  intro: `I’m a minimalist. ${systems} ${mobile}`,
   approach: [
-    "My approach to design is rooted in minimalism. A lot can be done with very little. I’m especially drawn to mobile, where constraints force simplicity and leave room for novel interaction patterns.",
-    "I thrive on working in tight, simple systems that make ideas easier to explore. Often, a useful pattern emerges while I’m working on a feature, and I look for ways to carry it into the rest of the product. Each addition should make the system clearer and the next idea easier to try.",
+    `My approach to design is rooted in minimalism. A lot can be done with very little. ${mobile}`,
+    `${systems} Often, a useful pattern emerges while I’m working on a feature, and I look for ways to carry it into the rest of the product. Each addition should make the system clearer and the next idea easier to try.`,
   ],
   listening: "A little of what’s been in rotation lately.",
   references: "I believe good work starts with good references. I’m a serial collector of things that inspire me. Below are a few collections I return to often.",
@@ -22,7 +26,7 @@ export const PORTFOLIO_PROFILE = {
 
 export type PortfolioBioPart = { text: string; href?: string };
 
-/** One linked paragraph feeds Work, Info, the agent reader and machine exports. */
+/** One linked paragraph feeds Home, the agent reader and machine exports. */
 export function portfolioBioParts(profile = PORTFOLIO_PROFILE): PortfolioBioPart[] {
   return [
     { text: `I’m a ${profile.title} at ` }, { text: profile.employer, href: profile.employerUrl },

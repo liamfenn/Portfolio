@@ -32,13 +32,9 @@ for (const engine of [chromium, webkit]) {
       assert.equal(Number(roles["--palette-ink-opacity"]), 1);
       await page.evaluate(() => { window.__themeMedia = [...document.querySelectorAll(".homepage-project-media")]; });
       const bot = nav.getByRole("link", { name: "Agents", exact: true });
-      assert.equal(await bot.locator(".portfolio-avatar-artwork").evaluate(node => getComputedStyle(node).backgroundColor), "rgb(24, 22, 32)", "Unselected bot has the page background");
+      assert.equal(await bot.evaluate(node => getComputedStyle(node).backgroundColor), "rgb(24, 22, 32)", "Unselected bot has the page background");
       assert.equal(await bot.locator(".homepage-album").evaluate(node => getComputedStyle(node).backgroundColor), "rgba(0, 0, 0, 0)");
-      await nav.getByRole("link", { name: "Info", exact: true }).click();
-      await page.waitForURL(`${origin}/info`);
-      await page.waitForFunction(() => document.querySelector('.portfolio-panels')?.dataset.phase === 'idle');
-      assert.equal(await page.locator("#portfolio-info .portfolio-bio p").count(), 4);
-      await page.screenshot({ path: `/tmp/portfolio-dark-info-${engine.name()}-${width}.png` });
+      await page.screenshot({ path: `/tmp/portfolio-dark-home-${engine.name()}-${width}.png` });
       await bot.click();
       await page.waitForURL(`${origin}/agents`);
       await page.waitForTimeout(400);
@@ -53,17 +49,12 @@ for (const engine of [chromium, webkit]) {
       assert.equal(portrait.left, 0);
       assert.equal(portrait.gap, portrait.expectedGap);
       assert.equal(await page.locator(".header-company .sr-only").innerText(), "liam.md");
-      assert.equal(await page.locator(".agent-row-number").first().evaluate(node => getComputedStyle(node).color), await nav.getByRole("link", { name: "Work", exact: true }).evaluate(node => getComputedStyle(node).color), "Line numbers retain the tertiary color in dark mode");
+      assert.equal(await page.locator(".agent-row-number").first().evaluate(node => getComputedStyle(node).color), await page.locator(".portfolio-collection-count").first().evaluate(node => getComputedStyle(node).color), "Line numbers retain the tertiary color in dark mode");
       assert.equal(await bot.getAttribute("aria-current"), "page");
-      assert.equal(await bot.locator(".portfolio-avatar-artwork").getAttribute("data-page-surface"), null);
-      const align = await bot.evaluate(node => {
-        const box = node.getBoundingClientRect(), highlight = document.querySelector(".header-tab-highlight").getBoundingClientRect();
-        return Math.max(Math.abs(box.left - highlight.left), Math.abs(box.width - highlight.width));
-      });
-      assert.ok(align < .6, "The selected fill fits the square bot tab");
+      assert.notEqual(await bot.evaluate(node => getComputedStyle(node).backgroundColor), await background());
       await page.screenshot({ path: `/tmp/portfolio-dark-agents-${engine.name()}-${width}.png` });
-      // The portrait keeps the hidden debug menu reachable on every tab.
-      await page.goto(`${origin}/agents?inspect`);
+      // The portrait keeps the hidden debug menu reachable on Home.
+      await page.goto(`${origin}/?inspect`);
       await page.getByRole("button", { name: "Open design controls", exact: true }).click();
       const toggle = page.getByRole("button", { name: "Cycle color theme" });
       assert.equal(await toggle.getAttribute("data-theme-preference"), "system");

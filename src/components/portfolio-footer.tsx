@@ -22,12 +22,12 @@ export function PortfolioFooter() {
   return <FooterContent weather={weather} />;
 }
 
-export function SharedPortfolioFooter({ placement = "work" }: { placement?: "work" | "info" }) {
+export function SharedPortfolioFooter() {
   const { weather } = usePortfolioLiveData();
-  return <FooterContent weather={weather} placement={placement} paletteController={false} />;
+  return <FooterContent weather={weather} paletteController={false} />;
 }
 
-function FooterContent({ weather: { data, isLoading }, placement = "work", paletteController = true }: { weather: ReturnType<typeof useWeather>; placement?: "work" | "info"; paletteController?: boolean }) {
+function FooterContent({ weather: { data, isLoading }, paletteController = true }: { weather: ReturnType<typeof useWeather>; paletteController?: boolean }) {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -57,8 +57,8 @@ function FooterContent({ weather: { data, isLoading }, placement = "work", palet
           <SkeletonText loading={isLoading && !data} label="Loading weather"><InspectableText>{condition} at {temperature}°F</InspectableText></SkeletonText>
         </span>
       </div>
-      {placement === "work" && paletteController && <PaletteToy />}
-      <div id={placement === "info" ? "info-glyph-globe-slot" : "glyph-globe-slot"} className="glyph-globe-row" />
+      {paletteController && <PaletteToy />}
+      <div id="glyph-globe-slot" className="glyph-globe-row" />
     </footer>
   );
 }

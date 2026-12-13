@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return [{ source: "/ai", destination: "/agents", permanent: true }];
+    return [
+      { source: "/ai", destination: "/agents", permanent: true },
+      { source: "/info", destination: "/", permanent: true },
+    ];
   },
   images: {
     // Next 16 rejects any quality not declared here. 90 is for case study media,

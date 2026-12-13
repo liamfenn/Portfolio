@@ -19,7 +19,6 @@ async function pixels(page) {
     return { background: [...data.slice(0, 4)], eye: eye?.split(",").map(Number), opaque };
   });
 }
-const matches = frame => frame.eye && frame.background[3] >= 29 && frame.background[3] <= 32 && frame.eye.every((channel, index) => Math.abs(channel - frame.background[index]) * frame.background[3] / 255 <= 1.1);
 for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSER || engine.name() === process.env.BOT_BROWSER)) {
   const browser = await engine.launch({ headless: true, ...(engine === chromium ? { channel: "chrome" } : {}) });
   try {
@@ -28,7 +27,7 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSE
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       await page.route(/\.(?:mp4|webm|mov)(?:\?|$)/, route => route.abort());
-      await page.goto(`${origin}/info?inspect=off`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${origin}/?inspect=off`, { waitUntil: "domcontentloaded" });
       await page.evaluate(() => {
         window.__botPixelGrid = false;
         new MutationObserver(() => { if (document.querySelector('[data-tab="md"] .album-artwork-grid')) window.__botPixelGrid = true; }).observe(document.body, { childList: true, subtree: true });
@@ -52,15 +51,15 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSE
       await page.waitForTimeout(300);
       assert.equal(await page.evaluate(() => window.__botPixelGrid), false);
       const initial = await pixels(page);
-      assert.ok(matches(initial), `Selected tint: ${JSON.stringify(initial)}`);
+      assert.equal(initial.background[3], 0, "The animated face leaves the selected surface visible");
       const first = (await pixels(page)).eye.join(",");
       let changed = false;
       for (let elapsed = 0; elapsed < 4300; elapsed += 80) {
         await page.waitForTimeout(80);
         const frame = await pixels(page);
-        if (frame.opaque > 20 && frame.eye.join(",") !== first) { assert.ok(matches(frame)); changed = true; break; }
+        if (frame.opaque > 20 && frame.eye.join(",") !== first) { assert.equal(frame.background[3], 0); changed = true; break; }
       }
-      assert.ok(changed, "The tint follows a closed-eye blink color change");
+      assert.ok(changed, "The eyes change color during a blink");
       const selectedSource = await face(page).getAttribute("src");
       await tab.hover();
       await page.waitForTimeout(400);
@@ -74,10 +73,10 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSE
       const still = await pixels(page);
       await tab.hover();
       await page.waitForTimeout(400);
-      assert.deepEqual(await pixels(page), still, "Reduced motion keeps eye and tint colors still");
+      assert.deepEqual(await pixels(page), still, "Reduced motion keeps eye colors still");
       assert.equal(await page.locator('[data-tab="md"] .album-artwork-grid').count(), 0);
       assert.deepEqual(errors, []);
-      console.log(JSON.stringify({ browser: engine.name(), colorScheme, noPixelSwap: true, synchronizedTint: true, unselectedHoverColors: colors.size, selectedHoverUnchanged: true, reducedMotion: true }));
+      console.log(JSON.stringify({ browser: engine.name(), colorScheme, noPixelSwap: true, transparentFace: true, unselectedHoverColors: colors.size, selectedHoverUnchanged: true, reducedMotion: true }));
       await page.close();
     }
     const page = await browser.newPage({ viewport: { width: 393, height: 852 }, hasTouch: true });

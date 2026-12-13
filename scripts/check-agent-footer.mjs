@@ -40,8 +40,8 @@ for (const engine of [chromium, webkit]) {
 
       const type = await page.evaluate(() => {
         const mono = getComputedStyle(document.querySelector(".agent-document"));
-        const sans = getComputedStyle(document.querySelector(".header-tabs"));
-        const serif = getComputedStyle(document.querySelector("#portfolio-info .portfolio-bio"));
+        const sans = getComputedStyle(document.querySelector(".portfolio-collections"));
+        const serif = getComputedStyle(document.querySelector("#portfolio-work .portfolio-bio"));
         const context = document.createElement("canvas").getContext("2d");
         const xHeight = style => { context.font = `400 ${parseFloat(style.fontSize) * 10}px ${style.fontFamily}`; return context.measureText("x").actualBoundingBoxAscent / 10; };
         const heights = [xHeight(mono), xHeight(sans), xHeight(serif)];
@@ -63,24 +63,19 @@ for (const engine of [chromium, webkit]) {
         await page.waitForFunction(() => !document.querySelector(".glyph-swarm-layer"), null, { timeout: 15000 });
         await footer.getByRole("button", { name: "Play with the letters", exact: true }).click();
         await footer.getByRole("button", { name: "Put the letters back", exact: true }).waitFor();
-        await page.keyboard.press("ArrowRight");
+        await nav.getByRole("link", { name: "Home", exact: true }).press("Enter");
         await page.waitForURL(`${origin}/`);
         await page.waitForFunction(() => !document.querySelector(".glyph-swarm-layer"));
       } else {
-        await nav.getByRole("link", { name: "Work", exact: true }).click();
+        await nav.getByRole("link", { name: "Home", exact: true }).click();
         await page.waitForURL(`${origin}/`);
       }
       await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
       await page.waitForFunction(() => document.querySelector("#glyph-globe-slot .glyph-globe"));
       assert.equal(await page.locator("#agent-glyph-globe-slot .glyph-globe").count(), 0);
       assert.ok((await page.locator("#portfolio-work .portfolio-player").innerText()).includes(fixture.title));
-      await nav.getByRole("link", { name: "Info", exact: true }).click();
-      await page.waitForURL(`${origin}/info`);
-      await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
-      await page.waitForFunction(() => document.querySelector("#info-glyph-globe-slot .glyph-globe"));
-      assert.ok((await page.locator("#portfolio-info .portfolio-player").innerText()).includes(fixture.title));
-      assert.ok((await page.locator("#portfolio-info .portfolio-footer").innerText()).includes("Clear at 48°F"));
-      assert.equal(await page.locator(".glyph-globe").count(), 1, "Info reuses the same globe controller");
+      assert.ok((await page.locator("#portfolio-work .portfolio-footer").innerText()).includes("Clear at 48°F"));
+      assert.equal(await page.locator(".glyph-globe").count(), 1, "Home reuses the same globe controller");
       await nav.getByRole("link", { name: "Agents", exact: true }).click();
       await page.waitForURL(`${origin}/agents`);
       await page.waitForFunction(() => document.querySelector(".portfolio-panels")?.dataset.phase === "idle");
