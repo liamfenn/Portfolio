@@ -5,6 +5,9 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Shorter Agents Now playing (2026-12-12)**
+- Removed the “A little of what’s been in rotation lately.” row from the Agents footer and dropped the album from the artist line, so it reads title, artist, then progress. The `/llms-full.txt` export still opens its Listening section with that sentence.
+
 **Name glitches into the company (2026-12-12)**
 - During the Home morph, “Liam Fennell” now scrambles in palette color into the company name, and back on reversal, instead of crossfading two stacked labels. A single persistent anchor holds the name, `liam.md` and each company, and gains its `href` only over media, so React never remounts it mid-scramble. This replaced the 1px label blur and `--header-label-blur`. Chromium and WebKit showed colored scramble frames in both directions, full opacity throughout, and a company link only while the company is shown.
 

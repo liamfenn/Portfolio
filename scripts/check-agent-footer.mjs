@@ -27,7 +27,9 @@ for (const engine of [chromium, webkit]) {
       await footer.getByRole("heading", { name: "Now playing", exact: true }).waitFor();
       assert.equal(await footer.getByRole("link", { name: fixture.title, exact: true }).getAttribute("href"), fixture.songUrl);
       assert.equal(await footer.getByRole("link", { name: fixture.title, exact: true }).getAttribute("target"), "_blank");
-      assert.ok((await footer.innerText()).includes("Radiohead — Kid A"));
+      assert.ok((await footer.innerText()).includes("Radiohead"));
+      assert.ok(!(await footer.innerText()).includes("Kid A"), "The footer names the artist without the album");
+      assert.ok(!(await footer.innerText()).includes("in rotation lately"), "The footer has no listening intro");
       assert.ok((await footer.innerText()).includes("Office of Liam Fennell · © 2026"));
       assert.ok((await footer.innerText()).includes("Clear at 48°F"));
       assert.ok((await footer.locator("time").innerText()).match(/\d{1,2}:\d{2} [AP]M/));
