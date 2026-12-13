@@ -128,6 +128,7 @@ for (const engine of [chromium, webkit]) {
           collection: [rows[0].top - copy.bottom, ...rows.slice(1).map((row, index) => row.top - rows[index].bottom)],
           covers: [...document.querySelectorAll(".portfolio-collection-image img")].map(img => [img.width, img.height]),
           insets: [rows[0].left - cards[0].left, cards[0].right - rows[0].right],
+          fills: [...document.querySelectorAll(".portfolio-collection-copy")].map(node => getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)"),
           end: [copy.top - cards.at(-1).bottom, contacts.top - rows.at(-1).bottom, player.top - contacts.bottom, footer.top - player.bottom],
           player: player.width,
         };
@@ -135,9 +136,11 @@ for (const engine of [chromium, webkit]) {
       assert.deepEqual(metrics.intro, [16, mobile ? 18 : 20]);
       assert.deepEqual(metrics.copyInsets, [0, 0]);
       assert.deepEqual(metrics.projectGaps, Array(10).fill(mobile ? 4 : 8));
-      assert.deepEqual(metrics.collection, [16, 4, 4, 4, 4]);
+      // Collection rows touch and stripe the first, third and fifth rows by default.
+      assert.deepEqual(metrics.collection, [16, 0, 0, 0, 0]);
+      assert.deepEqual(metrics.fills, [true, false, true, false, true]);
       assert.deepEqual(metrics.covers, Array(5).fill(mobile ? [28, 28] : [32, 32]));
-      assert.deepEqual(metrics.insets, [12, 12]);
+      assert.deepEqual(metrics.insets, mobile ? [12, 12] : [0, 0]);
       assert.deepEqual(metrics.end, Array(4).fill(mobile ? 32 : 44));
       assert.equal(metrics.player, mobile ? width - 24 : 640);
       await checkBar(await page.evaluate(() => scrollY), true);

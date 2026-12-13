@@ -16,22 +16,22 @@
 .portfolio-endmatter { padding-inline: var(--content-padding-mobile); }
 .portfolio-inspiration { display: flex; flex-direction: column; gap: var(--portfolio-collection-gap); }
 .portfolio-inspiration > p { margin: 0; color: var(--text-secondary); --inspect-color-token: text-secondary; }
-.portfolio-collections { display: flex; flex-direction: column; gap: var(--portfolio-mobile-feed-gap); margin: 0; padding-inline: var(--content-padding-mobile); list-style: none; }
+/* Rows touch (767:15581), so they can't each hold a 44px target without overlapping; hits match the row. */
+.portfolio-collections { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .portfolio-collections a { position: relative; display: flex; align-items: center; min-height: var(--portfolio-control-size); }
-.portfolio-collections a::before { content: ""; position: absolute; inset-inline: 0; inset-block: calc((var(--portfolio-control-size) - var(--portfolio-hit-size)) / 2); }
+.portfolio-collections a::before { content: ""; position: absolute; inset: 0; }
 .portfolio-collection-image { position: relative; flex: none; width: var(--portfolio-control-size); height: var(--portfolio-control-size); }
 .portfolio-collection-image img { object-fit: cover; }
-.portfolio-collection-copy { display: flex; align-items: center; flex: 1; min-width: 0; gap: var(--player-track-mobile-gap); padding-left: var(--portfolio-panel-padding); }
+.portfolio-collection-copy { display: flex; align-items: center; align-self: stretch; flex: 1; min-width: 0; gap: var(--player-track-mobile-gap); padding-inline: var(--portfolio-panel-padding) var(--content-padding-mobile); }
 .portfolio-collection-title { flex: 1; color: var(--text-primary); --inspect-color-token: text-primary; }
 .portfolio-collection-count { color: var(--text-muted); --inspect-color-token: text-muted; }
-/* Debug layout (767:15581): flush rows with alternate fills. Touching rows can't each hold a 44px target without overlapping, so hits match the row. */
-[data-collections-layout="striped"] .portfolio-collections { gap: 0; padding-inline: 0; }
-[data-collections-layout="striped"] .portfolio-collections a::before { inset-block: 0; }
-[data-collections-layout="striped"] .portfolio-collection-copy { align-self: stretch; padding-right: var(--content-padding-mobile); }
-[data-collections-layout="striped"] .portfolio-collections li:nth-child(odd) .portfolio-collection-copy { background: var(--bg-secondary-fill); }
+/* Stripes fill the first, third and fifth rows. The debug variants drop the fill or give it to every row. */
+.portfolio-collections li:nth-child(odd) .portfolio-collection-copy { background: var(--bg-secondary-fill); }
+[data-collections-layout="plain"] .portfolio-collections li .portfolio-collection-copy { background: none; }
+[data-collections-layout="filled"] .portfolio-collections li .portfolio-collection-copy { background: var(--bg-secondary-fill); }
 @media (max-width: 767px) {
   /* Mobile rows follow the 12px reading gutters instead of the full-bleed media. */
-  [data-collections-layout="striped"] .portfolio-collections { padding-inline: var(--content-padding-mobile); }
+  .portfolio-collections { padding-inline: var(--content-padding-mobile); }
 }
 .portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-section-gap); padding: 0 var(--content-padding-mobile); }
 .portfolio-v4 .footer-office-name { font: inherit; letter-spacing: inherit; }

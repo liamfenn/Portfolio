@@ -5,6 +5,9 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Striped collections by default (2026-12-12)**
+- The striped Cosmos list is now the base layout for every visitor, including without JavaScript. The Inset layout and its 4px row gaps are gone. The Collections debug toggle now cycles Striped, No fill (same rows with no background) and All filled (`--bg-secondary-fill` on every row), resetting to Striped on reload. The navigation check asserts touching rows, the 1/3/5 stripe pattern, desktop rows flush with the frame and 12px mobile insets.
+
 **Shorter Agents Now playing (2026-12-12)**
 - Removed the “A little of what’s been in rotation lately.” row from the Agents footer and dropped the album from the artist line, so it reads title, artist, then progress. The `/llms-full.txt` export still opens its Listening section with that sentence.
 
