@@ -60,7 +60,7 @@ export const COSMOS_COLLECTIONS = [
 
 /** Home folds the collections into the intro as inline links (770:16109); attire stays in the agent reader and exports. */
 export const PORTFOLIO_REFERENCE_PARTS: PortfolioBioPart[] = [
-  { text: `${collector} A few collections I return to often : ` },
+  { text: `${collector.slice(0, -1)}, most notably ` },
   ...COSMOS_COLLECTIONS.filter(collection => collection.inIntro !== false).flatMap((collection, index) => [
     ...(index ? [{ text: ", " }] : []), { text: collection.title, href: collection.href },
   ]),

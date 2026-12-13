@@ -71,7 +71,7 @@ for (const engine of [chromium, webkit]) {
       const intro = page.locator(".portfolio-bio p");
       const introParts = (await intro.innerText()).split("\n\n");
       assert.match(introParts[1], /^I’m a minimalist\. I thrive on .*novel interaction patterns\.$/);
-      assert.equal(introParts[2], "I believe good work starts with good references. I’m a serial collector of things that inspire me. A few collections I return to often : gfx, objects, interiors, interface.");
+      assert.equal(introParts[2], "I believe good work starts with good references. I’m a serial collector of things that inspire me, most notably gfx, objects, interiors, interface.");
       assert.deepEqual(await intro.locator('a[href*="cosmos.so"]').evaluateAll(links => links.map(a => [a.innerText, new URL(a.href).pathname, a.target, a.rel])),
         [["gfx", "gfx"], ["objects", "objects"], ["interiors", "interiors1"], ["interface", "interface"]].map(([name, path]) => [name, "/notliam/" + path, "_blank", "noreferrer"]));
       assert.equal(await page.locator(".homepage-card").count(), 11);
@@ -134,15 +134,15 @@ for (const engine of [chromium, webkit]) {
       assert.ok(metrics.intro.every(step => step === leading || step === leading * 2), JSON.stringify(metrics.intro));
       assert.equal(metrics.intro.filter(step => step === leading * 2).length, 3);
       assert.deepEqual(metrics.projectGaps, Array(10).fill(mobile ? 4 : 8));
-      // The quote's fill spans the frame on desktop and the 12px gutters on mobile, with 12px padding around the text.
+      // The quote's fill spans the frame on desktop and the screen on mobile, with 12px padding so its text lines up with the intro.
       assert.deepEqual(metrics.quoteText.slice(0, 1).concat(metrics.quoteText.slice(2)), [12, 12, 12]);
       assert.ok(metrics.quoteText[1] >= 12);
       assert.equal(metrics.quoteFill, "rgb(246, 248, 250)");
-      assert.deepEqual(metrics.insets, mobile ? [12, 12] : [0, 0]);
+      assert.deepEqual(metrics.insets, [0, 0]);
       assert.deepEqual(metrics.end, Array(4).fill(mobile ? 32 : 44));
       assert.equal(metrics.player, mobile ? width - 24 : 640);
       await checkBar(await page.evaluate(() => scrollY), true);
-      assert.match((await quote.innerText()).trim(), /^‘.+’ - (Dieter Rams|John Pawson|Naoto Fukasawa|Kenya Hara|Shiro Kuramata|Jasper Morrison|Michael Anastassiades)(, \d{4})?$/);
+      assert.match((await quote.innerText()).trim(), /^.+\n\n(Dieter Rams|John Pawson|Naoto Fukasawa|Kenya Hara|Shiro Kuramata|Jasper Morrison|Michael Anastassiades)(, \d{4})?$/);
       await page.waitForTimeout(500);
       await shot("references");
       // A short viewport lets the final project scroll fully past the bar.
