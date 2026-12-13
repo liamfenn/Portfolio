@@ -19,9 +19,8 @@ async function pixels(page) {
     return { background: [...data.slice(0, 4)], eye: eye?.split(",").map(Number), opaque };
   });
 }
-// In dark mode the selected face sits on a 12% wash of its own eye color, drawn on the same SVG clock as the eyes.
+// The selected face sits on a 12% wash of its own eye color, drawn on the same SVG clock as the eyes.
 const matches = frame => frame.eye && frame.background[3] >= 29 && frame.background[3] <= 32 && frame.eye.every((channel, index) => Math.abs(channel - frame.background[index]) * frame.background[3] / 255 <= 1.1);
-const selectedSurface = (frame, colorScheme) => colorScheme === "dark" ? matches(frame) : frame.background[3] === 0;
 for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSER || engine.name() === process.env.BOT_BROWSER)) {
   const browser = await engine.launch({ headless: true, ...(engine === chromium ? { channel: "chrome" } : {}) });
   try {
@@ -56,13 +55,13 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSE
       await page.waitForTimeout(300);
       assert.equal(await page.evaluate(() => window.__botPixelGrid), false);
       const initial = await pixels(page);
-      assert.ok(selectedSurface(initial, colorScheme), `Selected surface (${colorScheme}): ${JSON.stringify(initial)}`);
+      assert.ok(matches(initial), `Selected tint (${colorScheme}): ${JSON.stringify(initial)}`);
       const first = (await pixels(page)).eye.join(",");
       let changed = false;
       for (let elapsed = 0; elapsed < 4300; elapsed += 80) {
         await page.waitForTimeout(80);
         const frame = await pixels(page);
-        if (frame.opaque > 20 && frame.eye.join(",") !== first) { assert.ok(selectedSurface(frame, colorScheme)); changed = true; break; }
+        if (frame.opaque > 20 && frame.eye.join(",") !== first) { assert.ok(matches(frame), "The tint follows the blink color change"); changed = true; break; }
       }
       assert.ok(changed, "The eyes change color during a blink");
       const selectedSource = await face(page).getAttribute("src");
@@ -81,7 +80,7 @@ for (const engine of [chromium, webkit].filter(engine => !process.env.BOT_BROWSE
       assert.deepEqual(await pixels(page), still, "Reduced motion keeps eye colors still");
       assert.equal(await page.locator('[data-tab="md"] .album-artwork-grid').count(), 0);
       assert.deepEqual(errors, []);
-      console.log(JSON.stringify({ browser: engine.name(), colorScheme, noPixelSwap: true, selectedSurface: colorScheme === "dark" ? "tint" : "transparent", unselectedHoverColors: colors.size, selectedHoverUnchanged: true, reducedMotion: true }));
+      console.log(JSON.stringify({ browser: engine.name(), colorScheme, noPixelSwap: true, synchronizedTint: true, unselectedHoverColors: colors.size, selectedHoverUnchanged: true, reducedMotion: true }));
       await page.close();
     }
     const page = await browser.newPage({ viewport: { width: 393, height: 852 }, hasTouch: true });

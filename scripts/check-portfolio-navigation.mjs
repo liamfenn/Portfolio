@@ -167,7 +167,8 @@ for (const engine of [chromium, webkit]) {
       await settle();
       assert.equal(await botControl.getAttribute("data-selected"), "true");
       assert.equal(await botControl.getAttribute("href"), "/");
-      assert.equal(await surface(botControl), "rgb(246, 248, 250)");
+      // The selected bot's eye-color tint is translucent, so the button under it shows the page fill rather than the gray.
+      assert.equal(await surface(botControl), "rgb(255, 255, 255)");
       await nav.locator(".header-fill").evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)));
       assert.equal(await surface(nav.locator(".header-fill")), "rgb(246, 248, 250)");
       assert.equal(await page.locator(".header-identity .sr-only").innerText(), "liam.md");

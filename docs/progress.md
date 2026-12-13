@@ -5,9 +5,9 @@ decided, or gets dropped.
 
 ## Where things stand
 
-**Dark-mode bot tint restored (2026-12-13)**
-- The selected Agents bot in dark mode again sits on a 12% wash of its own eye color (`--agent-bot-selected-opacity`, restored) instead of the gray fill. Folding Info into Home (0d24d19) had dropped it by accident. The tint is drawn in the bot's SVG on the same clock as the eyes, so it changes color with each blink; the button underneath shows the page fill, since the gray would muddy a translucent wash. Light mode keeps the gray selected fill.
-- Validation: unit tests, TypeScript, touched-file lint; bot-interactions, theme and agent checks pass in Chrome and WebKit, light and dark.
+**Selected bot tint restored (2026-12-13)**
+- The selected Agents bot again sits on a 12% wash of its own eye color (`--agent-bot-selected-opacity`, restored) instead of the gray fill, in both themes. Folding Info into Home (0d24d19) had dropped it by accident. The tint is drawn in the bot's SVG on the same clock as the eyes, so it changes color with each blink; the button underneath shows the page fill, since the gray would muddy a translucent wash. Without JavaScript the gray fill remains.
+- Validation: unit tests, TypeScript, touched-file lint; bot-interactions, theme, navigation and agent checks pass in Chrome and WebKit, light and dark.
 
 **Quote closes the project list (2026-12-13)**
 - Per Figma 772:16129, the quote now follows the last project with the feed gap (8px desktop, 4px mobile), so it reads as the list's last item. The section gap to the contacts is unchanged. It still renders after the `<ul>` rather than as a list item, so project counts, sorting and paging are untouched. Removed the Quote debug toggle and `--portfolio-quote-lead`.

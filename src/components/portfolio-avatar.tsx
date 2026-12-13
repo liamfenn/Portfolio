@@ -16,8 +16,8 @@ export function PortfolioAvatar({ agent, active = agent }: { agent: boolean; act
   const wasAgent = useRef(false);
   const [hovered, setHovered] = useState(false);
   const hot = hovered && !active;
-  // In dark mode the selected bot sits on a low-opacity wash of its own eye color instead of the gray fill.
-  const tinted = agent && active && isDark && botColorMode === "inverted";
+  // The selected bot sits on a low-opacity wash of its own eye color instead of the gray fill.
+  const tinted = agent && active && botColorMode === "inverted";
   const [bot, setBot] = useState({ color: "", source: "" });
   useEffect(() => {
     const entering = active && !wasAgent.current;
