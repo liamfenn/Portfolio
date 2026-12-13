@@ -133,7 +133,7 @@ for (const engine of [chromium, webkit]) {
       assert.deepEqual(metrics.intro, [16, mobile ? 18 : 20]);
       assert.deepEqual(metrics.copyInsets, [0, 0]);
       assert.deepEqual(metrics.projectGaps, Array(10).fill(mobile ? 4 : 8));
-      assert.deepEqual(metrics.collection, [18, 4, 4, 4, 4]);
+      assert.deepEqual(metrics.collection, [16, 4, 4, 4, 4]);
       assert.deepEqual(metrics.covers, Array(5).fill(mobile ? [28, 28] : [32, 32]));
       assert.deepEqual(metrics.insets, [12, 12]);
       assert.deepEqual(metrics.end, Array(4).fill(mobile ? 32 : 44));

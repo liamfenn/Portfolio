@@ -28,7 +28,11 @@
 [data-collections-layout="striped"] .portfolio-collections { gap: 0; padding-inline: 0; }
 [data-collections-layout="striped"] .portfolio-collections a::before { inset-block: 0; }
 [data-collections-layout="striped"] .portfolio-collection-copy { align-self: stretch; padding-right: var(--content-padding-mobile); }
-[data-collections-layout="striped"] .portfolio-collections li:nth-child(even) .portfolio-collection-copy { background: var(--bg-secondary-fill); }
+[data-collections-layout="striped"] .portfolio-collections li:nth-child(odd) .portfolio-collection-copy { background: var(--bg-secondary-fill); }
+@media (max-width: 767px) {
+  /* Mobile rows follow the 12px reading gutters instead of the full-bleed media. */
+  [data-collections-layout="striped"] .portfolio-collections { padding-inline: var(--content-padding-mobile); }
+}
 .portfolio-v4 .portfolio-footer { margin-top: var(--portfolio-section-gap); padding: 0 var(--content-padding-mobile); }
 .portfolio-v4 .footer-office-name { font: inherit; letter-spacing: inherit; }
 .portfolio-v4 .glyph-globe-row {

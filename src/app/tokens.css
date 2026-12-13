@@ -163,7 +163,7 @@ body {
 :root {
   --portfolio-column-width: 640px;
   --portfolio-tab-gap: var(--portfolio-mobile-feed-gap);
-  --portfolio-collection-gap: 18px;
+  --portfolio-collection-gap: var(--portfolio-paragraph-gap);
   --type-mono-optical-scale: .94;
   --portfolio-section-gap: 44px;
   --portfolio-header-gap: var(--portfolio-section-gap);
