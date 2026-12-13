@@ -28,6 +28,7 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await footer.getByRole("link", { name: fixture.title, exact: true }).getAttribute("href"), fixture.songUrl);
       assert.equal(await footer.getByRole("link", { name: fixture.title, exact: true }).getAttribute("target"), "_blank");
       assert.ok((await footer.innerText()).includes("Radiohead"));
+      assert.deepEqual(await footer.locator(".agent-lead").evaluateAll(leads => leads.map(lead => [lead.textContent.trim(), getComputedStyle(lead).color === getComputedStyle(document.querySelector(".agent-document h2")).color])), [["Set in", true], ["Built in", true]]);
       assert.ok(!(await footer.innerText()).includes("Kid A"), "The footer names the artist without the album");
       assert.ok(!(await footer.innerText()).includes("in rotation lately"), "The footer has no listening intro");
       assert.ok((await footer.innerText()).includes("Office of Liam Fennell · © 2026"));

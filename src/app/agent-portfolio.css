@@ -20,7 +20,7 @@
 .agent-disclosure { display: inline-block; width: var(--agent-row-indent); }
 .agent-disclosure::before { content: "+"; }
 .agent-project[open] > summary .agent-disclosure::before { content: "−"; }
-.agent-project-title { color: var(--text-primary); --inspect-color-token: text-primary; }
+.agent-project-title, .agent-lead { color: var(--text-primary); --inspect-color-token: text-primary; }
 .agent-footer-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--page-frame) var(--content-padding); }
 .agent-footer-heading a { color: var(--text-muted); --inspect-color-token: text-muted; }
 .agent-quoted-line { display: grid; grid-template-columns: var(--agent-row-indent) minmax(0, 1fr); }

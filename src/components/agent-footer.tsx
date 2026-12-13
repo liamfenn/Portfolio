@@ -58,8 +58,8 @@ export function AgentFooter() {
     <AgentRow><AgentHeading>Colophon</AgentHeading></AgentRow>
     <AgentRow depth={1}><span className="agent-footer-office"><InspectableText>Office of Liam Fennell · © 2026</InspectableText></span></AgentRow>
     <AgentRow depth={1}><InspectableText>Atlanta, GA · </InspectableText><SkeletonText loading={!localTime} label="Loading local time"><time dateTime={now ? new Date(now).toISOString() : undefined}><InspectableText>{localTime ?? "Eastern time"}</InspectableText></time></SkeletonText><InspectableText> · </InspectableText><SkeletonText loading={weatherLoading && !weather} label="Loading weather"><span title={weather && condition !== weather.condition ? weather.condition : undefined}><InspectableText>{weather ? `${condition} at ${Math.round(weather.temperature)}°F` : "Weather unavailable"}</InspectableText></span></SkeletonText></AgentRow>
-    <AgentRow depth={1}><InspectableText>ABC Otto, ABC Oracle and Geist Mono.</InspectableText></AgentRow>
-    <AgentRow depth={1}><InspectableText>Next.js, React and TypeScript. Hosted on Vercel.</InspectableText></AgentRow>
+    <AgentRow depth={1}><span className="agent-lead"><InspectableText>Set in </InspectableText></span><InspectableText>ABC Otto, ABC Oracle and Geist Mono.</InspectableText></AgentRow>
+    <AgentRow depth={1}><span className="agent-lead"><InspectableText>Built in </InspectableText></span><InspectableText>Next.js, React and TypeScript. Hosted on Vercel.</InspectableText></AgentRow>
     <AgentRow blank />
     <AgentRow><div className="agent-footer-end">
       <span className="agent-md-mark"><InspectableText>{"<!-- EOF -->"}</InspectableText></span>
