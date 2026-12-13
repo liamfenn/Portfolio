@@ -76,6 +76,8 @@ for (const engine of [chromium, webkit]) {
         return { leading: parseFloat(getComputedStyle(node.querySelector(".agent-document")).lineHeight),
           numbers: getComputedStyle(node.querySelector(".agent-row-number")).display,
           numberColor: getComputedStyle(node.querySelector(".agent-row-number")).color,
+          bodyColor: getComputedStyle(node.querySelector(".agent-document")).color,
+          markColors: [...node.querySelectorAll(".agent-md-mark, .agent-disclosure")].map(mark => getComputedStyle(mark).color),
           numberGap: parseFloat(getComputedStyle(node.querySelector(".agent-row-number")).paddingInlineEnd),
           rowPadding: getComputedStyle(node.querySelector(".agent-row")).paddingInlineStart,
           numberInset: node.querySelector(".agent-row-number").getBoundingClientRect().left - node.querySelector(".agent-document").getBoundingClientRect().left,
@@ -85,6 +87,7 @@ for (const engine of [chromium, webkit]) {
       });
       assert.equal(rows.numbers, "block");
       assert.equal(rows.numberColor, "rgb(119, 119, 119)", "Line numbers use the tertiary text color");
+      assert.ok(rows.markColors.every(color => color === rows.bodyColor), "Markdown syntax uses the body color, not muted");
       // The number column starts 12px from the hairline or screen edge and sits 12px before the content at every width.
       assert.equal(rows.numberGap, 12);
       assert.equal(rows.numberInset, 12);

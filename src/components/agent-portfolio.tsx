@@ -49,13 +49,13 @@ export function AgentPortfolio() {
         <Row depth={1}><Heading level={3}>{company}</Heading></Row>
         {projects.filter(project => project.company === company).map(project => <details id={`project-${project.id}`} key={project.id} className="agent-project">
           <summary className="agent-row" style={{ "--agent-row-depth": 2 } as CSSProperties}>
-            <NumberGutter /><span className="agent-row-content"><span className="agent-disclosure" aria-hidden="true" /><span className="agent-project-title"><InspectableText>{project.title}</InspectableText></span><span className="agent-muted"><InspectableText> · {project.period}</InspectableText></span></span>
+            <NumberGutter /><span className="agent-row-content"><span className="agent-disclosure" aria-hidden="true" /><span className="agent-project-title"><InspectableText>{project.title}</InspectableText></span><InspectableText> · {project.period}</InspectableText></span>
           </summary>
           <Row depth={3}><InspectableText>{project.description}</InspectableText></Row>
           {project.tools.length > 0 && <Row depth={3}><span className="agent-muted"><InspectableText>Tools: </InspectableText></span><InspectableText>{project.tools.join(", ")}</InspectableText></Row>}
           {project.contributors.length > 0 && <Row depth={3}><span className="agent-muted"><InspectableText>With: </InspectableText></span>{project.contributors.map((person, index) => <span key={person.name}>{index > 0 && <InspectableText>, </InspectableText>}<MarkdownLink href={person.href}>{person.name}</MarkdownLink></span>)}</Row>}
           {project.media && <Row depth={3}><span className="agent-muted"><InspectableText>Files: </InspectableText></span>{primaryFiles(project.media.files).map((file, index) => <span key={file.url}>{index > 0 && <InspectableText> </InspectableText>}<MarkdownLink href={file.downloadUrl} download>{file.label === "MP4" ? "Video" : file.label}</MarkdownLink></span>)}<InspectableText> </InspectableText><MarkdownLink href={`/projects/${project.id}.md`}>Project.md</MarkdownLink></Row>}
-          <Row depth={3}><span className="agent-muted"><InspectableText>ID: {project.id}</InspectableText></span></Row>
+          <Row depth={3}><InspectableText>ID: {project.id}</InspectableText></Row>
           <Row blank />
         </details>)}
         <Row blank />

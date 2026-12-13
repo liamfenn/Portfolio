@@ -5,6 +5,9 @@ decided, or gets dropped.
 
 ## Where things stand
 
+**Agents muted color matches Home (2026-12-12)**
+- Agents now uses `--text-muted` only where Home mutes the same element: line numbers, collection counts, the track time and progress track, the Spotify link (Home mutes the Spotify logo), the listening state and the Tools/With/Files labels (Home mutes the project view's Team and Tech headings). Markdown syntax (`#`, brackets, `-`, `>`, `---`, EOF), the `+`/`−` toggles, project dates (secondary in the Home header), the ID row and the copy status now use the secondary body color. The agent reader check asserts that syntax matches the body color.
+
 **Intro as one text block (2026-12-12)**
 - The Home intro (bio, approach, "Questions? Get in touch") is now one `<p>`, with blank lines (`<br><br>`) between its parts, so every gap is exactly one line of body leading (20px desktop, 18px mobile). This replaces the 16px paragraph gap and 20px line gap. The tradeoff: `text-wrap` now balances one block, not each part on its own. The old v3 `check-project-card-overlay` script still expects separate paragraphs, but it already checked copy that's gone.
 

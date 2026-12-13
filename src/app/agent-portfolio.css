@@ -6,16 +6,18 @@
 .agent-row-content { min-width: 0; padding-inline-start: calc(var(--agent-row-depth) * var(--agent-indent)); overflow-wrap: anywhere; }
 .agent-document h1, .agent-document h2, .agent-document h3 { font: inherit; color: var(--text-primary); --inspect-color-token: text-primary; }
 .agent-document a { color: var(--text-primary); --inspect-color-token: text-primary; overflow-wrap: anywhere; }
-.agent-muted, .agent-md-mark { color: var(--text-muted); --inspect-color-token: text-muted; }
+/* Muted only where Home mutes the same element (counts, track time, listening state, project labels); syntax reads as body text. */
+.agent-muted, .agent-track-rest, .agent-track-clock { color: var(--text-muted); --inspect-color-token: text-muted; }
+.agent-md-mark { color: var(--text-secondary); --inspect-color-token: text-secondary; }
 .agent-document-actions { display: flex; flex-wrap: wrap; gap: var(--page-frame) var(--content-padding); margin: 0; }
 .agent-document-actions:focus-within, .agent-document-actions:hover { position: relative; width: auto; height: auto; margin: 0 0 var(--portfolio-paragraph-gap); overflow: visible; clip: auto; clip-path: none; white-space: normal; }
 .agent-document-actions button { padding: 0; border: 0; background: none; color: var(--text-primary); --inspect-color-token: text-primary; font: inherit; }
-.agent-document-actions [role="status"] { color: var(--text-muted); --inspect-color-token: text-muted; }
+.agent-document-actions [role="status"] { color: var(--text-secondary); --inspect-color-token: text-secondary; }
 .agent-project { scroll-margin-top: calc(var(--portfolio-top) + var(--portfolio-control-size) + var(--portfolio-section-gap)); }
 .agent-project > summary { list-style: none; }
 .agent-project > summary::-webkit-details-marker { display: none; }
 .agent-project > summary:focus-visible { outline: var(--focus-ring); outline-offset: calc(-1 * var(--focus-offset)); }
-.agent-disclosure { display: inline-block; width: var(--agent-row-indent); color: var(--text-muted); --inspect-color-token: text-muted; }
+.agent-disclosure { display: inline-block; width: var(--agent-row-indent); }
 .agent-disclosure::before { content: "+"; }
 .agent-project[open] > summary .agent-disclosure::before { content: "−"; }
 .agent-project-title { color: var(--text-primary); --inspect-color-token: text-primary; }

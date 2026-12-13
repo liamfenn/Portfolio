@@ -50,7 +50,7 @@ export function AgentFooter() {
       <QuoteRow><SkeletonText loading={!track} label="Loading Spotify track"><AgentLink href={songUrl} external>{track?.title ?? "Open Spotify"}</AgentLink></SkeletonText></QuoteRow>
       <QuoteRow><SkeletonText loading={!track} label="Loading artist"><InspectableText>{track ? track.artist : "Track details on Spotify"}</InspectableText></SkeletonText></QuoteRow>
       <QuoteRow>{showProgress ? <div className="agent-track-progress" role="progressbar" aria-label="Track progress" aria-valuemin={0} aria-valuemax={duration} aria-valuenow={Math.floor(position!)} aria-valuetext={`${formatDuration(position!)} of ${formatDuration(duration!)}`} data-hover-glitch-skip>
-        <span className="agent-track-meter" aria-hidden="true"><span className="agent-md-mark">[</span><span className="agent-track-filled"><InspectableText>{"━".repeat(filled)}</InspectableText></span><span className="agent-md-mark"><InspectableText>{"─".repeat(PROGRESS_CELLS - filled)}</InspectableText>]</span></span>
+        <span className="agent-track-meter" aria-hidden="true"><span className="agent-track-rest">[</span><span className="agent-track-filled"><InspectableText>{"━".repeat(filled)}</InspectableText></span><span className="agent-track-rest"><InspectableText>{"─".repeat(PROGRESS_CELLS - filled)}</InspectableText>]</span></span>
         <span className="agent-track-clock"><InspectableText>{formatDuration(position!)} / {formatDuration(duration!)}</InspectableText></span>
       </div> : <span className="agent-muted"><InspectableText>{track?.isPlaying ? "Playing on Spotify" : track ? formatAgo(track.playedAt ?? cachedAt, now) : "Listening history"}</InspectableText></span>}</QuoteRow>
     </section>
